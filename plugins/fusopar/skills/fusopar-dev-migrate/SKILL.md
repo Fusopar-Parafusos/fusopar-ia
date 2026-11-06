@@ -1,6 +1,6 @@
 ---
 name: fusopar-dev-migrate
-description: Executar com Claude Code, de forma controlada, a migração de um projeto Fusopar da VM Ubuntu para desenvolvimento local Windows a partir de auditoria prévia aprovada. Recriar clone Git, dependências, configuração segura DEV, validações de banco, Entra, D365 sandbox e testes, sem tocar em produção; preparar handoff e desativação posterior do DEV remoto mediante aprovação.
+description: "Migração controlada do desenvolvimento de um projeto Fusopar da VM para o Windows, a partir de auditoria aprovada: clone, dependências, configuração DEV segura, validações e testes, sem tocar em produção."
 ---
 
 # Migração DEV para Windows Fusopar (fase 2)

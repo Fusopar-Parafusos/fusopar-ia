@@ -1,6 +1,6 @@
 ---
 name: fusopar-d365
-description: Usar ao escrever, revisar ou depurar código que lê ou grava no Dynamics 365 F&O (D365) da Fusopar, em qualquer projeto. Gatilhos "integrar com o Dynamics", "chamar o OData", "gravar no D365", "ler da réplica", "fusopar_bi", "criar OV/OP/diário", "criar cotação", "OT planejada", "trocar status de estoque", "action FUS", "DMF", "MCP do D365", "token do Dynamics", "erro do D365", "400/404/429 do D365", "sandbox ou produção". Traz o que já foi medido neste ambiente (autenticação, limites do OData, paginação, réplica, gravação, ambientes) e qual projeto já resolveu cada coisa. Não é para o login Entra ID dos usuários nem para o cadastro de acesso por tela.
+description: "Código que lê ou grava no D365 F&O da Fusopar: OData, gravação, actions FUS, DMF, réplica fusopar_bi, token, erros 400/404/429, sandbox × produção. Traz o que já foi medido no ambiente e qual projeto já resolveu cada coisa."
 ---
 
 # D365 F&O na Fusopar

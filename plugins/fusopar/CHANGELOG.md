@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.2.1
+
+- Descrições das 11 skills encurtadas (de 5.342 para 2.180 caracteres no total), em português, mantendo os gatilhos principais. A descrição entra no contexto de toda sessão de quem instalou o plugin; um teste limita cada uma a 300 caracteres. O corpo das skills não mudou. As 8 migradas de `P:` mudaram só no frontmatter (`ORIGEM.sha256` regenerado).
+
 ## 0.2.0
 
 - Skill `fusopar-d365`: o que já se sabe do D365 F&O deste ambiente (autenticação, limites do OData, entidades, gravação, réplica `fusopar_bi`, ambientes) e quem é a referência de cada capacidade. Pontos sem confirmação em `references/em-aberto.md`.

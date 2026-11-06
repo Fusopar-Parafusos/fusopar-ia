@@ -1,6 +1,6 @@
 ---
 name: fusopar-mapa-projetos
-description: Usar para saber o que já existe no parque de projetos da Fusopar na VM da TI antes de criar ou mexer em algo. Gatilhos "isso já existe?", "qual porta está livre?", "que prefixo usar no nginx?", "quem cuida de X?", "quem já integra com Y?", "qual projeto usa o banco Z?", "projeto novo", "onde roda o painel tal", "qual repositório é o do site tal". Traz uma ficha por projeto (finalidade, repositório, execução, banco, fontes, autenticação, testes, autores) e a tabela de portas e prefixos. É um retrato de 06/11/2026, não o estado ao vivo.
+description: "O que já existe nos projetos da Fusopar na VM: \"isso já existe?\", porta ou prefixo nginx livre, quem cuida, repositório, banco e fontes de cada projeto. Retrato de 06/11/2026, conferir na VM antes de usar."
 ---
 
 # Mapa dos projetos da Fusopar

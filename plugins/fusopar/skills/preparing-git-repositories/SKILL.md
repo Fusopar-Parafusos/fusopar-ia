@@ -1,6 +1,6 @@
 ---
 name: preparing-git-repositories
-description: Use when a local project needs to be audited or prepared before it goes to Git or GitHub - first commit, new repository, review of staged files, or before a push. Triggers include "prepare este projeto para o GitHub", "audite este projeto antes do commit e do push", "verifique se este projeto pode subir para o repositório", "revise o que está no stage antes do push", "prepare this project for GitHub", "audit this repo before pushing", "check for secrets before committing".
+description: "Auditar e preparar um projeto antes do primeiro commit, de um repositório novo ou de um push: arquivos no stage, .gitignore, segredos, arquivos grandes e o que não deve subir para o GitHub."
 ---
 
 # Preparing Git Repositories

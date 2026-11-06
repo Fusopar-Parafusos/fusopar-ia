@@ -1,6 +1,6 @@
 ---
 name: fusopar-deploy-setup
-description: Usar quando um projeto Fusopar precisar de pipeline de CI/CD ou de deploy automático para a VM Linux de produção - criar ou revisar workflow do GitHub Actions, runner self-hosted, script de deploy, janela de publicação, healthcheck, rollback, aviso de falha, proteção da main ou fluxo branch → Pull Request → merge → deploy. Também quando um deploy "ficou verde mas não publicou", o `schedule` do Actions atrasou, o runner derrubou a aplicação ou a publicação aconteceu em horário comercial.
+description: "CI/CD e deploy automático de projeto Fusopar para a VM Linux: workflow do Actions, runner, janela de publicação, healthcheck, rollback, proteção da main. Também deploy \"verde que não publicou\"."
 ---
 
 **Versão: 1.0.0**

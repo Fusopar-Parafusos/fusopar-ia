@@ -1,6 +1,6 @@
 ---
 name: fusopar-login
-description: Recria a tela de login do Portal RH Fusopar (foto de parafusos com logo, título e selos GPTW à esquerda; painel escuro com "Entrar com Microsoft" à direita) em qualquer projeto e, se o projeto Next.js ainda não tem autenticação, monta o login com Microsoft Entra ID (Auth.js). Use quando pedirem "crie a tela de login no padrão do Portal RH", "copie o login do site-rh", "faça um login igual ao da Fusopar", "login com a foto dos parafusos e os selos GPTW", ou ao criar/refazer a entrada de um sistema interno Fusopar.
+description: "Tela de login no padrão do Portal RH Fusopar (foto dos parafusos, selos GPTW, \"Entrar com Microsoft\") em qualquer projeto e, em Next.js sem autenticação, o login Entra ID com Auth.js."
 ---
 
 # Tela de login Fusopar
