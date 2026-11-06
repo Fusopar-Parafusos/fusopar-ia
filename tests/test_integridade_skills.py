@@ -1,6 +1,7 @@
 """As skills migradas de P:\\TI\\IA\\skills continuam idênticas à origem."""
 
 import hashlib
+import subprocess
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -24,11 +25,12 @@ def _manifesto() -> dict[str, str]:
 
 
 def _arquivos_no_repositorio() -> set[str]:
-    return {
-        p.relative_to(SKILLS).as_posix()
-        for p in SKILLS.rglob("*")
-        if p.is_file() and p != MANIFESTO
-    }
+    """Arquivos versionados (o __pycache__ que os testes das skills criam não conta: o git o ignora)."""
+    saida = subprocess.run(
+        ["git", "ls-files", "-z", "--", str(SKILLS)], cwd=RAIZ, capture_output=True, check=True
+    ).stdout.decode("utf-8")
+    prefixo = SKILLS.relative_to(RAIZ).as_posix() + "/"
+    return {c.removeprefix(prefixo) for c in saida.split("\0") if c} - {MANIFESTO.name}
 
 
 def test_todo_arquivo_do_manifesto_existe_com_o_mesmo_hash():
