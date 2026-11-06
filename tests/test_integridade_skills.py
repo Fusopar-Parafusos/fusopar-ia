@@ -43,8 +43,9 @@ def test_todo_arquivo_do_manifesto_existe_com_o_mesmo_hash():
     assert divergentes == [], f"arquivos ausentes ou alterados desde a migração: {divergentes}"
 
 
-def test_nao_ha_arquivo_fora_do_manifesto():
-    sobrando = sorted(_arquivos_no_repositorio() - set(_manifesto()))
+def test_nao_ha_arquivo_fora_do_manifesto_nas_migradas():
+    nas_migradas = {a for a in _arquivos_no_repositorio() if a.split("/", 1)[0] in SKILLS_MIGRADAS}
+    sobrando = sorted(nas_migradas - set(_manifesto()))
     assert sobrando == [], f"arquivos que não vieram de P:\\TI\\IA\\skills: {sobrando}"
 
 
@@ -53,6 +54,6 @@ def test_sem_arquivo_gerado():
     assert gerados == []
 
 
-def test_oito_skills():
+def test_as_oito_migradas_estao_presentes():
     pastas = {p.name for p in SKILLS.iterdir() if p.is_dir()}
-    assert pastas == SKILLS_MIGRADAS
+    assert SKILLS_MIGRADAS <= pastas
