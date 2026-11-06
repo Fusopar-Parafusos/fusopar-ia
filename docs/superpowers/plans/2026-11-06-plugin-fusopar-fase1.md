@@ -96,7 +96,7 @@
 - Produces: `varrer(raiz: Path) -> list[Achado]`, `Achado = NamedTuple(caminho: str, linha: int, regra: str)` (nunca guarda o valor encontrado); CLI `py -3 scripts/varrer_segredos.py <raiz>` imprime `caminho:linha: regra` e sai 1 se houver achado. Ignora binários e `.git/`.
 
 - [ ] **Step 1: Testes** `tests/test_varrer_segredos.py` (arquivos em `tmp_path`):
-  - acusa: `-----BEGIN RSA PRIVATE KEY-----`, `x-api-key: 3f9a8c7d6e5b4a39`, `postgresql://user:Senha123@host/db`, `client_secret = "abcd1234efgh"`, `password=Abc12345`, `ghp_` + 36 caracteres, `sk-ant-` + 20 caracteres.
+  - acusa: cabeçalho de chave privada RSA, `x-api-key` com valor, URL `postgresql://` com senha, `client_secret` com valor, `password` com valor, token do GitHub (`ghp_` + 36 caracteres), chave da Anthropic (`sk-ant-` + 20 caracteres). Os valores de teste são montados por concatenação no próprio teste, para a varredura não acusar o arquivo.
   - não acusa: `CLIENT_SECRET=` vazio, `PASSWORD=<preencher>`, `AUTH_SECRET=troque-isto` em arquivo `env.example`, texto `nunca grave senha no código`.
   - a saída do CLI não contém o valor do segredo de teste.
 - [ ] **Step 2:** Rodar → falha. **Step 3:** Implementar com regex por regra. **Step 4:** Passa.

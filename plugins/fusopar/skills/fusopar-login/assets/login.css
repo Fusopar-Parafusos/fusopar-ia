@@ -1,0 +1,677 @@
+/*
+ * Tela de login no desenho da Engenharia de Aplicação (shell.css lá, bloco
+ * "login"): a foto com a marca, o título e os selos à esquerda, larga, e o
+ * painel de entrada numa coluna estreita à direita. Sempre escura — o <main>
+ * leva a classe `dark`, que redefine os tokens só dentro dela.
+ *
+ * CSS próprio em vez de utilitários: degradês em camadas sobre a foto e o
+ * grid que muda de forma no celular ficariam ilegíveis em classes inline.
+ */
+
+.login {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) clamp(400px, 30vw, 500px);
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--canvas);
+  /* A faixa de ambiente do dev é fixa por cima: o login desce junto. */
+  padding-top: var(--env-height, 0px);
+  /* Nenhuma largura de tela pode gerar rolagem horizontal. */
+  overflow-x: clip;
+}
+
+.login__brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 3.6vh, 28px);
+  overflow: hidden;
+  padding: clamp(24px, min(4vw, 6vh), 48px) clamp(32px, 4.4vw, 64px);
+  color: white;
+  background: var(--canvas);
+}
+
+.login__photo-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+/* Peças no centro da foto (parafuso FUSOPAR um pouco à esquerda): em tela
+   estreita o corte tira das bordas vazias, não das peças. */
+.login__photo {
+  object-fit: cover;
+  object-position: 45% 55%;
+}
+
+/* Escurecimento: forte embaixo (título e selos), leve no meio (as peças
+   aparecem), um pouco em cima (o logo); as laterais fundem a foto no painel. */
+.login__brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--canvas) 0%, transparent 12%, transparent 78%, var(--canvas) 100%),
+    linear-gradient(
+      0deg,
+      var(--canvas) 0%,
+      color-mix(in oklab, var(--canvas) 82%, transparent) 32%,
+      color-mix(in oklab, var(--canvas) 20%, transparent) 62%,
+      color-mix(in oklab, var(--canvas) 55%, transparent) 100%
+    );
+}
+
+.login__logo {
+  /* O login é sempre escuro: FUSOPAR em branco (BiLogo usa currentColor). */
+  color: var(--on-solid);
+  width: clamp(168px, 13vw, 200px);
+  height: auto;
+  animation: login-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login__intro {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4.4vh, 40px);
+  max-width: 640px;
+  animation: login-rise 0.6s 0.06s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login__headline-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login__eyebrow {
+  margin: 0;
+  color: var(--blue-600);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.login__headline {
+  margin: 0;
+  color: white;
+  font-family: var(--font-poppins), sans-serif;
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.login__lead {
+  margin: 0;
+  max-width: 480px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 19px;
+  line-height: 1.5;
+  /* Evita a última palavra sozinha numa linha ("lugar."). */
+  text-wrap: pretty;
+}
+
+.login__awards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: clamp(16px, 3vh, 24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.login__awards-label {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Sempre numa linha, quatro colunas iguais: o selo encolhe com o zoom em vez
+   de jogar o último para baixo. */
+.login__seals {
+  --seal: min(96px, 12.5vh);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--seal));
+  gap: clamp(8px, 1.6vh, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Arte de terceiro: só um aro fino e sombra, sem recorte. */
+.login__seal {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 12px 24px -10px rgba(0, 0, 0, 0.7);
+}
+
+.login__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(24px, min(4vw, 6vh), 48px) clamp(24px, 4.4vw, 64px);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface);
+}
+
+.login__company {
+  align-self: flex-end;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vh, 32px);
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  animation: login-rise 0.6s 0.04s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.login__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login__title {
+  margin: 0;
+  color: var(--text-2);
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.login__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.login__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Botão no guia "Sign in with Microsoft": cinza-escuro, quatro quadrados à
+   esquerda, frase em semibold. Marca de terceiro: cores fixas, sem token. */
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  color: #ffffff;
+  background: #2f2f2f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  font-family: "Segoe UI", var(--font-carlito), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
+}
+
+.login-btn:hover {
+  background: #3b3b3b;
+}
+
+.login-btn:active {
+  transform: translateY(1px);
+}
+
+.login-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.3);
+}
+
+.login__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@keyframes login-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login__logo,
+  .login__intro,
+  .login__form {
+    animation: none;
+  }
+}
+
+/* ===================================================================
+ * Responsividade (03/11/2026, validada no Painel de Cotações em 10 tamanhos
+ * de tela, de 320x568 a 1920x1080, incluindo tablet e celular deitados)
+ *
+ * Cinco faixas, da mais larga para a mais apertada:
+ *   1. desktop/notebook (padrão acima): duas colunas;
+ *   2. celular e tablet em pé: uma coluna — a foto vira o topo, com a marca
+ *      e os selos, e o "Entrar" vem num cartão centralizado abaixo;
+ *   3. tablet em pé: a mesma coluna, com mais respiro;
+ *   4. celular pequeno (≤ 359px): a mesma coluna, compactada;
+ *   5. celular deitado: altura curta demais para empilhar — volta às duas
+ *      colunas, compactas.
+ *
+ * A faixa 2 vale para qualquer janela abaixo de 900px (as duas colunas já não
+ * cabem) e para tablet em pé até 1024px com toque — só a largura não separa
+ * tablet em pé de tablet deitado.
+ *
+ * Os recuos usam env(safe-area-inset-*): a página precisa de
+ * `viewport-fit=cover` no <meta name="viewport"> (no Next.js, `viewportFit:
+ * "cover"` no export `viewport`), senão eles valem 0 e nada quebra.
+ * =================================================================== */
+
+/* 2. Celular e tablet em pé */
+@media (max-width: 899px), (max-width: 1024px) and (orientation: portrait) and (pointer: coarse) {
+  .login {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .login__brand {
+    justify-content: space-between;
+    gap: 40px;
+    min-height: clamp(460px, 56svh, 600px);
+    padding: calc(28px + env(safe-area-inset-top, 0px)) 20px 28px;
+  }
+
+  /* A foto é paisagem (1672×941): esticada num topo em retrato, o `cover`
+     cortaria as peças pelas laterais. Aqui ela fica no alto, na proporção
+     original, com 130% da largura da tela e 6% para a esquerda — o conjunto
+     (22–80% da largura da foto) ocupa ~3/4 da tela, um pouco à direita do
+     centro — e se dissolve no fundo antes do título. */
+  .login__photo-frame {
+    inset: 0 auto auto -6%;
+    width: 130%;
+    aspect-ratio: 1672 / 941;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+
+  /* Escurece um pouco em cima (o logo) e bastante do meio para baixo (título
+     e selos), sem a fusão lateral do desktop. */
+  .login__brand::after {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--canvas) 40%, transparent) 0%,
+      color-mix(in oklab, var(--canvas) 5%, transparent) 22%,
+      color-mix(in oklab, var(--canvas) 55%, transparent) 40%,
+      var(--canvas) 62%
+    );
+  }
+
+  .login__logo {
+    width: 152px;
+  }
+
+  .login__intro {
+    gap: 24px;
+    max-width: none;
+  }
+
+  .login__headline-group {
+    gap: 12px;
+  }
+
+  .login__headline {
+    font-size: 34px;
+  }
+
+  .login__lead {
+    font-size: 16px;
+  }
+
+  /* Os quatro selos ocupam a largura toda, sem passar de 96px cada. */
+  .login__seals {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 96px));
+    gap: 12px;
+  }
+
+  .login__panel {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 32px;
+    padding: 8px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    background: var(--canvas);
+  }
+
+  .login__company {
+    display: none;
+  }
+
+  /* O cartão do "Entrar": borda azulada e um brilho leve, centralizado. */
+  .login__form {
+    gap: 28px;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 36px 24px 28px;
+    border: 1px solid rgba(125, 211, 252, 0.2);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(20, 38, 62, 0.92) 0%, rgba(13, 26, 44, 0.92) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 24px 48px -24px rgba(0, 0, 0, 0.8),
+      0 0 40px -12px rgba(56, 189, 248, 0.28);
+  }
+
+  .login__heading {
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .login__title {
+    font-size: 32px;
+  }
+
+  /* Traço azul sob o "Entrar". */
+  .login__title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 2px;
+    background: var(--blue-600);
+  }
+
+  .login__text {
+    font-size: 15px;
+    text-wrap: balance;
+  }
+
+  .login-btn {
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+
+  .login__footer {
+    width: 100%;
+    max-width: 440px;
+    margin: auto auto 0;
+    padding: 0 4px;
+  }
+}
+
+/* 3. Tablet em pé: mais respiro e letra maior, o cartão segue estreito. */
+@media (min-width: 600px) and (max-width: 899px),
+  (min-width: 600px) and (max-width: 1024px) and (orientation: portrait) and (pointer: coarse) {
+  .login__brand {
+    gap: 56px;
+    min-height: clamp(520px, 54svh, 680px);
+    padding: calc(40px + env(safe-area-inset-top, 0px)) 48px 40px;
+  }
+
+  /* Tela larga o bastante para o conjunto caber sem passar da tela: 85% da
+     largura, alinhada à direita. As peças terminam a ~34,5% da largura da
+     tela (72% da altura da foto); o topo cresce com a largura para o título
+     (bloco de ~400px) começar sempre abaixo delas. */
+  .login__photo-frame {
+    left: auto;
+    right: 0;
+    width: 85%;
+    /* A borda esquerda da moldura cai dentro da tela: esmaece também por ali
+       (as duas máscaras somadas), senão aparece uma emenda vertical. */
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 30%),
+      linear-gradient(180deg, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(90deg, transparent 0%, #000 30%),
+      linear-gradient(180deg, #000 55%, transparent 100%);
+            mask-composite: intersect;
+  }
+
+  .login__brand {
+    min-height: calc(34.5vw + 400px);
+  }
+
+  .login__logo {
+    width: 184px;
+  }
+
+  .login__intro {
+    max-width: 640px;
+  }
+
+  .login__headline {
+    font-size: 44px;
+  }
+
+  .login__lead {
+    font-size: 19px;
+  }
+
+  .login__panel {
+    gap: 40px;
+    padding: 8px 48px calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .login__form {
+    max-width: 480px;
+    padding: 44px 40px 36px;
+  }
+
+  .login__text {
+    font-size: 17px;
+  }
+
+  .login__footer {
+    max-width: 480px;
+  }
+}
+
+/* 4. Celular pequeno (iPhone SE de 1ª geração, Androids compactos). */
+@media (max-width: 359px) {
+  .login__brand {
+    gap: 32px;
+    min-height: 420px;
+    padding: calc(24px + env(safe-area-inset-top, 0px)) 16px 24px;
+  }
+
+  .login__logo {
+    width: 136px;
+  }
+
+  .login__headline {
+    font-size: 28px;
+  }
+
+  .login__lead {
+    font-size: 15px;
+  }
+
+  .login__awards-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .login__seals {
+    gap: 8px;
+  }
+
+  .login__panel {
+    padding-inline: 12px;
+  }
+
+  .login__form {
+    padding: 28px 18px 24px;
+  }
+
+  .login__title {
+    font-size: 28px;
+  }
+
+  .login__footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* 5. Celular deitado: empilhado, só a foto ocuparia a tela inteira. Volta às
+   duas colunas, com tudo menor; a página rola se ainda faltar altura. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 46%);
+  }
+
+  .login__brand {
+    gap: 16px;
+    min-height: 0;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 24px 16px calc(24px + env(safe-area-inset-left, 0px));
+  }
+
+  .login__brand::after {
+    background:
+      linear-gradient(90deg, transparent 70%, var(--canvas) 100%),
+      linear-gradient(
+        0deg,
+        var(--canvas) 0%,
+        color-mix(in oklab, var(--canvas) 80%, transparent) 40%,
+        color-mix(in oklab, var(--canvas) 30%, transparent) 100%
+      );
+  }
+
+  /* Desfaz a foto ancorada do bloco do celular: aqui a coluna é larga e
+     baixa, e o `cover` volta a funcionar. */
+  .login__photo-frame {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  .login__logo {
+    width: 128px;
+  }
+
+  .login__intro {
+    gap: 14px;
+  }
+
+  .login__headline-group {
+    gap: 6px;
+  }
+
+  .login__eyebrow {
+    font-size: 11px;
+  }
+
+  .login__headline {
+    font-size: 24px;
+  }
+
+  .login__lead {
+    display: none;
+  }
+
+  .login__awards {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .login__awards-label {
+    font-size: 10px;
+  }
+
+  .login__seals {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 56px));
+    gap: 8px;
+  }
+
+  .login__panel {
+    justify-content: center;
+    gap: 12px;
+    padding: 16px calc(20px + env(safe-area-inset-right, 0px)) 12px 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--surface);
+  }
+
+  .login__form {
+    gap: 16px;
+    max-width: 380px;
+    margin: auto;
+    padding: 20px 20px 16px;
+  }
+
+  .login__heading {
+    gap: 6px;
+  }
+
+  .login__title {
+    font-size: 22px;
+  }
+
+  .login__title::after {
+    margin-top: 8px;
+  }
+
+  .login__text {
+    font-size: 14px;
+  }
+
+  .login-btn {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .login__notice {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+
+  .login__footer {
+    margin: 0 auto;
+    font-size: 12px;
+  }
+}

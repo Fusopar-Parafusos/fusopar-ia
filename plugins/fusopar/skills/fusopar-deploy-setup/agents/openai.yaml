@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fusopar Deploy Setup"
+  short_description: "CI/CD com janela de deploy, runner isolado e rollback para a VM Linux"

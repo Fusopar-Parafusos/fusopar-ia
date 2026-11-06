@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ci.txt
+      - name: Testes do repositório
+        run: pytest -q tests
+      - name: Testes da skill fusopar-deploy-setup
+        run: python -m unittest discover -s plugins/fusopar/skills/fusopar-deploy-setup/scripts/tests
+      - name: Testes da skill preparing-git-repositories
+        run: python -m unittest discover -s plugins/fusopar/skills/preparing-git-repositories/tests
+      - name: Varredura de segredo
+        run: python scripts/varrer_segredos.py .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validação do plugin
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.317
+          claude plugin validate .
+          claude plugin validate plugins/fusopar

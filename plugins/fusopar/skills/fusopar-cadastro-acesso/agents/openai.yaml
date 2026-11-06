@@ -1,0 +1,10 @@
+# Metadados opcionais para runtimes de agente compatíveis com agentskills.io
+# que leem configuração por-agente (ex.: OpenAI-style agent configs).
+# Claude Code ignora este arquivo e le apenas o SKILL.md na raiz da skill.
+name: fusopar-cadastro-acesso
+description: >-
+  Padroniza o cadastro de usuarios (controle de acesso por tela) de paineis
+  Fusopar pelo contrato do Painel de Cotacoes, adaptando a stack do projeto,
+  com modo Dynamics (e-mail principal + e-mail de login) ou modo so e-mail,
+  e normalizacao de @fusopar.onmicrosoft.com para @fusopar.com.br.
+instructions_file: ../SKILL.md

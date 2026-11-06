@@ -1,0 +1,495 @@
+/* =====================================================================
+ * fusopar-ui.css  -  Fusopar Vision / Logistica
+ * Estilo COMPARTILHADO das telas do painel, no "Padrao de design dos paineis" (v2, 02/10/2026) e no
+ * "Guia de Interface Fusopar" (v2.3). Quando os dois divergem, vale o dos paineis (mais novo e
+ * especifico): zebra nas tabelas, tres temas, sem Recentes/Fixados.
+ *
+ * Carregado DEPOIS do <style> proprio da pagina: o que estiver aqui vence o CSS antigo de mesma
+ * especificidade. Nenhuma regra muda comportamento -- so' aparencia.
+ *
+ * Organizacao:
+ *   1. Paleta oficial (anexo A.1)          5. Conteudo: titulo, botoes, KPIs, cards
+ *   2. Ponte das variaveis antigas         6. Filtros e tabelas
+ *   3. Base, tipografia e tema (A.3)       7. Selos, toasts, vazio, rodape
+ *   4. Estrutura: barra, menu lateral      8. Componentes injetados (data-global.js, auth.js)
+ * ===================================================================== */
+
+/* ===================== 1. PALETA OFICIAL ===================== */
+/* Claro = base (:root) · Escuro = html:not(.light-mode) · Fusopar = html.tema-fusopar:not(.light-mode) */
+:root {
+  --m: #202951; --a: #205EA0; --c: #1DACC9;
+  --bg: #F6F7F9; --card: #FFFFFF; --card2: #F9FAFC; --fill: #F1F3F7;
+  --line: #E8EBF0; --field: #DDE1E8; --tint: #EEF3FA;
+  --k: #1E1E1C; --heading: #202951; --g: #617283; --g-on-fill: #4E5D6C; --g-off: #9AA5B2; --link: #205EA0;
+  --destaque: #205EA0; --destaque-hover: #202951; --on-destaque: #FFFFFF; --controle-bg: #FFFFFF;
+  --hdr-bg: #060D2E; --hdr-line: transparent;
+  --sb-bg: #E8EBF0; --sb-line: #DDE1E8; --sb-hover: #DFE3EA; --sb-active: #D3DCE8;
+  --sb-active-bd: transparent; --sb-marker: #1DACC9; --nav-text: #3A4658; --sb-muted: #4E5D6C;
+  --row-line: #F0F2F5; --row-alt: #F7F8FB; --row-hover: #EEF1F6;
+  --err: #B3261E; --ok: #1E7145; --warn: #A56A00;
+
+  /* Medidas (Guia 2.5): escala de 4 px, raios 6/8/12/16 */
+  --r-sm: 6px; --r: 8px; --r-card: 12px; --r-modal: 16px;
+  --sombra-0: 0 1px 2px rgba(32,41,81,.05), 0 4px 16px rgba(32,41,81,.05);
+  --sombra-1: 0 8px 24px rgba(32,41,81,.10);
+  --sombra-2: 0 24px 64px rgba(32,41,81,.18);
+  --hdr-h: 56px; --sb-w: 248px; --sb-w-rail: 72px;
+  --fonte-titulo: 'Poppins', 'Segoe UI', sans-serif;
+  --fonte-corpo: 'Carlito', 'Calibri', 'Segoe UI', sans-serif;
+}
+html:not(.light-mode) {
+  --bg: #0A1422; --card: #0F1D31; --card2: #13263F;
+  --hdr-bg: #0A1422; --hdr-line: rgba(142,163,189,.14);
+  --sb-bg: #07101C; --nav-text: rgba(255,255,255,.80); --sb-muted: rgba(255,255,255,.50);
+  --sb-hover: rgba(255,255,255,.05); --sb-active: rgba(96,165,250,.14); --sb-active-bd: rgba(96,165,250,.30);
+  --sb-marker: #60A5FA; --sb-line: rgba(142,163,189,.10);
+  --fill: #13263F; --controle-bg: #13263F; --field: #1C3350; --line: rgba(142,163,189,.14); --tint: rgba(96,165,250,.14);
+  --destaque: #F58634; --destaque-hover: #F79A55; --on-destaque: #0A1422; --link: #38BDF8;
+  --k: #E6EDF5; --heading: #E6EDF5; --g: #B4C3D6; --g-on-fill: #8EA3BD; --g-off: #8EA3BD;
+  --row-line: rgba(142,163,189,.10); --row-alt: #112138; --row-hover: #172C48; --row-sel: #1A304D;
+  --err: #F08A82; --ok: #5CC58E; --warn: #E6B04F;
+  /* No escuro a separacao vem da borda --line, nao da sombra (sombra some sobre fundo escuro) */
+  --sombra-0: 0 1px 2px rgba(0,0,0,.25);
+  --sombra-1: 0 10px 30px rgba(0,0,0,.40);
+  --sombra-2: 0 24px 64px rgba(0,0,0,.55);
+}
+html.tema-fusopar:not(.light-mode) {
+  --hdr-bg: #060D2E; --bg: #0A1438; --card: #0F1D4A; --card2: #16275B; --fill: #1B2E66; --controle-bg: #0F1D4A;
+  --line: rgba(140,170,255,.12); --field: rgba(160,185,255,.26); --tint: rgba(111,163,219,.16);
+  --sb-bg: #0C1840; --nav-text: #C9D0DD; --sb-muted: #A3AEC2; --sb-hover: rgba(140,170,255,.08);
+  --sb-active: rgba(111,163,219,.18); --sb-active-bd: transparent; --sb-marker: #1DACC9;
+  --destaque: #205EA0; --destaque-hover: #2A6DB5; --on-destaque: #FFFFFF; --link: #6FA3DB;
+  --k: #E9ECF3; --heading: #E6EAF4; --g: #A3AEC2; --g-on-fill: #B5BFD0; --g-off: #7C879C;
+  --row-line: rgba(140,170,255,.09); --row-alt: #122253; --row-hover: #182B62; --row-sel: #13265C;
+}
+
+/* ===================== 2. PONTE DAS VARIAVEIS ANTIGAS ===================== */
+/* O CSS proprio de cada tela e os scripts compartilhados (data-global.js, auth.js) usam os nomes
+   antigos. Apontando-os para os tokens, eles seguem os tres temas sem mexer em cada regra. */
+:root {
+  --bg2: var(--fill); --sidebar: var(--sb-bg);
+  --text: var(--k); --muted: var(--g); --border: var(--line); --hover: var(--row-hover);
+  --blue: var(--link); --blue-dark: var(--destaque-hover); --blue-dim: var(--tint);
+  --blue-glow: color-mix(in srgb, var(--link) 25%, transparent);
+  --green: var(--ok); --amber: var(--warn); --red: var(--err);
+  --accent: var(--link); --accent2: var(--link);
+  --accent-txt: var(--link); --accent-onblue: var(--link); --blue-txt: var(--link);
+  --radius: var(--r-card); --radius-sm: var(--r);
+  --sb-thumb: color-mix(in srgb, var(--g) 40%, transparent);
+  --sb-thumb-hover: color-mix(in srgb, var(--link) 65%, transparent);
+  --sb-track: transparent;
+}
+/* !important de proposito: 6 telas (Armazem, Urgentes, Demandas, Processamento, Pendentes liberado,
+   Nao alocados) trocam a cor por TIPO via JS -- documentElement.style.setProperty('--accent', ...).
+   Estilo inline vence CSS comum, mas perde para !important de folha de estilo. Assim as telas ficam
+   na paleta sem mexer no JS (o JS continua rodando; a cor dele so' nao vale mais). */
+:root { --accent: var(--link) !important; --accent-rgb: 32,94,160 !important; }
+html:not(.light-mode) { --accent-rgb: 56,189,248 !important; }
+html.tema-fusopar:not(.light-mode) { --accent-rgb: 111,163,219 !important; }
+
+/* ===================== 3. BASE, TIPOGRAFIA E TEMA ===================== */
+:root { color-scheme: light; }
+html:not(.light-mode) { color-scheme: dark; }
+html, body { background: var(--bg); }
+body {
+  font-family: var(--fonte-corpo); font-size: 15px; line-height: 1.5; color: var(--k);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, h4 { font-family: var(--fonte-titulo); color: var(--heading); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: ease; }
+html.tema-trocando, html.tema-trocando *, html.tema-trocando *::before, html.tema-trocando *::after {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, fill 220ms ease, stroke 220ms ease !important;
+  transition-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html.tema-trocando, html.tema-trocando * { transition: none !important; }
+}
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.skip-link { background: var(--destaque); color: var(--on-destaque); }
+::selection { background: color-mix(in srgb, var(--c) 30%, transparent); }
+
+/* ===================== 4. ESTRUTURA: BARRA SUPERIOR E MENU LATERAL ===================== */
+/* A barra superior (marca + Configuracoes + avatar) e' feita de duas pecas que se encostam:
+   o topo do menu (.sidebar-logo, com a marca) e o .top-banner da area principal. As duas usam
+   --hdr-bg e a mesma altura, entao leem como UMA barra de ponta a ponta. */
+.sidebar {
+  width: var(--sb-w); background: var(--sb-bg); border-right: 1px solid var(--sb-line);
+  scrollbar-width: thin; scrollbar-color: transparent transparent;
+}
+.sidebar:hover { scrollbar-color: color-mix(in srgb, var(--sb-muted) 40%, transparent) transparent; }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: transparent; border: 0; }
+.sidebar:hover::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--sb-muted) 40%, transparent); }
+.sidebar-logo {
+  height: var(--hdr-h); padding: 0 16px 0 20px; background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-line); gap: 10px; cursor: default;
+}
+.sidebar-logo .sidebar-home { display: flex; align-items: center; gap: 10px; }
+.bi-logo-img { height: 40px; }
+.sidebar-logo .logo-fv { display: none; height: 34px; width: auto; }
+.app.nav-collapsed .sidebar-home { display: flex; }
+.app.nav-collapsed .sidebar-logo .bi-logo-img { display: none; }
+.app.nav-collapsed .sidebar-logo .logo-fv { display: block; }
+.app.nav-collapsed .sidebar-logo { padding: 0; justify-content: center; }
+@media (max-width: 860px) {
+  /* tela estreita: menu vira trilho de 64 px (mesma regra do CSS antigo, que esta' acima e perderia) */
+  .sidebar { width: var(--sb-w-rail); scrollbar-width: none; }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .main { margin-left: var(--sb-w-rail); }
+  .nav-item { width: 44px; min-height: 40px; height: 40px; margin: 0 auto 4px; padding: 0; justify-content: center; }
+  .nav-item svg { width: 18px !important; height: 18px !important; }
+  .nav-item.active::before { left: -14px; }
+  .nav-grupo + .nav-grupo { border-top: 1px solid var(--sb-line); margin-top: 6px; padding-top: 6px; }
+  .nav-label, .sidebar-logo .amb-badge, .sidebar-logo .bi-logo-img { display: none !important; }
+  .sidebar-home { display: flex !important; }
+  .sidebar-logo .logo-fv { display: block; }
+  .sidebar-logo { padding: 0; justify-content: center; }
+}
+
+/* Botao de recolher o menu (3 linhas, topo do menu -- Guia 4.2). Mantem o id #navToggle: o JS de
+   cada pagina continua o mesmo. */
+.nav-toggle {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  margin: 10px 0 4px 14px; border: 0; border-radius: var(--r); background: transparent;
+  color: var(--sb-muted); cursor: pointer;
+}
+.nav-toggle:hover { background: var(--sb-hover); color: var(--nav-text); }
+.nav-toggle svg { width: 20px; height: 20px; }
+.app.nav-collapsed .nav-toggle { margin: 10px auto 4px; }
+@media (max-width: 860px) { .nav-toggle { margin: 10px auto 4px; } }
+
+.nav-label {
+  font-family: var(--fonte-titulo); font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+  color: var(--sb-muted); text-transform: uppercase; padding: 16px 22px 6px;
+}
+.nav-grupo:first-of-type .nav-label { padding-top: 10px; }
+.nav-sep { height: 1px; margin: 8px 16px; background: var(--sb-line); }
+.nav-item {
+  position: relative; min-height: 40px; padding: 9px 12px; margin: 0 12px 2px; gap: 12px;
+  width: calc(100% - 24px); border-radius: var(--r); color: var(--nav-text);
+  font-family: var(--fonte-corpo); font-size: 14.5px; line-height: 1.3; border: 1px solid transparent;
+}
+.nav-item svg { color: var(--sb-muted); flex: 0 0 auto; }
+.nav-item:hover { background: var(--sb-hover); color: var(--nav-text); }
+.nav-item:hover svg { color: var(--nav-text); }
+.nav-item.active {
+  background: var(--sb-active); border-color: var(--sb-active-bd); color: var(--heading);
+  font-weight: 700; box-shadow: none;
+}
+html:not(.light-mode) .nav-item.active { color: #fff; }
+.nav-item.active svg { color: var(--link); }
+.nav-item.active::before {
+  content: ""; position: absolute; left: -12px; top: 50%; width: 3px; height: 18px;
+  transform: translateY(-50%); border-radius: 0 3px 3px 0; background: var(--sb-marker);
+}
+/* Trilho (menu recolhido ou tela estreita): 72 px, item quadrado de 44x40 centralizado, icone de
+   18 px como no menu aberto (o CSS antigo da pagina aumentava pra 22 px) e SEM barra de rolagem
+   visivel -- a roda do mouse continua rolando. */
+.app.nav-collapsed .sidebar { width: var(--sb-w-rail); scrollbar-width: none; }
+.app.nav-collapsed .sidebar::-webkit-scrollbar { display: none; }
+.app.nav-collapsed .main { margin-left: var(--sb-w-rail); }
+.app.nav-collapsed .nav-item {
+  width: 44px; min-height: 40px; height: 40px; margin: 0 auto 4px; padding: 0; justify-content: center;
+}
+.app.nav-collapsed .nav-item svg { width: 18px; height: 18px; }
+.app.nav-collapsed .nav-item.active::before { left: -14px; }
+.app.nav-collapsed .nav-toggle { width: 44px; }
+.app.nav-collapsed .nav-label { display: none; }
+.app.nav-collapsed .nav-grupo + .nav-grupo { border-top: 1px solid var(--sb-line); margin: 6px 14px 0; padding-top: 6px; }
+.sidebar-footer {
+  border-top: 1px solid var(--sb-line); color: var(--sb-muted); font-size: 12px; padding: 14px 22px;
+}
+
+/* Barra superior da area principal */
+.top-banner {
+  height: var(--hdr-h); padding: 0 24px; background: var(--hdr-bg);
+  border-bottom: 1px solid var(--hdr-line); backdrop-filter: none; gap: 12px;
+}
+html.light-mode .top-banner { background: var(--hdr-bg); }   /* vence o degrade antigo do tema claro */
+.portal-nome {
+  font-family: var(--fonte-titulo); font-size: 14px; font-weight: 600; color: #fff;
+  padding-left: 14px; border-left: 1px solid rgba(255,255,255,.18); line-height: 22px; margin-right: auto;
+  white-space: nowrap;
+}
+.hdr-acoes { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.hdr-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border: 0; border-radius: var(--r); background: transparent; color: rgba(255,255,255,.85); cursor: pointer;
+}
+.hdr-btn:hover, .hdr-btn[aria-expanded="true"] { background: rgba(255,255,255,.10); color: #fff; }
+.hdr-btn svg { width: 19px; height: 19px; }
+.hdr-btn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--a); border: 0;
+  color: #fff; font-family: var(--fonte-titulo); font-size: 12.5px; font-weight: 600;
+}
+
+/* Configuracoes (engrenagem): painel com o seletor de tema (padrao, secao 5) */
+.cfg { position: relative; }
+.cfg-painel {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 300; width: max-content; min-width: 260px;
+  padding: 14px; border-radius: var(--r-card); background: var(--card); color: var(--k);
+  border: 1px solid var(--line); box-shadow: var(--sombra-1);
+}
+.cfg-titulo { margin: 0 0 4px; font-family: var(--fonte-titulo); font-size: 14px; font-weight: 600; color: var(--heading); }
+.cfg-rot { margin: 10px 0 6px; font-size: 13px; font-weight: 700; color: var(--g-on-fill); }
+.cfg-tv { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; width: 100%; padding: 8px 12px; text-align: left; }
+.cfg-tv svg { grid-row: span 2; align-self: center; color: var(--link); }
+.cfg-tv small { grid-column: 2; font-family: var(--fonte-corpo); font-size: 12px; font-weight: 400; color: var(--g); }
+.cfg-tv[aria-current="page"] { border-color: var(--link); background: var(--tint); }
+.seletor-tema {
+  display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--field);
+  border-radius: 10px; background: var(--controle-bg);
+}
+.seletor-tema button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--g); font: inherit; font-size: 14px; cursor: pointer;
+}
+.seletor-tema button:hover { background: var(--fill); color: var(--k); }
+.seletor-tema button[aria-checked="true"] { background: var(--destaque); color: var(--on-destaque); }
+.seletor-tema button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.seletor-tema svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Area de conteudo. min-width:0: sem isso o item flex nao encolhe abaixo da largura da tabela e a
+   PAGINA inteira rolava pro lado (barra e botoes fora da tela em ~820 px) -- a tabela e' quem rola. */
+.main { min-width: 0; }
+.content { padding: 20px 32px 32px; background: var(--bg); }
+footer {
+  padding: 14px 32px; border-top: 1px solid var(--line); color: var(--g); font-size: 12px; background: var(--bg);
+}
+
+/* ===================== 5. CONTEUDO: TITULO, BOTOES, KPIs, CARDS ===================== */
+/* Regra 1.4: titulo + contexto a esquerda, acoes a direita, na mesma linha; quebra sozinho. */
+.trilha { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; font-size: 13px; color: var(--g); }
+.trilha a { color: var(--g); text-decoration: none; }
+.trilha a:hover { color: var(--link); text-decoration: underline; }
+.trilha .sep { color: var(--g-off); }
+.trilha b { color: var(--heading); font-weight: 700; }
+.cabecalho-tela { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+.cabecalho-tela .top-banner-text { min-width: 0; margin-right: auto; }
+/* Voltar / Inicio a esquerda do titulo (inseridos pelo fusopar-tema.js) */
+.tela-nav { display: flex; gap: 6px; align-self: center; }
+.btn-ico-q { width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; color: var(--g-on-fill); }
+.btn-ico-q:hover { color: var(--link); }
+.btn-ico-q svg { width: 18px; height: 18px; }
+.cabecalho-tela h1, .cabecalho-tela h2 {
+  margin: 0; font-family: var(--fonte-titulo); font-size: 26px; font-weight: 700; line-height: 1.2;
+  color: var(--heading); letter-spacing: -.01em;
+}
+.cabecalho-tela .top-banner-text p { margin: 2px 0 0; font-size: 14px; color: var(--g); }
+.cabecalho-tela .top-actions, .cabecalho-tela .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* Botoes (padrao 2.1/2.2, anexo A.4): abracam o conteudo, com fundo e borda; UM principal por tela */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 34px;
+  border-radius: var(--r); border: 1px solid var(--field); background: var(--controle-bg); color: var(--k);
+  font-family: var(--fonte-titulo); font-size: 13.5px; font-weight: 600; line-height: 1.4;
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--fill); }
+.btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.btn-principal { background: var(--destaque); border-color: var(--destaque); color: var(--on-destaque); }
+.btn-principal:hover { background: var(--destaque-hover); border-color: var(--destaque-hover); }
+/* Reimpressao de Etiquetas usa .btn.prim como acao principal (Buscar) */
+.btn.prim { background: var(--destaque); border-color: var(--destaque); color: var(--on-destaque); filter: none; }
+.btn.prim:hover { background: var(--destaque-hover); border-color: var(--destaque-hover); filter: none; }
+.btn .contador { padding: 0 6px; border-radius: 999px; background: var(--tint); color: var(--link); font-size: 12px; }
+
+/* "Atualizar agora": era um circulo branco no banner azul; vira o botao principal da tela */
+.btn-refresh {
+  width: auto; height: auto; min-height: 34px; padding: 6px 12px; gap: 6px; border-radius: var(--r);
+  background: var(--destaque); border: 1px solid var(--destaque); color: var(--on-destaque);
+  font-family: var(--fonte-titulo); font-size: 13.5px; font-weight: 600;
+}
+.btn-refresh:hover { background: var(--destaque-hover); border-color: var(--destaque-hover); }
+.btn-refresh svg { width: 16px; height: 16px; }
+.btn-refresh .rot { white-space: nowrap; }
+
+/* "Ver na TV" (Meta de Separacao): era botao flutuante no canto; agora e' acao secundaria do titulo */
+:root .cabecalho-tela .tv-cta {
+  /* z-index:auto: ele herdava z-index:300 do tempo em que flutuava no canto; dentro de um flex
+     (.top-actions) item flex RESPEITA z-index mesmo sem position, e passava por cima do painel de
+     Configuracoes (que vive no cabecalho, z-index 50). */
+  position: static; z-index: auto; box-shadow: none; transform: none; background: var(--controle-bg); color: var(--k);
+  border: 1px solid var(--field); padding: 6px 12px; font-size: 13.5px;
+}
+:root .cabecalho-tela .tv-cta:hover { background: var(--fill); box-shadow: none; transform: none; }
+
+/* Indicador "atualizado hh:mm" -- selo neutro, ponto verde (erro: vermelho) */
+.live {
+  min-height: 34px; padding: 6px 12px; gap: 7px; border-radius: 999px; font-size: 13px; font-weight: 400;
+  color: var(--g-on-fill); background: var(--controle-bg); border: 1px solid var(--field);
+}
+.live .dot { background: var(--ok); animation: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+.live.erro { background: color-mix(in srgb, var(--err) 10%, var(--controle-bg)); border-color: color-mix(in srgb, var(--err) 40%, transparent); color: var(--err); }
+.live.erro .dot { background: var(--err); box-shadow: none; }
+
+/* KPIs (Guia 6.10): rotulo pequeno, numero em Poppins Bold, apoio */
+.kpi-grid { gap: 16px; margin-bottom: 20px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 16px 20px; box-shadow: var(--sombra-0);
+}
+html.light-mode .kpi { border-color: transparent; }
+.kpi .label {
+  font-family: var(--fonte-corpo); font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+  color: var(--g); text-transform: uppercase;
+}
+.kpi .label svg { color: var(--c); }
+.kpi .value {
+  font-family: var(--fonte-titulo); font-size: 28px; font-weight: 700; color: var(--heading);
+  margin-top: 4px; letter-spacing: -.01em;
+}
+.kpi .sub { font-size: 13px; color: var(--g); }
+.kpi.accent, .kpi.alerta { border-top: 1px solid var(--line); }
+html.light-mode .kpi.accent, html.light-mode .kpi.alerta { border-top-color: transparent; }
+.kpi.accent .value { color: var(--g); }
+.kpi.alerta .value { color: var(--link); }
+
+/* Card de conteudo (widget) */
+.widget {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);
+  box-shadow: var(--sombra-0);
+}
+html.light-mode .widget { border-color: transparent; }
+.widget-header { padding: 12px 18px; background: transparent; border-bottom: 1px solid var(--line); }
+.widget-title { font-family: var(--fonte-titulo); font-size: 15px; font-weight: 600; color: var(--heading); }
+.widget-title svg { color: var(--link); }
+
+/* Abas de tipo (Todos / OVs / OTs / Beneficiamento...) -- Guia 5.2: texto cinza; ativa em
+   azul-marinho bold com sublinhado ciano de 2 px; linha de base; 4 px entre abas. Eram pilulas. */
+.type-tabs { gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.type-tab, html.light-mode .type-tab {
+  padding: 10px 12px; border: 0; border-radius: 0; background: none; color: var(--g);
+  font-family: var(--fonte-corpo); font-size: 15px; font-weight: 400; box-shadow: inset 0 -2px 0 transparent;
+}
+.type-tab:hover { color: var(--k); border: 0; background: none; }
+.type-tab.active, html.light-mode .type-tab.active {
+  color: var(--heading); font-weight: 700; background: none; border: 0; box-shadow: inset 0 -2px 0 var(--c);
+}
+
+/* Linha de cards dos rankings (.rk-wrap e' flex): sem min-width:0 um card com tabela larga nao
+   encolhia e empurrava a pagina pro lado (Ranking de Expedicao: 1.922 px numa tela de 1.400). */
+.rk-wrap > * { min-width: 0; }
+/* O 1o card (grafico semanal) tinha largura FIXA (flex:0 0 864px): com o 2o card no minimo de 280 px
+   a soma passava da tela. Ele agora pode encolher (o SVG do grafico estica sozinho). */
+:root .rk-wrap > .rk-card:first-child { flex-shrink: 1; min-width: 0; }
+
+/* ===================== 6. FILTROS E TABELAS ===================== */
+.filters input, .filters select, .ms-btn {
+  min-height: 34px; padding: 6px 11px; border-radius: var(--r); border: 1px solid var(--field);
+  background: var(--controle-bg); color: var(--k); font-family: var(--fonte-corpo); font-size: 14px;
+}
+html.light-mode .filters input, html.light-mode .filters select, html.light-mode .ms-btn { background: var(--controle-bg); border-color: var(--field); }
+.filters input::placeholder { color: var(--g); opacity: 1; }
+.filters input:focus, .filters select:focus {
+  outline: none; border-color: var(--a); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
+}
+.ms-btn:hover, .ms-dd.open .ms-btn { border-color: var(--link); }
+.ms-panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card);
+  box-shadow: var(--sombra-1); padding: 6px;
+}
+html.light-mode .ms-panel { background: var(--card); border-color: var(--line); }
+.ms-actions { border-bottom: 1px solid var(--line); }
+.ms-actions button { background: var(--controle-bg); border: 1px solid var(--field); color: var(--g-on-fill); border-radius: var(--r-sm); }
+.ms-actions button:hover { border-color: var(--link); color: var(--link); }
+.ms-list label { border-radius: var(--r-sm); font-size: 14px; }
+.ms-list label:hover { background: var(--fill); }
+.ms-list input { accent-color: var(--a); }
+
+/* Tabela (padrao 3.1, anexo A.5): zebrada nos tres temas, hover um degrau acima, cabecalho sem
+   caixa alta (Guia 5.1) */
+table { font-size: 14px; }
+thead th {
+  background: var(--card); box-shadow: inset 0 -1px 0 var(--line);
+  font-family: var(--fonte-corpo); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none;
+  color: var(--g-on-fill); padding: 11px 12px;
+}
+html.light-mode thead th { background: var(--card); color: var(--g-on-fill); }
+th .arr { color: var(--link); opacity: 1; }
+tbody tr { border-bottom: 0; border-top: 1px solid var(--row-line); }
+tbody tr:nth-child(even) td { background: var(--row-alt); }
+tbody tr:hover td { background: var(--row-hover); }
+tbody tr[aria-selected="true"] td { background: var(--row-sel, var(--tint)); }
+td { padding: 10px 12px; color: var(--k); }
+.mono { font-family: var(--fonte-corpo); font-size: 14px; font-weight: 700; letter-spacing: .01em; }
+td.mono:first-child { color: var(--link); }
+
+/* ===================== 7. SELOS, TOASTS, VAZIO, TRANSICAO ===================== */
+/* Selo de situacao (Guia 5.7): pilula com ponto + texto, fundo da cor a ~12%. A cor nunca e' o
+   unico sinal -- o texto do status vai junto. */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-family: var(--fonte-corpo); font-size: 12.5px; font-weight: 700; line-height: 20px;
+  --selo: var(--g);
+  color: var(--selo); background: color-mix(in srgb, var(--selo) 13%, transparent);
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.b-aberto, .b-waved { --selo: var(--link); }                                   /* em curso */
+.b-inproc { --selo: var(--c); color: var(--heading); }                          /* etapa interna */
+html:not(.light-mode) .b-inproc { color: var(--c); }
+.b-ok, .b-ship { --selo: var(--ok); }                                           /* concluido */
+.b-loaded { --selo: var(--a); }
+html:not(.light-mode) .b-loaded { --selo: var(--link); }
+.b-cancel { --selo: var(--err); }
+.b-outro { --selo: var(--g); }
+html.light-mode .b-ok, html.light-mode .b-ship { color: var(--ok); }
+html.light-mode .b-cancel { color: var(--err); }
+html.light-mode .b-outro { color: var(--g-on-fill); }
+html.light-mode .b-waved, html.light-mode .b-aberto { color: var(--link); }
+html.light-mode .b-loaded { color: var(--a); }
+/* Site: identificador, nao situacao -- chip neutro, sem ponto */
+.b-site { --selo: var(--g-on-fill); font-family: var(--fonte-corpo); color: var(--g-on-fill); background: var(--fill); }
+.b-site::before { display: none; }
+html.light-mode .b-site { color: var(--g-on-fill); }
+
+/* Toast (Guia 5.6): card com icone na cor funcional, canto superior direito */
+.fuso-toast {
+  background: var(--card); color: var(--k); border: 1px solid var(--line); border-radius: var(--r-card);
+  box-shadow: var(--sombra-1); font-family: var(--fonte-corpo); font-size: 14px; font-weight: 400;
+}
+.fuso-toast.t-info, .fuso-toast.t-success { background: var(--card); }
+:root #fuso-toast-container { top: auto; bottom: 20px; right: 20px; }
+.fuso-toast.t-info .ft-ico { color: var(--link); }
+.fuso-toast.t-success .ft-ico { color: var(--ok); }
+
+.empty { padding: 40px; color: var(--g); font-size: 14px; }
+
+/* Transicao de pagina ("Abrindo painel"): fundo da tela + marca, sem degrade azul */
+.pgt { background: var(--bg); color: var(--heading); }
+.pgt .mark { background: var(--hdr-bg); border-radius: var(--r-card); }
+.pgt .lbl { font-family: var(--fonte-titulo); font-weight: 600; color: var(--g); }
+
+/* ===================== 8. COMPONENTES INJETADOS POR SCRIPT ===================== */
+/* Seletor de data (data-global.js): o CSS dele ja' usa --card/--border/--text/--blue (ponte, secao
+   2). Aqui so' o que estava fixo em cor direta. :root na frente = vence o <style> injetado depois. */
+:root .fuso-data-btn, :root .fuso-data-seta {
+  min-height: 34px; background: var(--controle-bg); border-color: var(--field); color: var(--k); border-radius: var(--r);
+  font-family: var(--fonte-titulo); font-size: 13.5px; font-weight: 600;
+}
+:root .fuso-data-seta { height: 34px; width: 30px; }
+:root .fuso-data-btn:hover, :root .fuso-data-seta:hover:not(:disabled) { background: var(--fill); border-color: var(--field); }
+:root .fuso-data-btn.hist { border-color: var(--warn); color: var(--warn); }
+:root .fuso-data-tag { background: color-mix(in srgb, var(--warn) 18%, transparent); }
+:root .fuso-data-panel { background: var(--card); border-color: var(--line); color: var(--k); box-shadow: var(--sombra-1); }
+:root .fuso-cal-dia, :root .fuso-cal-nav, :root .fuso-data-rap button, :root .fuso-data-links a { color: var(--k); }
+:root .fuso-data-rap button, :root .fuso-data-links a { border-color: var(--field); }
+:root .fuso-cal-dia.sel { background: var(--warn); color: var(--card); }
+:root .fuso-cal-dia.sel.hoje, :root .fuso-data-rap button[aria-pressed=true] { background: var(--destaque); border-color: var(--destaque); color: var(--on-destaque); }
+:root .fuso-cal-dia.hoje { border-color: var(--link); }
+
+/* Tarja DEV (ambiente.js) ao lado da marca, na barra superior */
+:root .amb-badge { font-family: var(--fonte-titulo); }
+
+/* Menu do avatar (auth.js) */
+:root .fa-menu { background: var(--card); border-color: var(--line); box-shadow: var(--sombra-1); color: var(--k); }
+:root .fa-menu-av { background: var(--a); }
+
+@media (max-width: 1100px) { .btn-refresh .rot { display: none; } }
+@media (max-width: 680px) { .content { padding: 16px; } .portal-nome { display: none; } }
+/* Modo TV (?tv=1): a pagina ja' esconde menu e barra; o titulo agora mora no conteudo e sai junto */
+body.tv .trilha, body.tv .cabecalho-tela, html.tv .trilha, html.tv .cabecalho-tela { display: none !important; }
+@media print { .sidebar, .top-banner, .pgt { display: none !important; } .main { margin-left: 0 !important; } }
