@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Lembrete do plugin fusopar no início da sessão. Só fala em repositório suportefusopar/;
+# fora disso não imprime nada. Nunca falha a sessão.
+set -u
+
+url=$(git remote get-url origin 2>/dev/null) || exit 0
+[[ $url =~ [:/]suportefusopar/([^/]+)$ ]] || exit 0
+repo=${BASH_REMATCH[1]%.git}
+raiz=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+cat <<TEXTO
+Projeto Fusopar (suportefusopar/$repo). Lembrete do plugin fusopar:
+- O CLAUDE.md deste projeto vence as regras do plugin.
+- Antes de criar login, cadastro de acesso, cliente do D365, tela ou deploy, veja se uma skill fusopar-* já resolve: fusopar-login, fusopar-cadastro-acesso, fusopar-d365, fusopar-design-system, fusopar-deploy-setup.
+- "Isso já existe?", "essa porta está livre?", "quem cuida de X?": fusopar-mapa-projetos.
+- Produção não se edita: trabalhe no clone local, branch e PR.
+- Nunca leia nem copie valores de .env, tokens ou chaves.
+TEXTO
+
+if [[ ! -f "$raiz/CLAUDE.md" ]]; then
+  echo "- Este repositório não tem CLAUDE.md: ofereça a skill fusopar-novo-projeto (só ofereça; não execute sem a pessoa pedir)."
+fi
+exit 0
