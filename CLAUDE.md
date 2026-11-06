@@ -5,7 +5,7 @@ Marketplace e plugin `fusopar` do Claude Code: skills e regras comuns da TI/IA d
 ## Comandos
 
 - Ambiente: `py -3.12 -m venv .venv` e `.venv/Scripts/python.exe -m pip install -r requirements-ci.txt`
-- Testes: `.venv/Scripts/python.exe -m pytest -q tests`
+- Testes: `.venv/Scripts/python.exe -m pytest -q tests` (inclui o hook em `tests/test_hook_contexto.py`, que precisa de `bash` e `git` no PATH; no Windows, o Git Bash)
 - Testes que vêm nas skills: `python -m unittest discover -s plugins/fusopar/skills/fusopar-deploy-setup/scripts/tests` e `python -m unittest discover -s plugins/fusopar/skills/preparing-git-repositories/tests`
 - Segredo: `python scripts/varrer_segredos.py .`
 - Plugin: `claude plugin validate .` e `claude plugin validate plugins/fusopar`

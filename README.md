@@ -39,10 +39,17 @@ A atualização automática em segundo plano de repositório privado depende de 
 | `fusopar-dev-migrate` | Migração controlada do desenvolvimento da VM para o Windows, a partir da auditoria |
 | `fusopar-login` | Tela de login do Portal RH em qualquer projeto (+ Entra ID em Next.js sem login) |
 | `preparing-git-repositories` | Auditoria e preparação de um projeto antes do primeiro commit ou push |
+| `fusopar-d365` | O que já se sabe do D365 F&O deste ambiente e qual projeto já resolveu cada coisa |
+| `fusopar-mapa-projetos` | Mapa dos projetos da VM: o que existe, portas, prefixos, bancos, fontes, quem cuida |
+| `fusopar-novo-projeto` | Roteiro de projeto novo, chamando as outras skills na ordem |
+
+## Lembrete no início da sessão
+
+Em repositório `suportefusopar/`, o plugin entrega ao Claude (não aparece para você) um lembrete de até 7 linhas: o CLAUDE.md do projeto vence, quais skills existem, produção não se edita, segredo não se lê. Sem CLAUDE.md no repositório, ele pede ao Claude para **oferecer** a `fusopar-novo-projeto`. Fora de repositório Fusopar, não faz nada.
 
 ## De onde vieram
 
-As 8 skills vieram de `P:\TI\IA\skills` em 06/11/2026, sem mudança: `plugins/fusopar/skills/ORIGEM.sha256` guarda o SHA-256 de cada arquivo e um teste confere. **A partir daqui, este repositório é a fonte.** A pasta `P:` fica intocada até o time decidir o que fazer com ela.
+As 8 primeiras skills vieram de `P:\TI\IA\skills` em 06/11/2026, sem mudança: `plugins/fusopar/skills/ORIGEM.sha256` guarda o SHA-256 de cada arquivo e um teste confere. **A partir daqui, este repositório é a fonte.** A pasta `P:` fica intocada até o time decidir o que fazer com ela.
 
 Projetos que têm cópia própria de alguma dessas skills em `.claude/skills/` podem removê-la depois de instalar o plugin; até lá, o Claude vê as duas.
 
