@@ -14,7 +14,7 @@
 
 - Changeset é **atômico**: uma operação recusada reverte todas (kanban, testado forçando item inexistente; Painel-Qualidade).
 - O envelope responde **200 mesmo com operação recusada**: o status de cada operação está na primeira linha `HTTP/1.1 xxx` da sub-resposta; inspecione o corpo multipart (kanban, 2026-09-17; Painel-Qualidade).
-- Custo: 50 linhas levaram ~48 s (~1 s/linha); timeout usado 180 s (kanban). Fallback sequencial se não vier um OK por item (kanban).
+- Custo: 50 linhas levaram ~48 s (~1 s/linha); timeout usado 180 s (kanban). Fallback sequencial se não vier um OK por item (kanban), **só depois de reler**: se o `$batch` deu timeout, o changeset pode ter sido aplicado e o fallback duplicaria cotação ou linha.
 - **A ordem das operações importa.** No Painel-Qualidade, a operação que deixa a última linha da OQ em Pass aprova a ordem no meio do changeset e todas as seguintes são recusadas ("a ordem de qualidade não está Aberta"), revertendo tudo. Regra: enviar primeiro o que não dispara a regra (2026-10-16, produção).
 - DELETE que o IIS barra na URL (chave com `ValidFromDate=1900-01-01T12:00:00Z`) só passa dentro de `$batch` (engenharia_produto, 2026-10-13).
 - No `$batch` só o 429 é reenviado: o D365 também usa 500 para recusa de regra de negócio, e repetir não ajuda (Painel-Qualidade).

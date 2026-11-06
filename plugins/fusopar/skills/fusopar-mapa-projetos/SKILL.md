@@ -35,7 +35,7 @@ Padrões do parque: um repositório com duas pastas (produção e dev), produç�
 
 ## Como atualizar o mapa
 
-Abra um PR no repositório `fusopar-ia` (branch `feat/` ou `fix/`) alterando só os dois arquivos de `references/`. No PR, diga a data da conferência na VM e o que mudou (projeto novo, porta, prefixo, branch, banco). Atualize também a data do retrato neste arquivo. Nunca ponha IP, host, domínio, e-mail, segredo ou chave: o teste do repositório reprova.
+Abra um PR no repositório `fusopar-ia` (branch `feat/` ou `fix/`) alterando os dois arquivos de `references/` e a data do retrato neste arquivo. No PR, diga a data da conferência na VM e o que mudou (projeto novo, porta, prefixo, branch, banco). Siga a regra de versão do CLAUDE.md do `fusopar-ia` (versão nova no `plugin.json` e entrada no `CHANGELOG.md`), senão a atualização não chega a quem já instalou. Nunca ponha IP, host, domínio, e-mail, segredo ou chave: o teste do repositório reprova.
 
 ## Referências
 

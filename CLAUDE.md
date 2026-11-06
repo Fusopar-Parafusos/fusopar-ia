@@ -13,7 +13,8 @@ Marketplace e plugin `fusopar` do Claude Code: skills e regras comuns da TI/IA d
 ## Regras que não se negociam
 
 - Mudança só por PR, lido por um colega antes do merge (conta do GitHub compartilhada: é combinado, não proteção).
-- Skill mudou → no mesmo PR: `ORIGEM.sha256` regenerado (`python scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`), versão nova no `plugin.json` e entrada no `CHANGELOG.md`.
+- Qualquer skill mudou → no mesmo PR: versão nova no `plugin.json` e entrada no `CHANGELOG.md`.
+- Uma das 8 skills migradas de `P:` mudou → também regenere o `ORIGEM.sha256` (`python scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`; regenerado no lugar, ele só cobre as 8 migradas). As skills escritas aqui (`fusopar-d365`, `fusopar-mapa-projetos`, `fusopar-novo-projeto`) não entram no manifesto.
 - A varredura acusou algo numa skill? Pare e mostre ao usuário. Nunca crie exceção na varredura para a CI passar.
 - `P:\TI\IA\skills` só se lê; não se escreve nem se apaga.
 - Nada de segredo, chave, senha, connection string ou e-mail pessoal no repositório.

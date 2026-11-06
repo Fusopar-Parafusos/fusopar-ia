@@ -66,9 +66,9 @@ As demais skills não apareceram copiadas nos projetos nesse levantamento.
 
 - Mudança só por PR, lido por um colega antes do merge. A conta do GitHub é compartilhada, então o GitHub não consegue exigir isso: é combinado.
 - Mudou uma skill? No mesmo PR:
-  1. regenere o manifesto: `python scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`;
-  2. suba a versão em `plugins/fusopar/.claude-plugin/plugin.json`;
-  3. escreva o que mudou no `plugins/fusopar/CHANGELOG.md`.
+  1. suba a versão em `plugins/fusopar/.claude-plugin/plugin.json`;
+  2. escreva o que mudou no `plugins/fusopar/CHANGELOG.md`;
+  3. se for uma das 8 migradas de `P:`, regenere o manifesto: `python scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`.
 - Nada de segredo, chave, senha ou e-mail pessoal. A CI faz uma varredura.
 
 ## Testes

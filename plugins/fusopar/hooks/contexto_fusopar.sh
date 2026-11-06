@@ -4,7 +4,10 @@
 set -u
 
 url=$(git remote get-url origin 2>/dev/null) || exit 0
+url=${url%/}
+shopt -s nocasematch
 [[ $url =~ [:/]suportefusopar/([^/]+)$ ]] || exit 0
+shopt -u nocasematch
 repo=${BASH_REMATCH[1]%.git}
 raiz=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 
@@ -17,7 +20,7 @@ Projeto Fusopar (suportefusopar/$repo). Lembrete do plugin fusopar:
 - Nunca leia nem copie valores de .env, tokens ou chaves.
 TEXTO
 
-if [[ ! -f "$raiz/CLAUDE.md" ]]; then
+if [[ ! -f "$raiz/CLAUDE.md" && ! -f "$raiz/.claude/CLAUDE.md" ]]; then
   echo "- Este repositório não tem CLAUDE.md: ofereça a skill fusopar-novo-projeto (só ofereça; não execute sem a pessoa pedir)."
 fi
 exit 0

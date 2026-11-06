@@ -52,6 +52,8 @@ def test_outro_dono_nao_imprime_nada(tmp_path: Path):
         "git@github.com:suportefusopar/x.git",
         "git@github-fusopar:suportefusopar/x.git",
         "https://github.com/suportefusopar/x",
+        "https://github.com/suportefusopar/x/",
+        "https://github.com/SuporteFusopar/x.git",
     ],
 )
 def test_projeto_fusopar_imprime_lembrete(tmp_path: Path, origin: str):
@@ -87,3 +89,23 @@ def test_hooks_json_registra_o_script_no_session_start():
     hooks = json.loads(HOOKS_JSON.read_text(encoding="utf-8"))["hooks"]["SessionStart"]
     comandos = [h["command"] for grupo in hooks for h in grupo["hooks"]]
     assert comandos == ['bash "${CLAUDE_PLUGIN_ROOT}/hooks/contexto_fusopar.sh"']
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "https://github.com/notsuportefusopar/x.git",
+        "https://github.com/suportefusopar-outro/x.git",
+        "https://github.com/suportefusopar/x/y.git",
+    ],
+)
+def test_dono_parecido_nao_imprime_nada(tmp_path: Path, origin: str):
+    resultado = _rodar(_repo(tmp_path / "r", origin))
+    assert (resultado.returncode, resultado.stdout, resultado.stderr) == (0, "", "")
+
+
+def test_claude_md_dentro_de_ponto_claude_conta(tmp_path: Path):
+    pasta = _repo(tmp_path / "r", "https://github.com/suportefusopar/x.git", claude_md=False)
+    (pasta / ".claude").mkdir()
+    (pasta / ".claude" / "CLAUDE.md").write_text("# projeto\n", encoding="utf-8")
+    assert "fusopar-novo-projeto" not in _rodar(pasta).stdout

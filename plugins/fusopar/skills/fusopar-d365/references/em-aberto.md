@@ -1,6 +1,6 @@
 # Em aberto: para os donos dos projetos revisarem
 
-Cada item diz o que diverge ou falta provar, **quem confirma** (o dono do projeto que é fonte) e **por que importa**. Enquanto um item estiver aberto, o corpo da skill traz só o consenso. Ao resolver: corrija o arquivo de referência e apague o item daqui.
+Cada item diz o que diverge ou falta provar, **quem confirma** (o dono do projeto que é fonte) e **por que importa**. Enquanto um item estiver aberto, o corpo da skill traz só o consenso. Ao resolver: corrija o arquivo de referência e apague o item daqui, num PR no `fusopar-ia` que siga a regra de versão do CLAUDE.md de lá (versão nova no `plugin.json` e entrada no `CHANGELOG.md`).
 
 ## A. Contradições entre projetos
 

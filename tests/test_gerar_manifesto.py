@@ -21,3 +21,16 @@ def test_manifesto_dentro_da_origem_nao_lista_a_si_mesmo(tmp_path: Path):
 
     caminhos = [linha.split("  ", 1)[1] for linha in saida.read_text(encoding="utf-8").splitlines()]
     assert caminhos == ["skill-a/SKILL.md"]
+
+
+def test_regenerar_no_lugar_fica_nas_pastas_do_manifesto_antigo(tmp_path: Path):
+    for pasta in ("migrada", "nova"):
+        (tmp_path / pasta).mkdir()
+        (tmp_path / pasta / "SKILL.md").write_text(pasta, encoding="utf-8")
+    saida = tmp_path / "ORIGEM.sha256"
+    saida.write_text("abc  migrada/SKILL.md\n", encoding="utf-8")
+
+    gerador.main(tmp_path, saida)
+
+    caminhos = [linha.split("  ", 1)[1] for linha in saida.read_text(encoding="utf-8").splitlines()]
+    assert caminhos == ["migrada/SKILL.md"]

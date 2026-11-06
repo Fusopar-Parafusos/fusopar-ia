@@ -74,9 +74,22 @@ def _skills_citadas_inexistentes(skill_md: Path, pastas: set[str]) -> list[str]:
     return sorted(citadas - pastas - {"fusopar-ia"})
 
 
-def test_skills_citadas_pelo_novo_projeto_existem():
+# Nomes de repositório/pasta que começam com "fusopar-" e não são skill.
+NOMES_DE_PROJETO = {"fusopar-ia", "fusopar-mcp", "fusopar-api", "fusopar-bi", "fusopar-painel-varejo", "fusopar-react-projeto"}
+HOOK = SKILLS.parent / "hooks" / "contexto_fusopar.sh"
+TEXTOS_QUE_CITAM_SKILLS = sorted(
+    [arquivo for nome in SKILLS_NOVAS for arquivo in (SKILLS / nome).rglob("*.md")] + [HOOK]
+)
+
+
+def test_as_tres_skills_novas_estao_presentes():
+    assert SKILLS_NOVAS <= {p.name for p in SKILLS.iterdir() if p.is_dir()}
+
+
+@pytest.mark.parametrize("arquivo", TEXTOS_QUE_CITAM_SKILLS, ids=lambda p: p.relative_to(SKILLS.parent).as_posix())
+def test_skills_citadas_existem(arquivo: Path):
     pastas = {p.name for p in SKILLS.iterdir() if p.is_dir()}
-    assert _skills_citadas_inexistentes(SKILLS / "fusopar-novo-projeto" / "SKILL.md", pastas) == []
+    assert _skills_citadas_inexistentes(arquivo, pastas | NOMES_DE_PROJETO) == []
 
 
 def test_detector_acusa_skill_inexistente(tmp_path: Path):
