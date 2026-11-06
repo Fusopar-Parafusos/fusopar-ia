@@ -5,7 +5,7 @@ description: Usar ao escrever, revisar ou depurar código que lê ou grava no Dy
 
 # D365 F&O na Fusopar
 
-> **RASCUNHO.** Consolidado de dois levantamentos (Painel-Qualidade e ~12 projetos da VM, 2026-11-06). Falta a revisão dos donos dos projetos: os pontos para eles estão em [references/em-aberto.md](references/em-aberto.md).
+> Consolidado de dois levantamentos (Painel-Qualidade e ~12 projetos da VM, 2026-11-06). Pontos ainda sem confirmação dos donos dos projetos ficam em [references/em-aberto.md](references/em-aberto.md): trate-os como "a confirmar" no seu caso.
 
 ## Visão geral
 
