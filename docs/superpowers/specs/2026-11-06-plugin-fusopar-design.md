@@ -88,6 +88,7 @@ fusopar-ia/
 
 ### 4.4 Hook
 - **`contexto_fusopar`** (SessionStart): no máximo ~15 linhas, só quando a pasta é um projeto Fusopar (repositório remoto em `suportefusopar/`): lembra que as skills `fusopar-*` existem, que o CLAUDE.md do projeto vence, que produção não se edita e que segredo não entra no repositório. Fora de projeto Fusopar, não injeta nada.
+- **Sugestão de projeto novo (decisão minha):** o mesmo hook acrescenta uma linha quando a pasta é um repositório `suportefusopar/` **sem CLAUDE.md**: diz ao Claude para oferecer a skill `fusopar-novo-projeto`. Ele só oferece; nada roda sem a pessoa pedir.
 - **Sem bloqueio de escrita no D365 pelo plugin** (decisão do time, 06/11): cada projeto decide. Quem quiser bloquear usa o `deny` nativo do `.claude/settings.json` do projeto, como o Painel de Qualidade já faz; `fusopar-d365` e `fusopar-novo-projeto` explicam como.
 
 ### 4.5 CI do repositório
@@ -113,7 +114,7 @@ fusopar-ia/
 1. Num Windows com o Claude Code e sem nada da Fusopar, os dois comandos do README instalam o plugin e as 11 skills aparecem.
 2. Pedido "crie a tela de login no padrão Fusopar" num projeto de teste aciona `fusopar-login` do plugin.
 3. `fusopar-novo-projeto`, num projeto de teste, oferece o `deny` do D365 e só o grava se a pessoa aceitar.
-4. Numa pasta que não é projeto Fusopar, o SessionStart não injeta nada; num projeto Fusopar, injeta só o bloco curto.
+4. Numa pasta que não é projeto Fusopar, o SessionStart não injeta nada; num projeto Fusopar, injeta só o bloco curto. Num repositório Fusopar sem CLAUDE.md, o Claude oferece `fusopar-novo-projeto` sem executá-la.
 5. Uma mudança via PR (sobe versão) chega a quem já instalou com a atualização do marketplace.
 6. CI verde no repositório.
 
