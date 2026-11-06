@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  Modelo da tela de login Fusopar em HTML puro, para projetos sem React
+  (PHP, Vite vanilla, Django, Blazor...). Mesmas classes e mesmo CSS do
+  LoginPage.tsx. Troque os pontos marcados com TROCAR.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Entrar · Portal RH Fusopar</title>
+    <!-- login-tokens.css só se o projeto não tem os tokens Fusopar. -->
+    <link rel="stylesheet" href="login-tokens.css" />
+    <link rel="stylesheet" href="login.css" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+      .login__notice svg { flex-shrink: 0; margin-top: 1px; width: 20px; height: 20px; }
+      .login-btn svg { flex-shrink: 0; }
+      .login__photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <main class="login dark">
+      <section class="login__brand" aria-label="Fusopar Intelligence">
+        <div class="login__photo-frame">
+          <img src="img/parafusos-porca-arruela.webp" alt="" class="login__photo" fetchpriority="high" />
+        </div>
+
+        <!-- TROCAR: cole aqui o <svg> de BiLogo.tsx, com class="login__logo"
+             (fillRule → fill-rule, clipRule → clip-rule, className → class).
+             Não redesenhe nem mude cores. -->
+        <svg class="login__logo" viewBox="0 0 4559.1 1338.6" role="img" aria-label="FUSOPAR Intelligence"></svg>
+
+        <div class="login__intro">
+          <div class="login__headline-group">
+            <!-- TROCAR: tipo do sistema, nome e frase de uma linha. -->
+            <p class="login__eyebrow">Portal interno</p>
+            <h1 class="login__headline">Portal RH</h1>
+            <p class="login__lead">Pessoas, jornada, avaliações e resultados, em um só lugar.</p>
+          </div>
+
+          <div class="login__awards">
+            <p class="login__awards-label">Reconhecimentos Great Place to Work · 2025</p>
+            <ul class="login__seals">
+              <li><img src="img/gptw-industria-2025.svg" class="login__seal" alt="Great Place To Work: Melhores Empresas Para Trabalhar, Indústria, Brasil 2025" /></li>
+              <li><img src="img/gptw-rio-grande-do-sul-2025.svg" class="login__seal" alt="Great Place To Work: Melhores Empresas Para Trabalhar no Rio Grande do Sul, Brasil 2025" /></li>
+              <li><img src="img/gptw-serra-gaucha-2025.svg" class="login__seal" alt="Great Place To Work: Melhores Empresas Para Trabalhar na Serra Gaúcha, Brasil 2025" /></li>
+              <li><img src="img/gptw-varejo-2025.png" class="login__seal" alt="Great Place To Work: Melhores Empresas Para Trabalhar, Varejo, Brasil 2025" /></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="login__panel">
+        <p class="login__company">Fusopar Parafusos</p>
+
+        <div class="login__form">
+          <header class="login__heading">
+            <h2 class="login__title">Entrar</h2>
+            <p class="login__text">Use a sua conta corporativa Microsoft da Fusopar.</p>
+          </header>
+
+          <!-- TROCAR: action/método do login que o projeto JÁ tem. -->
+          <form method="post" action="/auth/login">
+            <button type="submit" class="login-btn">
+              <svg viewBox="0 0 21 21" width="21" height="21" aria-hidden="true">
+                <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+                <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+                <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+                <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+              </svg>
+              Entrar com Microsoft
+            </button>
+          </form>
+
+          <!-- TROCAR: quem pode entrar neste sistema. Ícone: Lock do Lucide. -->
+          <p class="login__notice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Acesso restrito a colaboradores com papel liberado pelo RH.
+          </p>
+        </div>
+
+        <footer class="login__footer">
+          <span>© <span id="ano">2026</span> Fusopar Parafusos</span>
+          <span>Autenticação Microsoft Entra ID</span>
+        </footer>
+      </div>
+    </main>
+    <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+  </body>
+</html>

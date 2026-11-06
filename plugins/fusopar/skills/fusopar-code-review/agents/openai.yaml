@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fusopar Code Review"
+  short_description: "Revisão técnica de branches e PRs antes do merge"
