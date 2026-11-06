@@ -39,11 +39,25 @@ def test_versao_no_changelog():
     assert re.search(rf"^## {re.escape(versao)}\b", CHANGELOG.read_text(encoding="utf-8"), re.MULTILINE)
 
 
-@pytest.mark.parametrize("pasta", PASTAS_DE_SKILL, ids=lambda p: p.name)
-def test_skill_md_com_nome_igual_a_pasta(pasta: Path):
+def _validar_skill_md(pasta: Path) -> None:
     texto = (pasta / "SKILL.md").read_text(encoding="utf-8")
     partes = texto.split("---", 2)
     assert texto.startswith("---") and len(partes) == 3, f"{pasta.name}: SKILL.md sem frontmatter"
     frontmatter = yaml.safe_load(partes[1])
-    assert frontmatter["name"] == pasta.name
-    assert str(frontmatter.get("description", "")).strip()
+    assert frontmatter.get("name") == pasta.name, f"{pasta.name}: name do frontmatter diferente da pasta"
+    descricao = frontmatter.get("description")
+    assert isinstance(descricao, str) and descricao.strip(), f"{pasta.name}: description vazia"
+
+
+@pytest.mark.parametrize("pasta", PASTAS_DE_SKILL, ids=lambda p: p.name)
+def test_skill_md_com_nome_igual_a_pasta(pasta: Path):
+    _validar_skill_md(pasta)
+
+
+@pytest.mark.parametrize("descricao", ["", "   ", '""'])
+def test_skill_md_com_description_vazia_falha(tmp_path: Path, descricao: str):
+    pasta = tmp_path / "skill-x"
+    pasta.mkdir()
+    (pasta / "SKILL.md").write_text(f"---\nname: skill-x\ndescription: {descricao}\n---\ncorpo\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match="skill-x: description vazia"):
+        _validar_skill_md(pasta)

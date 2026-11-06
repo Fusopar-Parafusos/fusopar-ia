@@ -38,6 +38,11 @@ NAO_ACUSA = [
 ]
 
 
+def test_acusa_valor_real_em_env_example(tmp_path: Path):
+    (tmp_path / "env.example").write_text("CLIENT_SECRET=" + "Xy7~abc.Def8Qw\n", encoding="utf-8")
+    assert [(a.caminho, a.linha) for a in varredura.varrer(tmp_path)] == [("env.example", 1)]
+
+
 @pytest.mark.parametrize("linha", ACUSA)
 def test_acusa_segredo(tmp_path: Path, linha: str):
     (tmp_path / "config.txt").write_text(f"primeira\n{linha}\n", encoding="utf-8")

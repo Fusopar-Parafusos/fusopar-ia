@@ -22,7 +22,7 @@ REGRA_CONNECTION_STRING = re.compile(r"[a-z][a-z0-9+]*://[^\s:/@\"']+:(?P<senha>
 MARCADOR_DE_MODELO = re.compile(r"%s|\{[^}]*\}|\$\{[^}]*\}|\$[A-Za-z_]+|<[^>]*>")
 
 # Atribuição a um nome que sugere segredo, com valor de 8+ caracteres contendo letra e dígito.
-# Não vale para arquivos de exemplo (env.example, .env.example), que só trazem nomes e marcadores.
+# Vale também para env.example: é onde um valor real costuma ser colado por engano.
 REGRA_ATRIBUICAO = re.compile(
     r"(?i)[a-z_]*(password|passwd|senha|secret|api_key|apikey|token)[a-z_]*[\"']?\s*[:=]\s*[\"']?"
     r"(?P<valor>[^\s\"'<>]{8,})"
@@ -35,25 +35,20 @@ class Achado(NamedTuple):
     regra: str
 
 
-def _arquivo_de_exemplo(caminho: Path) -> bool:
-    return caminho.name.endswith(".example")
-
-
 def _parece_segredo(valor: str) -> bool:
     return bool(re.search(r"[A-Za-z]", valor) and re.search(r"\d", valor))
 
 
-def _regra_da_linha(linha: str, exemplo: bool) -> str | None:
+def _regra_da_linha(linha: str) -> str | None:
     for nome, padrao in REGRAS_ESPECIFICAS:
         if padrao.search(linha):
             return nome
     url = REGRA_CONNECTION_STRING.search(linha)
     if url and not MARCADOR_DE_MODELO.fullmatch(url.group("senha")):
         return "connection_string_com_senha"
-    if not exemplo:
-        casamento = REGRA_ATRIBUICAO.search(linha)
-        if casamento and _parece_segredo(casamento.group("valor")):
-            return "atribuicao_de_segredo"
+    casamento = REGRA_ATRIBUICAO.search(linha)
+    if casamento and _parece_segredo(casamento.group("valor")):
+        return "atribuicao_de_segredo"
     return None
 
 
@@ -70,9 +65,8 @@ def varrer(raiz: Path) -> list[Achado]:
         if b"\x00" in conteudo[:8192]:
             continue
         texto = conteudo.decode("utf-8", errors="replace")
-        exemplo = _arquivo_de_exemplo(caminho)
         for numero, linha in enumerate(texto.splitlines(), start=1):
-            regra = _regra_da_linha(linha, exemplo)
+            regra = _regra_da_linha(linha)
             if regra:
                 achados.append(Achado(caminho.relative_to(raiz).as_posix(), numero, regra))
     return achados

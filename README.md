@@ -44,7 +44,16 @@ A atualização automática em segundo plano de repositório privado depende de 
 
 As 8 skills vieram de `P:\TI\IA\skills` em 06/11/2026, sem mudança: `plugins/fusopar/skills/ORIGEM.sha256` guarda o SHA-256 de cada arquivo e um teste confere. **A partir daqui, este repositório é a fonte.** A pasta `P:` fica intocada até o time decidir o que fazer com ela.
 
-Projetos que têm cópia própria de alguma dessas skills (por exemplo, `fusopar-login` em `.claude/skills/`) podem removê-la depois de instalar o plugin; até lá, o Claude vê as duas.
+Projetos que têm cópia própria de alguma dessas skills em `.claude/skills/` podem removê-la depois de instalar o plugin; até lá, o Claude vê as duas.
+
+**Pendência (Fase 3):** cópias de `fusopar-login` encontradas nas pastas da VM em 06/11/2026, em duas versões diferentes:
+
+| Pasta na VM | Versão |
+|---|---|
+| `dashbord-Azure_Lake`, `engenharia_produto_dev`, `site_faturamento`, `painel_cipa` | 8902be7e |
+| `site_rh`, `site_rh-dev`, `wt-portalrh-seguranca-dev` | 95dda2e2 |
+
+As demais skills não apareceram copiadas nos projetos nesse levantamento.
 
 ## Contribuir
 
