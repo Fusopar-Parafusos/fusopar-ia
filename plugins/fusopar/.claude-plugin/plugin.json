@@ -1,0 +1,8 @@
+{
+  "name": "fusopar",
+  "version": "0.1.0",
+  "description": "Skills e regras da casa: login, cadastro de acesso, design system, deploy, revisão e migração do desenvolvimento para fora da VM.",
+  "author": {
+    "name": "TI Fusopar"
+  }
+}

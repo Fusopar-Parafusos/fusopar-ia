@@ -1,0 +1,16 @@
+{
+  "name": "fusopar",
+  "owner": {
+    "name": "TI Fusopar"
+  },
+  "metadata": {
+    "description": "Base comum da TI e do time de IA da Fusopar para o Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "fusopar",
+      "source": "./plugins/fusopar",
+      "description": "Skills e regras da casa: login, cadastro de acesso, design system, deploy, revisão e migração do desenvolvimento para fora da VM."
+    }
+  ]
+}

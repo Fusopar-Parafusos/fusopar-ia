@@ -1,7 +1,65 @@
 # fusopar-ia
 
-Base comum da TI e do time de IA da Fusopar para o Claude Code: o plugin `fusopar`, com as skills e regras da casa.
+Base comum da TI e do time de IA da Fusopar para o Claude Code: o plugin `fusopar`, com as skills e regras da casa. Cada projeto continua com o seu jeito; o plugin oferece o que já foi resolvido. **O CLAUDE.md de cada projeto sempre vence o plugin.**
 
-**Situação:** em desenho. O desenho está em `docs/superpowers/specs/2026-11-06-plugin-fusopar-design.md` (PR #1). Nada para instalar ainda.
+Desenho: `docs/superpowers/specs/2026-11-06-plugin-fusopar-design.md`.
 
-Regra do repositório: mudança só por PR, lido por um colega antes do merge.
+## Instalar
+
+No Claude Code (CLI ou aba Code do app), com acesso ao GitHub `suportefusopar`:
+
+```
+/plugin install fusopar --marketplace suportefusopar/fusopar-ia
+```
+
+Em versões do Claude Code anteriores à 2.1.275, em dois passos:
+
+```
+/plugin marketplace add suportefusopar/fusopar-ia
+/plugin install fusopar@fusopar
+```
+
+## Atualizar
+
+```
+/plugin marketplace update fusopar
+```
+
+A atualização automática em segundo plano de repositório privado depende de token no ambiente; o comando acima é o caminho garantido.
+
+## Skills
+
+| Skill | Para quê |
+|---|---|
+| `fusopar-cadastro-acesso` | Cadastro de usuários e controle de acesso por tela no padrão Fusopar |
+| `fusopar-code-review` | Revisão de branch, PR, commit ou intervalo antes do merge (e retrospectiva) |
+| `fusopar-deploy-setup` | CI/CD e deploy automático para a VM Linux, com janela, healthcheck e rollback |
+| `fusopar-design-system` | Interface no padrão Fusopar (3 temas, menu lateral, tabela antes de card) |
+| `fusopar-dev-audit` | Auditoria só leitura de um projeto na VM antes de levar o desenvolvimento para o Windows |
+| `fusopar-dev-migrate` | Migração controlada do desenvolvimento da VM para o Windows, a partir da auditoria |
+| `fusopar-login` | Tela de login do Portal RH em qualquer projeto (+ Entra ID em Next.js sem login) |
+| `preparing-git-repositories` | Auditoria e preparação de um projeto antes do primeiro commit ou push |
+
+## De onde vieram
+
+As 8 skills vieram de `P:\TI\IA\skills` em 06/11/2026, sem mudança: `plugins/fusopar/skills/ORIGEM.sha256` guarda o SHA-256 de cada arquivo e um teste confere. **A partir daqui, este repositório é a fonte.** A pasta `P:` fica intocada até o time decidir o que fazer com ela.
+
+Projetos que têm cópia própria de alguma dessas skills (por exemplo, `fusopar-login` em `.claude/skills/`) podem removê-la depois de instalar o plugin; até lá, o Claude vê as duas.
+
+## Contribuir
+
+- Mudança só por PR, lido por um colega antes do merge. A conta do GitHub é compartilhada, então o GitHub não consegue exigir isso: é combinado.
+- Mudou uma skill? No mesmo PR:
+  1. regenere o manifesto: `python scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`;
+  2. suba a versão em `plugins/fusopar/.claude-plugin/plugin.json`;
+  3. escreva o que mudou no `plugins/fusopar/CHANGELOG.md`.
+- Nada de segredo, chave, senha ou e-mail pessoal. A CI faz uma varredura.
+
+## Testes
+
+```
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-ci.txt
+.venv/Scripts/python.exe -m pytest -q tests
+claude plugin validate .
+```

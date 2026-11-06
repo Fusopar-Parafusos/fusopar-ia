@@ -16,7 +16,7 @@ def main(origem: Path, saida: Path) -> int:
     linhas = sorted(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(origem).as_posix()}"
         for p in origem.rglob("*")
-        if p.is_file() and not _ignorado(p.relative_to(origem))
+        if p.is_file() and not _ignorado(p.relative_to(origem)) and p.resolve() != saida.resolve()
     )
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text("\n".join(linhas) + "\n", encoding="utf-8", newline="\n")
