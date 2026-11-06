@@ -1,0 +1,16 @@
+{
+  "description": "Lembrete curto das regras e skills Fusopar no início da sessão, só em repositórios suportefusopar/.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/contexto_fusopar.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

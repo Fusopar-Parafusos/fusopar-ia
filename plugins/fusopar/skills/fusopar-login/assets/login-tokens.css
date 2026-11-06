@@ -1,0 +1,53 @@
+/*
+ * Tokens mínimos do tema escuro Fusopar usados pela tela de login.
+ *
+ * Use SÓ em projeto que ainda não tem os tokens do design system (procure
+ * `--canvas`, `--surface`, `--muted` no CSS global). Se já tem, NÃO importe
+ * este arquivo: `.login.dark` é mais específico que `.dark` e passaria por
+ * cima dos tokens do projeto.
+ *
+ * Valores copiados de src/styles/tokens.css (bloco .dark) do Portal RH.
+ */
+
+.login.dark {
+  color-scheme: dark;
+
+  --canvas: #0a1422;   /* fundo da página e degradês sobre a foto */
+  --surface: #0f1d31;  /* painel de entrada à direita */
+  --text: #e6edf5;
+  --text-2: #e6edf5;   /* título "Entrar" */
+  --muted: #b4c3d6;    /* textos secundários, rodapé, aviso */
+  --blue-600: #38bdf8; /* eyebrow "Portal interno" */
+  --on-solid: #ffffff; /* logotipo (FUSOPAR em branco) */
+
+  /* Fontes: troque pelos nomes registrados no projeto (next/font, @font-face). */
+  --font-poppins: "Poppins";
+  --font-carlito: "Carlito";
+}
+
+/* Só se o projeto não carrega as fontes de outro jeito. Ajuste os caminhos
+   para onde copiar assets/fonts. Licenças OFL ao lado dos arquivos. */
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/Poppins-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Carlito";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/Carlito-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Carlito";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/Carlito-Bold.woff2") format("woff2");
+}
+
+.login {
+  font-family: var(--font-carlito), sans-serif;
+}

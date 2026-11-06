@@ -1,0 +1,9 @@
+# Metadados opcionais para runtimes de agente compatíveis com agentskills.io
+# que leem configuracao por-agente (ex.: OpenAI-style agent configs).
+# Claude Code ignora este arquivo e le apenas o SKILL.md na raiz da skill.
+name: fusopar-design-system
+instructions_file: ../SKILL.md
+interface:
+  display_name: "Fusopar Design System"
+  short_description: "Padrao de design dos paineis Fusopar (3 temas, Poppins+Carlito)."
+  brand_color: "#205EA0"
