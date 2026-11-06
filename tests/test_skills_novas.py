@@ -64,3 +64,22 @@ def _problemas_em(pasta: Path) -> list[str]:
         return _problemas(pasta)
     finally:
         SKILLS = original
+
+
+CITACAO_DE_SKILL = re.compile(r"\b(fusopar-[a-z0-9]+(?:-[a-z0-9]+)*|preparing-git-repositories)\b")
+
+
+def _skills_citadas_inexistentes(skill_md: Path, pastas: set[str]) -> list[str]:
+    citadas = set(CITACAO_DE_SKILL.findall(skill_md.read_text(encoding="utf-8")))
+    return sorted(citadas - pastas - {"fusopar-ia"})
+
+
+def test_skills_citadas_pelo_novo_projeto_existem():
+    pastas = {p.name for p in SKILLS.iterdir() if p.is_dir()}
+    assert _skills_citadas_inexistentes(SKILLS / "fusopar-novo-projeto" / "SKILL.md", pastas) == []
+
+
+def test_detector_acusa_skill_inexistente(tmp_path: Path):
+    skill_md = tmp_path / "SKILL.md"
+    skill_md.write_text("Use fusopar-login e depois fusopar-inexistente.\n", encoding="utf-8")
+    assert _skills_citadas_inexistentes(skill_md, {"fusopar-login"}) == ["fusopar-inexistente"]
