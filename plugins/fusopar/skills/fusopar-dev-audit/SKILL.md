@@ -1,6 +1,6 @@
 ---
 name: fusopar-dev-audit
-description: Auditar com Claude Code um projeto Fusopar hoje desenvolvido na VM Linux e preparar sua migração para desenvolvimento local Windows. Usar antes de clonar, configurar credenciais, editar scripts ou desativar qualquer ambiente, identificando Git, serviços, dependências, riscos DEV/PROD e plano verificável de migração.
+description: "Auditoria só leitura de um projeto Fusopar desenvolvido na VM Linux antes de migrar o desenvolvimento para o Windows: Git, serviços, dependências, riscos DEV/PROD e plano de migração."
 ---
 
 # Auditoria pré-migração Fusopar (fase 1)

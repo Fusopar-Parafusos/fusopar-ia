@@ -54,6 +54,17 @@ def test_skill_md_com_nome_igual_a_pasta(pasta: Path):
     _validar_skill_md(pasta)
 
 
+# A descrição de cada skill entra no contexto de TODA sessão de quem instalou o plugin.
+LIMITE_DA_DESCRICAO = 300
+
+
+@pytest.mark.parametrize("pasta", PASTAS_DE_SKILL, ids=lambda p: p.name)
+def test_descricao_cabe_no_limite(pasta: Path):
+    frontmatter = yaml.safe_load((pasta / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1])
+    tamanho = len(frontmatter["description"])
+    assert tamanho <= LIMITE_DA_DESCRICAO, f"{pasta.name}: description com {tamanho} caracteres"
+
+
 @pytest.mark.parametrize("descricao", ["", "   ", '""'])
 def test_skill_md_com_description_vazia_falha(tmp_path: Path, descricao: str):
     pasta = tmp_path / "skill-x"

@@ -1,6 +1,6 @@
 {
   "name": "fusopar",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Skills e regras da casa: login, cadastro de acesso, design system, deploy, revisão, D365, mapa dos projetos, projeto novo e migração do desenvolvimento para fora da VM.",
   "author": {
     "name": "TI Fusopar"

@@ -1,6 +1,6 @@
 ---
 name: fusopar-novo-projeto
-description: Usar para começar um painel, site ou sistema interno novo da Fusopar, ou quando um repositório da Fusopar ainda não tem CLAUDE.md. Gatilhos "projeto novo", "painel novo para o setor X", "começar um sistema", "criar um site interno", "montar um projeto do zero", "esse repositório está vazio". Conduz o caminho na ordem certa e chama as outras skills Fusopar em cada passo (mapa, login, acesso, interface, D365, repositório, deploy), sem repetir o conteúdo delas.
+description: "Começar painel, site ou sistema interno novo da Fusopar, ou repositório da Fusopar sem CLAUDE.md. Conduz a ordem e chama as outras skills Fusopar (mapa, login, acesso, interface, D365, repositório, deploy)."
 ---
 
 # Projeto novo na Fusopar

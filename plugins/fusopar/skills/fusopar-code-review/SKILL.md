@@ -1,6 +1,6 @@
 ---
 name: fusopar-code-review
-description: Revisar com Claude Code alteracoes de projetos Fusopar - branches e Pull Requests antes do merge, commits individuais e intervalos de commits, e revisao retrospectiva ou auditoria pos-deploy de alteracoes ja integradas ou implantadas. Usar quando pedirem revisao, auditoria ou parecer sobre um diff Git de projeto Fusopar, cobrindo seguranca, regressoes, regras de negocio, isolamento DEV/PROD, D365 F&O, bancos, integracoes, autenticacao, testes, GitHub Actions e deploy. Produzir parecer fundamentado e classificado por risco, em modo somente leitura, sem executar merge, push ou deploy.
+description: "Revisão de branch, PR, commit ou intervalo de projeto Fusopar antes do merge, ou auditoria pós-deploy: segurança, regressão, DEV/PROD, D365, banco, auth, Actions e deploy. Parecer por risco, só leitura."
 ---
 
 **Versão: 1.1.1**

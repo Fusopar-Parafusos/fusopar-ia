@@ -1,6 +1,6 @@
 ---
 name: fusopar-cadastro-acesso
-description: Usar quando for criar, padronizar, revisar ou corrigir o cadastro de usuários (controle de acesso por tela/aba) de um painel ou sistema interno Fusopar — quem pode abrir o quê depois do login. Gatilhos "padronize o cadastro de usuários", "controle de acesso igual ao painel de cotações", "cadastro de acesso", "e-mail de login diferente do Dynamics", "usuário @fusopar.onmicrosoft.com sem acesso", "403 para usuário cadastrado". Não é para o login Entra ID em si (isso é microsoft-login).
+description: "Cadastro de usuários e controle de acesso por tela em painel Fusopar (quem abre o quê depois do login): criar, padronizar ou corrigir, 403 de usuário cadastrado, e-mail @fusopar.onmicrosoft.com. Não é o login Entra em si."
 ---
 
 # Cadastro de acesso padrão Fusopar

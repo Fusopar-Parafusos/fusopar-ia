@@ -1,6 +1,6 @@
 ---
 name: fusopar-design-system
-description: Use when creating, modernizing, fixing, or standardizing the visual design of any Fusopar internal site, system, or panel — dashboards, sidebars, headers, forms, tables, login screens. Triggers include "crie um painel para a Fusopar", "modernize esta tela", "ajuste o layout deste site", "deixe no padrão Fusopar", "crie um dashboard interno", "melhore a sidebar", "padronize este sistema", "aplique o design system da Fusopar".
+description: "Interface no padrão Fusopar (Guia de Interface): criar, modernizar ou padronizar painel, dashboard, menu, cabeçalho, formulário, tabela ou login. Três temas só com tokens."
 ---
 
 # Fusopar Design System
