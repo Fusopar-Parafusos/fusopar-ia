@@ -1,0 +1,136 @@
+<h2>As 4 variações do e-mail interno</h2>
+<p class="subtitle">Mesma base do "Vencimentos do varejo": cabeçalho "Fusopar · sistema", frase do que aconteceu, conteúdo, botão e rodapé com o porquê. Muda só o miolo (e a cor, no erro). Dados de exemplo inventados. Clique nas que estão boas.</p>
+
+<style>
+  .grade { display:grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap:24px; margin-top:16px; }
+  .assunto { font: 13px/1.4 'Segoe UI', Arial, sans-serif; background:#fff; color:#1E1E1C; border:1px solid #E8EBF0; border-bottom:0; border-radius:10px 10px 0 0; padding:8px 12px; }
+  .assunto b { color:#617283; font-weight:600; margin-right:6px; }
+  .moldura { background:#F1F3F7; padding:16px 10px; border:1px solid #E8EBF0; border-radius:0 0 10px 10px; }
+  .option .content { width:100%; }
+</style>
+
+<div class="options grade" data-multiselect>
+
+<!-- 1. RELATÓRIO -->
+<div class="option" data-choice="relatorio" onclick="toggleSelect(this)">
+<div class="letter">1</div>
+<div class="content">
+<h3>Relatório em lista</h3>
+<p>Periódico, uma tabela. Ex.: Giro kanban, Treinamentos NR, Vencimentos.</p>
+<div class="assunto"><b>Assunto</b>[Giro Kanban] 4 itens sem giro há mais de 90 dias — 09/11/2026</div>
+<div class="moldura">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#1E1E1C;">
+  <tr><td style="background:#202951;background-image:linear-gradient(90deg,#202951 0%,#205EA0 70%,#1DACC9 100%);padding:22px 26px;">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#BFD3EC;font-weight:700;margin-bottom:6px;">Fusopar · Kanban</div>
+    <div style="font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF;">Itens sem giro</div>
+  </td></tr>
+  <tr><td style="background:#1DACC9;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td style="padding:22px 26px 8px;font-size:14px;line-height:1.6;">Na verificação de <strong>09/11/2026</strong>, estes itens do <strong>kanban CXS</strong> estão parados há mais de 90 dias.</td></tr>
+  <tr><td style="padding:8px 26px 18px;">
+    <table width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;overflow:hidden;font-size:13px;">
+      <tr style="background:#EEF3FA;"><td style="padding:9px 12px;font-size:12px;font-weight:700;color:#617283;text-transform:uppercase;">Item</td><td style="padding:9px 12px;font-size:12px;font-weight:700;color:#617283;text-transform:uppercase;">Último giro</td><td align="right" style="padding:9px 12px;font-size:12px;font-weight:700;color:#617283;text-transform:uppercase;">Saldo</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;"><strong style="color:#202951;">PSX6X40</strong><div style="font-size:12px;color:#617283;">PARAFUSO SEXTAVADO 6X40</div></td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">02/07/2026<div style="font-size:12px;font-weight:700;color:#B3261E;">há 130 dias</div></td><td align="right" style="padding:9px 12px;border-top:1px solid #E8EBF0;">1.200</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;"><strong style="color:#202951;">ARL8</strong><div style="font-size:12px;color:#617283;">ARRUELA LISA 8MM</div></td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">10/08/2026<div style="font-size:12px;font-weight:700;color:#7F5200;">há 91 dias</div></td><td align="right" style="padding:9px 12px;border-top:1px solid #E8EBF0;">5.000</td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:2px 26px 22px;"><a style="display:inline-block;background:#205EA0;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:11px 18px;border-radius:8px;">Abrir Giro no Kanban</a></td></tr>
+  <tr><td style="padding:14px 26px 20px;border-top:1px solid #E8EBF0;font-size:12px;line-height:1.5;color:#617283;">Você recebe porque está na lista do Giro Kanban. Sai todo dia às 6h, só quando há item na regra.</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- 2. AVISO DE EVENTO -->
+<div class="option" data-choice="aviso" onclick="toggleSelect(this)">
+<div class="letter">2</div>
+<div class="content">
+<h3>Aviso de evento</h3>
+<p>Aconteceu uma coisa, só para saber. Ex.: crédito aprovado, demanda encerrada, desligamento.</p>
+<div class="assunto"><b>Assunto</b>[Hub Financeiro] Limite de crédito aprovado — Ferragens Exemplo Ltda</div>
+<div class="moldura">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#1E1E1C;">
+  <tr><td style="background:#202951;background-image:linear-gradient(90deg,#202951 0%,#205EA0 70%,#1DACC9 100%);padding:22px 26px;">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#BFD3EC;font-weight:700;margin-bottom:6px;">Fusopar · Hub Financeiro</div>
+    <div style="font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF;">Limite de crédito aprovado</div>
+  </td></tr>
+  <tr><td style="background:#1DACC9;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td style="padding:22px 26px 8px;font-size:14px;line-height:1.6;">A consulta ao Serasa passou nos requisitos e o limite já está gravado no Dynamics. Nada a fazer.</td></tr>
+  <tr><td style="padding:8px 26px 18px;">
+    <table width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;font-size:13px;">
+      <tr><td width="38%" style="padding:9px 12px;color:#617283;">Cliente</td><td style="padding:9px 12px;font-weight:700;color:#202951;">Ferragens Exemplo Ltda</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;color:#617283;">CNPJ</td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">12.345.678/0001-90</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;color:#617283;">Limite</td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">R$ 50.000,00</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;color:#617283;">Score Serasa</td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">812 <span style="font-size:12px;font-weight:700;color:#1B6E3A;">· baixo risco</span></td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:2px 26px 22px;"><a style="display:inline-block;background:#205EA0;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:11px 18px;border-radius:8px;">Ver cliente no Hub</a></td></tr>
+  <tr><td style="padding:14px 26px 20px;border-top:1px solid #E8EBF0;font-size:12px;line-height:1.5;color:#617283;">Você recebe porque é responsável pela análise de crédito. Um e-mail por cliente analisado.</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- 3. PEDIDO DE AÇÃO -->
+<div class="option" data-choice="acao" onclick="toggleSelect(this)">
+<div class="letter">3</div>
+<div class="content">
+<h3>Pedido de ação</h3>
+<p>Alguém precisa fazer algo. Caixa destacada com o que fazer e até quando. Ex.: análise manual, ajustar LP 11.</p>
+<div class="assunto"><b>Assunto</b>[Hub Financeiro] Ação necessária: análise manual — Ferragens Exemplo Ltda</div>
+<div class="moldura">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#1E1E1C;">
+  <tr><td style="background:#202951;background-image:linear-gradient(90deg,#202951 0%,#205EA0 70%,#1DACC9 100%);padding:22px 26px;">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#BFD3EC;font-weight:700;margin-bottom:6px;">Fusopar · Hub Financeiro</div>
+    <div style="font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF;">Análise manual de crédito</div>
+  </td></tr>
+  <tr><td style="background:#E8A317;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td style="padding:22px 26px 8px;font-size:14px;line-height:1.6;">O CNPJ abaixo tem anotação negativa no Serasa, então a automação não decidiu sozinha.</td></tr>
+  <tr><td style="padding:8px 26px 14px;">
+    <table width="100%" cellspacing="0" cellpadding="0" style="background:#FFF6E0;border:1px solid #F0D08A;border-radius:8px;font-size:13px;">
+      <tr><td style="padding:12px 14px;line-height:1.55;"><div style="font-size:12px;font-weight:700;color:#7F5200;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">O que você precisa fazer</div>Analisar a anotação e aprovar ou negar o limite no Hub.<br><strong>Até 11/11/2026</strong> — o pedido do cliente está parado esperando.</td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:0 26px 18px;">
+    <table width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;font-size:13px;">
+      <tr><td width="38%" style="padding:9px 12px;color:#617283;">Cliente</td><td style="padding:9px 12px;font-weight:700;color:#202951;">Ferragens Exemplo Ltda</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;color:#617283;">Anotação</td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">Protesto · R$ 3.200,00 · 08/2026</td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:2px 26px 22px;"><a style="display:inline-block;background:#205EA0;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:11px 18px;border-radius:8px;">Analisar no Hub</a></td></tr>
+  <tr><td style="padding:14px 26px 20px;border-top:1px solid #E8EBF0;font-size:12px;line-height:1.5;color:#617283;">Você recebe porque é responsável pela análise de crédito. Se não for com você, responda a quem cuida do Hub Financeiro.</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- 4. ERRO TÉCNICO -->
+<div class="option" data-choice="erro" onclick="toggleSelect(this)">
+<div class="letter">4</div>
+<div class="content">
+<h3>Erro técnico</h3>
+<p>Para quem cuida da automação. Faixa vermelha, o que falhou, quando, se tenta de novo, e o detalhe técnico.</p>
+<div class="assunto"><b>Assunto</b>[Erro] Remover STOP — falha ao gravar no D365 (09/11 08:40)</div>
+<div class="moldura">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#1E1E1C;">
+  <tr><td style="background:#5C1512;background-image:linear-gradient(90deg,#5C1512 0%,#B3261E 100%);padding:22px 26px;">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#F4C7C3;font-weight:700;margin-bottom:6px;">Fusopar · N8N · Remover STOP</div>
+    <div style="font-size:22px;line-height:1.25;font-weight:700;color:#FFFFFF;">A automação falhou</div>
+  </td></tr>
+  <tr><td style="background:#E5534B;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+  <tr><td style="padding:22px 26px 8px;font-size:14px;line-height:1.6;">A execução das <strong>08:40</strong> parou no passo <strong>Gravar no D365</strong>. Os itens desta rodada <strong>não</strong> tiveram o STOP removido.</td></tr>
+  <tr><td style="padding:8px 26px 14px;">
+    <table width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;font-size:13px;">
+      <tr><td width="38%" style="padding:9px 12px;color:#617283;">Quando</td><td style="padding:9px 12px;">09/11/2026 08:40</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;color:#617283;">Tenta de novo?</td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">Sim, às 08:50</td></tr>
+      <tr><td style="padding:9px 12px;border-top:1px solid #E8EBF0;color:#617283;">Itens afetados</td><td style="padding:9px 12px;border-top:1px solid #E8EBF0;">37</td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:0 26px 18px;"><div style="font:12px/1.5 Consolas,'Courier New',monospace;background:#F6F7F9;border:1px solid #E8EBF0;border-radius:8px;padding:10px 12px;color:#3A3A38;">HTTP 429 Too Many Requests<br>ReleasedProductsV2 · retry-after 30s</div></td></tr>
+  <tr><td style="padding:2px 26px 22px;"><a style="display:inline-block;background:#B3261E;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:11px 18px;border-radius:8px;">Abrir a execução</a></td></tr>
+  <tr><td style="padding:14px 26px 20px;border-top:1px solid #E8EBF0;font-size:12px;line-height:1.5;color:#617283;">Você recebe porque cuida desta automação. Se o erro se repetir, sai um e-mail por hora, não um por execução.</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+</div>
