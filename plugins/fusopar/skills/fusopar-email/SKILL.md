@@ -66,7 +66,15 @@ O mesmo objeto nas duas versões. A definição completa está no `@typedef Dado
 
 ## Como usar
 
-- **Python (Jinja):** copie o `.j2` para a pasta de templates do projeto. Num `Environment(autoescape=True)`, faça `{% from "email_fusopar.html.j2" import assunto, email %}`. O `str(assunto(d)).strip()` é o assunto e o `str(email(d))` é o corpo HTML.
+- **Python (Jinja):** copie o `.j2` para a pasta de templates do projeto. O escape está dentro do próprio modelo, então serve qualquer `Environment`, inclusive o `app.jinja_env` do Flask:
+
+  ```python
+  modelo = env.get_template("email_fusopar.html.j2").module   # Flask: app.jinja_env
+  assunto = str(modelo.assunto(d)).strip()
+  html = str(modelo.email(d))
+  ```
+
+  Dentro de outro template: `{% from "email_fusopar.html.j2" import email %}` e `{{ email(d) }}`.
 - **Node / Next.js:** copie o `.js` para o projeto e use `const { montarEmail } = require("./email-fusopar.js")` (ou `import`). Ele devolve `{ assunto, html }`.
 - **N8N:**
   - cole o conteúdo do `.js` num nó Code e termine com `return [{ json: montarEmail({ ... }) }];`;
@@ -77,7 +85,7 @@ O mesmo objeto nas duas versões. A definição completa está no `@typedef Dado
 ## Selos GPTW
 
 - Os PNG ficam em [assets/selos/](assets/selos/), com 80×80 e exibidos com 40.
-- No e-mail, eles vêm de um endereço público fixo. **A URL não fica escrita no código**: ela vem da configuração do projeto (`FUSO_EMAIL_SELOS_URL`, terminada em `/`), documentada no README do projeto, e é passada em `selosUrl`. Sem ela, o cabeçalho sai sem selos.
+- No e-mail, eles vêm de um endereço público fixo. **A URL não fica escrita no código**: ela vem da configuração do projeto (`FUSO_EMAIL_SELOS_URL`), documentada no README do projeto, e é passada em `selosUrl`. Sem ela, o cabeçalho sai sem selos.
 - Para trocar os selos (prêmio novo): troque os PNG, a lista `SELOS` nas duas versões (mais recente primeiro, com `alt` igual ao texto do selo) e suba a versão do plugin.
 
 ## Roteiro: passar um e-mail existente para o padrão

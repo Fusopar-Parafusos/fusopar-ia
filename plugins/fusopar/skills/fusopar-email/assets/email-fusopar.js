@@ -54,8 +54,10 @@ function montarEmail(d) {
       .replace(/"/g, "&#34;")
       .replace(/'/g, "&#39;");
 
+  // Célula: texto, número ou {texto, sub, tom, forte}. Vazio para null/undefined.
   const celula = (c) => {
-    if (typeof c === "string") return esc(c);
+    if (c == null) return "";
+    if (typeof c !== "object") return esc(c);
     let s = c.forte ? '<strong style="color:#202951;">' + esc(c.texto) + "</strong>" : esc(c.texto);
     if (c.sub) {
       const estilo = c.tom ? "font-weight:700;color:" + TOM[c.tom] + ";" : "color:#617283;";
@@ -71,6 +73,7 @@ function montarEmail(d) {
     const acao = d.variacao === "acao" ? "Ação necessária: " : "";
     assunto = "[" + d.sistema + "] " + acao + d.resumo + (d.destaque ? " — " + d.destaque : "");
   }
+  assunto = assunto.replace(/\r\n|\n|\r/g, " "); // cabeçalho de e-mail não aceita quebra de linha
 
   const h = [];
   h.push('<table ' + TABELA + ' bgcolor="#F1F3F7" style="background-color:#F1F3F7;font-family:' + FONTE + ';color:#1E1E1C;">');
@@ -87,10 +90,11 @@ function montarEmail(d) {
   h.push("</td>");
   h.push("</tr></table>");
   if (d.selosUrl) {
+    const base = d.selosUrl.endsWith("/") ? d.selosUrl : d.selosUrl + "/";
     h.push('<table role="presentation" align="right" cellspacing="0" cellpadding="0" border="0"><tr>');
     h.push('<td style="padding-top:10px;white-space:nowrap;">');
     for (const [arquivo, alt] of SELOS) {
-      h.push('<img src="' + esc(d.selosUrl) + arquivo + '" width="40" height="40" alt="' + esc(alt) + '" style="display:inline-block;margin-left:4px;border:0;border-radius:3px;">');
+      h.push('<img src="' + esc(base) + arquivo + '" width="40" height="40" alt="' + esc(alt) + '" style="display:inline-block;margin-left:4px;border:0;border-radius:3px;">');
     }
     h.push("</td>");
     h.push("</tr></table>");
@@ -99,8 +103,10 @@ function montarEmail(d) {
   h.push('<tr><td bgcolor="' + faixa + '" style="background-color:' + faixa + ';height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>');
 
   // Abertura.
-  const trechos = typeof d.abertura === "string" ? [d.abertura] : d.abertura;
-  const abertura = trechos.map((t) => (typeof t === "string" ? esc(t) : "<strong>" + esc(t.texto) + "</strong>")).join("");
+  const trechos = Array.isArray(d.abertura) ? d.abertura : [d.abertura];
+  const abertura = trechos
+    .map((t) => (t == null ? "" : typeof t !== "object" ? esc(t) : "<strong>" + esc(t.texto) + "</strong>"))
+    .join("");
   h.push('<tr><td style="padding:24px 28px 8px 28px;font-size:15px;line-height:1.6;color:#1E1E1C;">' + abertura + "</td></tr>");
 
   // Pedido de ação.
@@ -116,21 +122,22 @@ function montarEmail(d) {
 
   // Relatório: uma tabela por seção com linhas.
   for (const secao of d.secoes || []) {
-    if (!secao.linhas.length) continue;
+    if (!secao.linhas || !secao.linhas.length) continue;
+    const colunas = secao.colunas || [];
     h.push('<tr><td style="padding:10px 28px 18px 28px;">');
     if (secao.titulo) {
       h.push('<div style="font-size:14px;font-weight:700;color:#202951;margin:0 0 8px 0;">' + esc(secao.titulo) + "</div>");
     }
     h.push("<table " + TABELA + ' style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;overflow:hidden;">');
     h.push('<tr bgcolor="#EEF3FA">');
-    for (const col of secao.colunas) {
+    for (const col of colunas) {
       h.push("<td" + (col.direita ? ' align="right"' : "") + ' style="padding:10px 14px;font-size:12px;font-weight:700;color:#617283;text-transform:uppercase;">' + esc(col.rotulo) + "</td>");
     }
     h.push("</tr>");
     for (const linha of secao.linhas) {
       h.push("<tr>");
       linha.forEach((c, i) => {
-        const direita = secao.colunas[i] && secao.colunas[i].direita;
+        const direita = colunas[i] && colunas[i].direita;
         h.push("<td" + (direita ? ' align="right"' : "") + ' style="padding:10px 14px;border-top:1px solid #E8EBF0;font-size:14px;word-break:break-word;">' + celula(c) + "</td>");
       });
       h.push("</tr>");

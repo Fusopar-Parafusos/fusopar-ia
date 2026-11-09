@@ -214,3 +214,35 @@ def test_selos_quebram_para_baixo_em_tela_estreita():
     assert titulo and 'width="380"' in titulo.group(0) and "max-width:380px" in titulo.group(0)
     assert selos and titulo.start() < selos.start() < html.index("<img")
     assert 'align="right"' not in js("minimo")["html"]
+
+
+# --- Rodada da revisão final --------------------------------------------------
+
+
+def test_jinja_escapa_mesmo_sem_autoescape_no_environment():
+    # Flask e select_autoescape() não ligam o autoescape para ".html.j2".
+    from jinja2 import Environment, FileSystemLoader
+
+    modulo = Environment(loader=FileSystemLoader(ASSETS)).get_template("email_fusopar.html.j2").module
+    assert str(modulo.email(CASOS["escape"])) == renderizar_jinja(CASOS["escape"])["html"]
+    assert '<b>"x"</b>' not in str(modulo.email(CASOS["escape"]))
+
+
+@sem_node
+def test_numeros_e_nulos_do_n8n():
+    html = js("numeros")["html"]
+    assert "undefined" not in html and "None" not in html and "null" not in html
+    for trecho in (">42<", ">0<", ">37<", ">500<", "Itens: 3 (", "<strong>0</strong>", ">1.5<"):
+        assert trecho in normalizar(html), trecho
+    assert "sem coluna" in html
+    assert "Sem linhas" not in html
+
+
+@sem_node
+def test_assunto_sem_quebra_de_linha():
+    assert js("assunto_multilinha")["assunto"] == "[Teste] linha1 linha2 — a b"
+
+
+@sem_node
+def test_selos_url_sem_barra_final():
+    assert 'src="https://exemplo.invalid/email/selos/gptw-varejo-2025.png"' in js("selos_sem_barra")["html"]

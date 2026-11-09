@@ -5,17 +5,67 @@
     "titulo": "Itens sem giro",
     "resumo": "4 itens sem giro há mais de 90 dias",
     "destaque": "09/11/2026",
-    "abertura": ["Na verificação de ", {"texto": "09/11/2026", "forte": true}, ", estes itens do ", {"texto": "kanban CXS", "forte": true}, " estão parados há mais de 90 dias."],
+    "abertura": [
+      "Na verificação de ",
+      {
+        "texto": "09/11/2026",
+        "forte": true
+      },
+      ", estes itens do ",
+      {
+        "texto": "kanban CXS",
+        "forte": true
+      },
+      " estão parados há mais de 90 dias."
+    ],
     "secoes": [
       {
-        "colunas": [{"rotulo": "Item"}, {"rotulo": "Último giro"}, {"rotulo": "Saldo", "direita": true}],
+        "colunas": [
+          {
+            "rotulo": "Item"
+          },
+          {
+            "rotulo": "Último giro"
+          },
+          {
+            "rotulo": "Saldo",
+            "direita": true
+          }
+        ],
         "linhas": [
-          [{"texto": "PSX6X40", "sub": "PARAFUSO SEXTAVADO 6X40", "forte": true}, {"texto": "02/07/2026", "sub": "há 130 dias", "tom": "critico"}, "1.200"],
-          [{"texto": "ARL8", "sub": "ARRUELA LISA 8MM", "forte": true}, {"texto": "10/08/2026", "sub": "há 91 dias", "tom": "atencao"}, "5.000"]
+          [
+            {
+              "texto": "PSX6X40",
+              "sub": "PARAFUSO SEXTAVADO 6X40",
+              "forte": true
+            },
+            {
+              "texto": "02/07/2026",
+              "sub": "há 130 dias",
+              "tom": "critico"
+            },
+            "1.200"
+          ],
+          [
+            {
+              "texto": "ARL8",
+              "sub": "ARRUELA LISA 8MM",
+              "forte": true
+            },
+            {
+              "texto": "10/08/2026",
+              "sub": "há 91 dias",
+              "tom": "atencao"
+            },
+            "5.000"
+          ]
         ]
       }
     ],
-    "botao": {"texto": "Abrir Giro no Kanban", "link": "#"},
+    "botao": {
+      "texto": "Abrir Giro no Kanban",
+      "link": "#"
+    },
     "rodape": "Você recebe porque está na lista do Giro Kanban. Sai todo dia às 6h, só quando há item na regra.",
     "selosUrl": "{{SELOS_URL}}/"
   },
@@ -27,12 +77,34 @@
     "destaque": "Ferragens Exemplo Ltda",
     "abertura": "A consulta ao Serasa passou nos requisitos e o limite já está gravado no Dynamics. Nada a fazer.",
     "ficha": [
-      {"rotulo": "Cliente", "valor": {"texto": "Ferragens Exemplo Ltda", "forte": true}},
-      {"rotulo": "CNPJ", "valor": "12.345.678/0001-90"},
-      {"rotulo": "Limite", "valor": "R$ 50.000,00"},
-      {"rotulo": "Score Serasa", "valor": {"texto": "812", "sub": "baixo risco", "tom": "ok"}}
+      {
+        "rotulo": "Cliente",
+        "valor": {
+          "texto": "Ferragens Exemplo Ltda",
+          "forte": true
+        }
+      },
+      {
+        "rotulo": "CNPJ",
+        "valor": "12.345.678/0001-90"
+      },
+      {
+        "rotulo": "Limite",
+        "valor": "R$ 50.000,00"
+      },
+      {
+        "rotulo": "Score Serasa",
+        "valor": {
+          "texto": "812",
+          "sub": "baixo risco",
+          "tom": "ok"
+        }
+      }
     ],
-    "botao": {"texto": "Ver cliente no Hub", "link": "#"},
+    "botao": {
+      "texto": "Ver cliente no Hub",
+      "link": "#"
+    },
     "rodape": "Você recebe porque é responsável pela análise de crédito. Um e-mail por cliente analisado.",
     "selosUrl": "{{SELOS_URL}}/"
   },
@@ -43,12 +115,27 @@
     "resumo": "análise manual",
     "destaque": "Ferragens Exemplo Ltda",
     "abertura": "O CNPJ abaixo tem anotação negativa no Serasa, então a automação não decidiu sozinha.",
-    "tarefa": {"oque": "Analisar a anotação e aprovar ou negar o limite no Hub.", "prazo": "Até 11/11/2026 — o pedido do cliente está parado esperando."},
+    "tarefa": {
+      "oque": "Analisar a anotação e aprovar ou negar o limite no Hub.",
+      "prazo": "Até 11/11/2026 — o pedido do cliente está parado esperando."
+    },
     "ficha": [
-      {"rotulo": "Cliente", "valor": {"texto": "Ferragens Exemplo Ltda", "forte": true}},
-      {"rotulo": "Anotação", "valor": "Protesto · R$ 3.200,00 · 08/2026"}
+      {
+        "rotulo": "Cliente",
+        "valor": {
+          "texto": "Ferragens Exemplo Ltda",
+          "forte": true
+        }
+      },
+      {
+        "rotulo": "Anotação",
+        "valor": "Protesto · R$ 3.200,00 · 08/2026"
+      }
     ],
-    "botao": {"texto": "Analisar no Hub", "link": "#"},
+    "botao": {
+      "texto": "Analisar no Hub",
+      "link": "#"
+    },
     "rodape": "Você recebe porque é responsável pela análise de crédito. Se não for com você, avise quem cuida do Hub Financeiro.",
     "selosUrl": "{{SELOS_URL}}/"
   },
@@ -58,14 +145,38 @@
     "titulo": "A automação falhou",
     "resumo": "falha ao gravar no D365",
     "destaque": "09/11 08:40",
-    "abertura": ["A execução das ", {"texto": "08:40", "forte": true}, " parou no passo ", {"texto": "Gravar no D365", "forte": true}, ". Os itens desta rodada não tiveram o STOP removido."],
+    "abertura": [
+      "A execução das ",
+      {
+        "texto": "08:40",
+        "forte": true
+      },
+      " parou no passo ",
+      {
+        "texto": "Gravar no D365",
+        "forte": true
+      },
+      ". Os itens desta rodada não tiveram o STOP removido."
+    ],
     "ficha": [
-      {"rotulo": "Quando", "valor": "09/11/2026 08:40"},
-      {"rotulo": "Tenta de novo?", "valor": "Sim, às 08:50"},
-      {"rotulo": "Itens afetados", "valor": "37"}
+      {
+        "rotulo": "Quando",
+        "valor": "09/11/2026 08:40"
+      },
+      {
+        "rotulo": "Tenta de novo?",
+        "valor": "Sim, às 08:50"
+      },
+      {
+        "rotulo": "Itens afetados",
+        "valor": "37"
+      }
     ],
     "detalhe": "HTTP 429 Too Many Requests\nReleasedProductsV2 · retry-after 30s",
-    "botao": {"texto": "Abrir a execução", "link": "#"},
+    "botao": {
+      "texto": "Abrir a execução",
+      "link": "#"
+    },
     "rodape": "Você recebe porque cuida desta automação.",
     "selosUrl": "{{SELOS_URL}}/"
   },
@@ -74,16 +185,46 @@
     "sistema": "Compras & Estoque",
     "titulo": "Teste <de> escape",
     "resumo": "itens \"A\" & 'B'",
-    "abertura": ["Texto A & B <b>\"x\"</b> 'y'", {"texto": "A & B <b>\"x\"</b> 'y'", "forte": true}],
+    "abertura": [
+      "Texto A & B <b>\"x\"</b> 'y'",
+      {
+        "texto": "A & B <b>\"x\"</b> 'y'",
+        "forte": true
+      }
+    ],
     "secoes": [
       {
         "titulo": "Seção A & B <b>\"x\"</b> 'y'",
-        "colunas": [{"rotulo": "Col <1>"}, {"rotulo": "Col & 2", "direita": true}],
-        "linhas": [[{"texto": "A & B <b>\"x\"</b> 'y'", "sub": "A & B <b>\"x\"</b> 'y'"}, "A & B <b>\"x\"</b> 'y'"]]
+        "colunas": [
+          {
+            "rotulo": "Col <1>"
+          },
+          {
+            "rotulo": "Col & 2",
+            "direita": true
+          }
+        ],
+        "linhas": [
+          [
+            {
+              "texto": "A & B <b>\"x\"</b> 'y'",
+              "sub": "A & B <b>\"x\"</b> 'y'"
+            },
+            "A & B <b>\"x\"</b> 'y'"
+          ]
+        ]
       }
     ],
-    "ficha": [{"rotulo": "A & B <b>\"x\"</b> 'y'", "valor": "A & B <b>\"x\"</b> 'y'"}],
-    "botao": {"texto": "Abrir <isso>", "link": "#a\"b"},
+    "ficha": [
+      {
+        "rotulo": "A & B <b>\"x\"</b> 'y'",
+        "valor": "A & B <b>\"x\"</b> 'y'"
+      }
+    ],
+    "botao": {
+      "texto": "Abrir <isso>",
+      "link": "#a\"b"
+    },
     "rodape": "Rodapé A & B <b>\"x\"</b> 'y'",
     "selosUrl": "{{SELOS_URL}}/\"x"
   },
@@ -109,8 +250,28 @@
     "resumo": "uma seção vazia",
     "abertura": "A segunda seção não tem linhas.",
     "secoes": [
-      {"titulo": "Cheia", "colunas": [{"rotulo": "Item"}], "linhas": [["X1"]]},
-      {"titulo": "Vazia", "colunas": [{"rotulo": "Item"}], "linhas": []}
+      {
+        "titulo": "Cheia",
+        "colunas": [
+          {
+            "rotulo": "Item"
+          }
+        ],
+        "linhas": [
+          [
+            "X1"
+          ]
+        ]
+      },
+      {
+        "titulo": "Vazia",
+        "colunas": [
+          {
+            "rotulo": "Item"
+          }
+        ],
+        "linhas": []
+      }
     ]
   },
   "detalhe_multilinha": {
@@ -127,7 +288,119 @@
     "titulo": "Célula longa",
     "resumo": "célula sem espaço",
     "abertura": "Código muito longo.",
-    "secoes": [{"colunas": [{"rotulo": "Lote"}], "linhas": [["240314800151242403148001512424031480015124240314800151242403148001512424031480015124"]]}],
-    "ficha": [{"rotulo": "Caminho", "valor": "/RH/Seguranca/0-Cronograma-Treinamentos_2025/0001-Cronograma-de-Treinamentos_MATRIZ/arquivo.xlsx"}]
+    "secoes": [
+      {
+        "colunas": [
+          {
+            "rotulo": "Lote"
+          }
+        ],
+        "linhas": [
+          [
+            "240314800151242403148001512424031480015124240314800151242403148001512424031480015124"
+          ]
+        ]
+      }
+    ],
+    "ficha": [
+      {
+        "rotulo": "Caminho",
+        "valor": "/RH/Seguranca/0-Cronograma-Treinamentos_2025/0001-Cronograma-de-Treinamentos_MATRIZ/arquivo.xlsx"
+      }
+    ]
+  },
+  "numeros": {
+    "variacao": "erro",
+    "sistema": "Teste",
+    "titulo": "Números do N8N",
+    "resumo": "valores numéricos",
+    "abertura": [
+      "Itens: ",
+      3,
+      " (",
+      {
+        "texto": 0,
+        "forte": true
+      },
+      ")."
+    ],
+    "secoes": [
+      {
+        "colunas": [
+          {
+            "rotulo": "Qtd",
+            "direita": true
+          },
+          {
+            "rotulo": "Saldo"
+          }
+        ],
+        "linhas": [
+          [
+            42,
+            0
+          ],
+          [
+            null,
+            {
+              "texto": 7,
+              "sub": 1.5
+            }
+          ]
+        ]
+      },
+      {
+        "titulo": "Sem linhas",
+        "colunas": [
+          {
+            "rotulo": "X"
+          }
+        ],
+        "linhas": null
+      },
+      {
+        "titulo": "Sem colunas",
+        "linhas": [
+          [
+            "sem coluna"
+          ]
+        ]
+      }
+    ],
+    "ficha": [
+      {
+        "rotulo": "Itens",
+        "valor": 37
+      },
+      {
+        "rotulo": "Zero",
+        "valor": 0
+      },
+      {
+        "rotulo": "Nulo",
+        "valor": null
+      }
+    ],
+    "detalhe": 500,
+    "destaque": null,
+    "botao": null,
+    "rodape": null,
+    "selosUrl": null
+  },
+  "assunto_multilinha": {
+    "variacao": "aviso",
+    "sistema": "Teste",
+    "titulo": "Assunto",
+    "resumo": "linha1\nlinha2",
+    "destaque": "a\r\nb",
+    "abertura": "x"
+  },
+  "selos_sem_barra": {
+    "variacao": "aviso",
+    "sistema": "Teste",
+    "titulo": "Selos",
+    "resumo": "selos",
+    "abertura": "x",
+    "selosUrl": "https://exemplo.invalid/email/selos"
   }
 }
