@@ -15,7 +15,8 @@ Valores usados por [../assets/email-fusopar.js](../assets/email-fusopar.js) e [.
 | `alt` em toda imagem | O Outlook pode bloquear imagens até a pessoa liberar; o `alt` mantém o cabeçalho legível |
 | Largura máxima de 640px | Cabe no painel de leitura do Outlook sem rolagem lateral |
 | `<meta name="color-scheme" content="light">` | O e-mail é desenhado claro. O Outlook escuro pode inverter as cores, e o modelo continua legível (conferido com o "Vencimentos do varejo") |
-| `word-break:break-word` nas células | Código, lote ou caminho sem espaço não estoura a largura |
+| Tabela do relatório com `overflow-wrap:break-word`; valor da ficha com `word-break:break-word` | Na tabela de várias colunas, `word-break` deixa o celular quebrar data e código no meio ("02/07/20 / 26", visto no Outlook Android). Na ficha, caminho ou texto técnico sem espaço pode quebrar no meio. Código muito longo vai na ficha ou no `detalhe`, não na tabela |
+| Botão com o fundo no `<td>` (`bgcolor`), não no `<a>` | O Outlook pode tirar o estilo do link (no teste de 09/11/2026 o botão virou texto solto) e o clássico ignora `padding` em `<a>` |
 
 ## Estrutura (de cima para baixo)
 

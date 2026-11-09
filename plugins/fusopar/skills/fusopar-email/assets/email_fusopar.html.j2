@@ -94,7 +94,7 @@
 {%- for linha in secao.linhas %}
 <tr>
 {%- for c in linha %}
-<td{% if colunas[loop.index0] is defined and colunas[loop.index0].direita %} align="right"{% endif %} style="padding:10px 14px;border-top:1px solid #E8EBF0;font-size:14px;word-break:break-word;">{{ celula(c) }}</td>
+<td{% if colunas[loop.index0] is defined and colunas[loop.index0].direita %} align="right"{% endif %} style="padding:10px 14px;border-top:1px solid #E8EBF0;font-size:14px;overflow-wrap:break-word;">{{ celula(c) }}</td>
 {%- endfor %}
 </tr>
 {%- endfor %}
@@ -126,7 +126,10 @@
 {%- endif %}
 {%- if d.botao %}
 <tr><td style="padding:4px 28px 26px 28px;">
-<a href="{{ d.botao.link }}" style="display:inline-block;background-color:{{ cor_botao }};color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;border-radius:8px;">{{ d.botao.texto }}</a>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
+<td bgcolor="{{ cor_botao }}" style="background-color:{{ cor_botao }};border-radius:8px;">
+<a href="{{ d.botao.link }}" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;">{{ d.botao.texto }}</a>
+</td></tr></table>
 </td></tr>
 {%- endif %}
 {%- if d.rodape %}

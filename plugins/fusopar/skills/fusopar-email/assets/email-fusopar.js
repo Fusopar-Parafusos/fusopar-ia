@@ -138,7 +138,7 @@ function montarEmail(d) {
       h.push("<tr>");
       linha.forEach((c, i) => {
         const direita = colunas[i] && colunas[i].direita;
-        h.push("<td" + (direita ? ' align="right"' : "") + ' style="padding:10px 14px;border-top:1px solid #E8EBF0;font-size:14px;word-break:break-word;">' + celula(c) + "</td>");
+        h.push("<td" + (direita ? ' align="right"' : "") + ' style="padding:10px 14px;border-top:1px solid #E8EBF0;font-size:14px;overflow-wrap:break-word;">' + celula(c) + "</td>");
       });
       h.push("</tr>");
     }
@@ -173,8 +173,12 @@ function montarEmail(d) {
   }
 
   if (d.botao) {
+    // Fundo no <td>: o Outlook às vezes tira o estilo do <a>, e o clássico ignora padding nele.
     h.push('<tr><td style="padding:4px 28px 26px 28px;">');
-    h.push('<a href="' + esc(d.botao.link) + '" style="display:inline-block;background-color:' + corBotao + ';color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;border-radius:8px;">' + esc(d.botao.texto) + "</a>");
+    h.push('<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>');
+    h.push('<td bgcolor="' + corBotao + '" style="background-color:' + corBotao + ';border-radius:8px;">');
+    h.push('<a href="' + esc(d.botao.link) + '" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;">' + esc(d.botao.texto) + "</a>");
+    h.push("</td></tr></table>");
     h.push("</td></tr>");
   }
 

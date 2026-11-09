@@ -155,10 +155,26 @@ def test_detalhe_quebra_linha():
 
 @sem_node
 def test_celula_longa_quebra():
+    # Tabela do relatório quebra só entre palavras: com word-break:break-word, no celular
+    # "02/07/2026" saiu como "02/07/20" + "26" (print do Outlook Android, 09/11/2026).
+    # A ficha (2 colunas, rótulo com largura fixa) aceita quebrar caminho e texto técnico no meio.
     html = js("celula_longa")["html"]
-    celulas = re.findall(r"<td[^>]*>\s*(?:<strong[^>]*>)?(?:24031480|/RH/)", html)
-    assert len(celulas) == 2
-    assert all("word-break:break-word" in c for c in celulas)
+    relatorio = re.search(r"<td[^>]*>\s*24031480", html).group(0)
+    ficha = re.search(r"<td[^>]*>\s*/RH/", html).group(0)
+    assert "overflow-wrap:break-word" in relatorio and "word-break" not in relatorio
+    assert "word-break:break-word" in ficha
+    assert "word-break" not in "".join(re.findall(r'<td[^>]*border-top[^>]*font-size:14px;[^>]*>', js("relatorio")["html"]))
+
+
+@sem_node
+@pytest.mark.parametrize("nome,cor", [("relatorio", "#205EA0"), ("erro", "#B3261E")])
+def test_botao_tem_fundo_na_celula(nome, cor):
+    # O Outlook tirou o estilo do <a> no teste de 09/11/2026 (botão virou texto solto).
+    # Fundo no <td> com bgcolor sobrevive a isso e ao Outlook clássico.
+    html = js(nome)["html"]
+    botao = re.search(r'<td bgcolor="([^"]+)"[^>]*>\s*<a href="[^"]*" style="([^"]*)">', html)
+    assert botao and botao.group(1) == cor
+    assert "background-color" not in botao.group(2) and "color:#FFFFFF" in botao.group(2)
 
 
 @sem_node
