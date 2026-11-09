@@ -1,6 +1,10 @@
 """Skill fusopar-email: selos, modelo JS e modelo Jinja."""
 
+import json
+import re
+import shutil
 import struct
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -22,3 +26,146 @@ def test_selo_png_80(nome):
     assert dados[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", dados[16:24]) == (80, 80)
     assert len(dados) < 40_000
+
+
+# --- Modelo JS ---------------------------------------------------------------
+
+RAIZ = SKILLS.parent.parent.parent
+CASOS = json.loads((RAIZ / "tests" / "email" / "casos.json").read_text(encoding="utf-8"))
+sem_node = pytest.mark.skipif(shutil.which("node") is None, reason="Node não está no PATH")
+
+ALTS = [
+    "Great Place To Work: Melhores Empresas Para Trabalhar, Indústria, Brasil 2025",
+    "Great Place To Work: Melhores Empresas Para Trabalhar no Rio Grande do Sul, Brasil 2025",
+    "Great Place To Work: Melhores Empresas Para Trabalhar na Serra Gaúcha, Brasil 2025",
+    "Great Place To Work: Melhores Empresas Para Trabalhar, Varejo, Brasil 2025",
+]
+VENENO = "A &amp; B &lt;b&gt;&#34;x&#34;&lt;/b&gt; &#39;y&#39;"
+
+
+def renderizar_js(lista: list[dict]) -> list[dict]:
+    r = subprocess.run(
+        ["node", str(RAIZ / "tests" / "email" / "renderizar.js")],
+        input=json.dumps(lista), capture_output=True, text=True, encoding="utf-8", check=True,
+    )
+    return json.loads(r.stdout)
+
+
+_cache: dict[str, dict] = {}
+
+
+def js(nome: str) -> dict:
+    if not _cache:
+        nomes = sorted(CASOS)
+        _cache.update(zip(nomes, renderizar_js([CASOS[n] for n in nomes])))
+    return _cache[nome]
+
+
+@sem_node
+def test_assunto_por_variacao():
+    assert js("relatorio")["assunto"] == "[Giro Kanban] 4 itens sem giro há mais de 90 dias — 09/11/2026"
+    assert js("aviso")["assunto"] == "[Hub Financeiro] Limite de crédito aprovado — Ferragens Exemplo Ltda"
+    assert js("acao")["assunto"] == "[Hub Financeiro] Ação necessária: análise manual — Ferragens Exemplo Ltda"
+    assert js("erro")["assunto"] == "[Erro] N8N · Remover STOP — falha ao gravar no D365 (09/11 08:40)"
+    assert " — " not in js("minimo")["assunto"]
+    assert js("detalhe_multilinha")["assunto"] == "[Erro] Teste — erro com várias linhas"
+
+
+@sem_node
+def test_assunto_nao_escapa():
+    assunto = js("escape")["assunto"]
+    assert assunto == "[Compras & Estoque] itens \"A\" & 'B'"
+
+
+@sem_node
+def test_escapa_texto_dos_dados():
+    html = js("escape")["html"]
+    assert html.count(VENENO) >= 7
+    assert '<b>"x"</b>' not in html
+    assert "Teste &lt;de&gt; escape" in html
+    assert 'href="#a&#34;b"' in html
+    assert "{{SELOS_URL}}/&#34;x" in html
+
+
+@sem_node
+def test_html_seguro_entra_sem_escape():
+    assert '<p id="x">ok</p>' in js("html_seguro")["html"]
+
+
+@sem_node
+@pytest.mark.parametrize("nome,faixa", [("relatorio", "#1DACC9"), ("aviso", "#1DACC9"), ("acao", "#E8A317"), ("erro", "#E5534B")])
+def test_cores_por_variacao(nome, faixa):
+    html = js(nome)["html"]
+    assert f'bgcolor="{faixa}"' in html
+    outras = {"#E8A317", "#E5534B"} - {faixa}
+    assert not any(f'bgcolor="{c}"' in html for c in outras)
+    if nome == "erro":
+        assert "#5C1512" in html and "#B3261E" in html and "#F4C7C3" in html
+    else:
+        assert "#5C1512" not in html
+
+
+@sem_node
+def test_selos_na_ordem_com_alt():
+    html = js("relatorio")["html"]
+    imgs = re.findall(r"<img [^>]*>", html)
+    assert len(imgs) == 4
+    for img, nome, alt in zip(imgs, SELOS, ALTS):
+        assert f'src="{{{{SELOS_URL}}}}/{nome}"' in img
+        assert f'alt="{alt}"' in img
+        assert 'width="40"' in img and 'height="40"' in img
+
+
+@sem_node
+def test_sem_selos_sem_img():
+    assert "<img" not in js("minimo")["html"]
+
+
+@sem_node
+def test_campos_opcionais_ausentes():
+    html = js("minimo")["html"]
+    assert "<a " not in html
+    assert "Você recebe" not in html
+    assert "O que você precisa fazer" not in html
+    assert "monospace" not in html
+    assert "<table" in html
+
+
+@sem_node
+def test_tarefa_so_no_pedido_de_acao():
+    html = js("acao")["html"]
+    assert "O que você precisa fazer" in html and "#FFF6E0" in html and "#F0D08A" in html
+    assert "Até 11/11/2026" in html
+
+
+@sem_node
+def test_secao_sem_linhas_some():
+    html = js("secao_vazia")["html"]
+    assert "Cheia" in html and "X1" in html
+    assert "Vazia" not in html.replace("Seção vazia", "")
+
+
+@sem_node
+def test_detalhe_quebra_linha():
+    html = js("detalhe_multilinha")["html"]
+    assert "linha 1<br>linha &lt;2&gt;" in html
+    assert "monospace" in html
+
+
+@sem_node
+def test_celula_longa_quebra():
+    html = js("celula_longa")["html"]
+    celulas = re.findall(r"<td[^>]*>\s*(?:<strong[^>]*>)?(?:24031480|/RH/)", html)
+    assert len(celulas) == 2
+    assert all("word-break:break-word" in c for c in celulas)
+
+
+@sem_node
+@pytest.mark.parametrize("nome", sorted(CASOS))
+def test_regras_outlook(nome):
+    html = js(nome)["html"]
+    for proibido in ("<style", "var(--", "<svg", "display:flex", "display:grid"):
+        assert proibido not in html
+    assert "max-width:640px" in html
+    assert "'Segoe UI', Arial, Helvetica, sans-serif" in html
+    assert min(int(t) for t in re.findall(r"font-size:(\d+)px", html)) >= 12
