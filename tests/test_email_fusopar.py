@@ -191,3 +191,26 @@ def test_jinja_igual_ao_js(nome):
     jj = renderizar_jinja(CASOS[nome])
     assert jj["assunto"] == js(nome)["assunto"]
     assert normalizar(jj["html"]) == normalizar(js(nome)["html"])
+
+
+# --- Exemplos estáticos da skill ----------------------------------------------
+
+
+@pytest.mark.parametrize("nome", ["relatorio", "aviso", "acao", "erro"])
+def test_exemplos_estao_atualizados(nome):
+    esperado = gerador.gerar(CASOS)[nome]
+    arquivo = ASSETS / "exemplos" / f"{nome}.html"
+    assert arquivo.exists() and arquivo.read_text(encoding="utf-8") == esperado, (
+        "Exemplo desatualizado: rode python scripts/gerar_exemplos_email.py"
+    )
+
+
+@sem_node
+def test_selos_quebram_para_baixo_em_tela_estreita():
+    # Título e selos em duas tabelas "flutuantes": lado a lado no desktop, selos embaixo no celular.
+    html = js("relatorio")["html"]
+    titulo = re.search(r'<table [^>]*align="left"[^>]*>', html)
+    selos = re.search(r'<table [^>]*align="right"[^>]*>', html)
+    assert titulo and 'width="380"' in titulo.group(0) and "max-width:380px" in titulo.group(0)
+    assert selos and titulo.start() < selos.start() < html.index("<img")
+    assert 'align="right"' not in js("minimo")["html"]

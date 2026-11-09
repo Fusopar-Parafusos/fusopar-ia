@@ -77,21 +77,24 @@ function montarEmail(d) {
   h.push('<tr><td align="center" style="padding:28px 12px;">');
   h.push('<table ' + TABELA + ' bgcolor="#FFFFFF" style="max-width:640px;background-color:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:' + FONTE + ';color:#1E1E1C;">');
 
-  // Cabeçalho: rótulo + título à esquerda, selos GPTW à direita.
+  // Cabeçalho: rótulo + título à esquerda, selos GPTW à direita. Duas tabelas "flutuantes"
+  // (align left/right): lado a lado no desktop; em tela estreita os selos descem para baixo do título.
   h.push('<tr><td bgcolor="' + fundoTopo + '" style="background-color:' + fundoTopo + ";background-image:" + degrade + ';padding:22px 26px;">');
-  h.push("<table " + TABELA + "><tr>");
+  h.push('<table role="presentation" align="left" width="380" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:380px;"><tr>');
   h.push('<td valign="middle">');
   h.push('<div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:' + corRotulo + ';font-weight:700;margin-bottom:6px;">Fusopar · ' + esc(d.sistema) + "</div>");
   h.push('<div style="font-size:24px;line-height:1.25;font-weight:700;color:#FFFFFF;">' + esc(d.titulo) + "</div>");
   h.push("</td>");
+  h.push("</tr></table>");
   if (d.selosUrl) {
-    h.push('<td valign="middle" align="right" style="padding-left:12px;white-space:nowrap;">');
+    h.push('<table role="presentation" align="right" cellspacing="0" cellpadding="0" border="0"><tr>');
+    h.push('<td style="padding-top:10px;white-space:nowrap;">');
     for (const [arquivo, alt] of SELOS) {
       h.push('<img src="' + esc(d.selosUrl) + arquivo + '" width="40" height="40" alt="' + esc(alt) + '" style="display:inline-block;margin-left:4px;border:0;border-radius:3px;">');
     }
     h.push("</td>");
+    h.push("</tr></table>");
   }
-  h.push("</tr></table>");
   h.push("</td></tr>");
   h.push('<tr><td bgcolor="' + faixa + '" style="background-color:' + faixa + ';height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>');
 
