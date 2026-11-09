@@ -16,7 +16,7 @@ SKILLS_MIGRADAS = {
     "fusopar-login",
     "preparing-git-repositories",
 }
-SKILLS_NOVAS = {"fusopar-d365", "fusopar-mapa-projetos", "fusopar-novo-projeto"}
+SKILLS_NOVAS = {"fusopar-d365", "fusopar-email", "fusopar-mapa-projetos", "fusopar-novo-projeto"}
 NOVAS_PRESENTES = sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name in SKILLS_NOVAS)
 
 HOSTS_PERMITIDOS = {"github.com", "learn.microsoft.com"}
@@ -36,7 +36,8 @@ def test_pastas_do_plugin_sao_migradas_mais_novas():
 
 def _problemas(pasta: Path) -> list[str]:
     problemas = []
-    for arquivo in sorted(pasta.rglob("*.md")):
+    arquivos = sorted(a for padrao in ("*.md", "*.html", "*.j2", "*.js") for a in pasta.rglob(padrao))
+    for arquivo in arquivos:
         for numero, linha in enumerate(arquivo.read_text(encoding="utf-8").splitlines(), start=1):
             onde = f"{arquivo.relative_to(SKILLS).as_posix()}:{numero}"
             problemas += [f"{onde}: {nome}" for nome, padrao in PROIBIDOS if padrao.search(linha)]
@@ -54,6 +55,14 @@ def test_detector_acusa_endereco_interno(tmp_path: Path):
         "banco em 10.0.0" + ".5\nvia https://interno" + ".fusopar.local/x\ncontato fulano" + "@fusopar.com.br\n",
         encoding="utf-8",
     )
+    assert len(_problemas_em(tmp_path)) == 3
+
+
+def test_detector_acusa_endereco_em_js_e_html(tmp_path: Path):
+    (tmp_path / "SKILL.md").write_text("ok\n", encoding="utf-8")
+    (tmp_path / "a.js").write_text("const u = 'https://interno" + ".fusopar.local/x';\n", encoding="utf-8")
+    (tmp_path / "b.html").write_text("<a>fulano" + "@fusopar.com.br</a>\n", encoding="utf-8")
+    (tmp_path / "c.j2").write_text("10.0.0" + ".5\n", encoding="utf-8")
     assert len(_problemas_em(tmp_path)) == 3
 
 
