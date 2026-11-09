@@ -1,5 +1,10 @@
 # Changelog do plugin fusopar
 
+## 0.3.0
+
+- Skill `fusopar-email`: modelo único de e-mail de aviso interno (relatório, aviso de evento, pedido de ação, erro técnico) a partir do "Vencimentos do varejo" do Painel de Cotações, com os selos GPTW 2025 no cabeçalho. Duas fontes com a mesma saída (Jinja para Python; JS para N8N, Node e Next.js), exemplos e roteiro para passar um e-mail antigo para o padrão com comparação antes × depois. Só e-mail para a equipe.
+- A varredura de endereço interno das skills novas passa a olhar também `.html`, `.j2` e `.js`.
+
 ## 0.2.1
 
 - Descrições das 11 skills encurtadas (de 5.342 para 2.180 caracteres no total), em português, mantendo os gatilhos principais. A descrição entra no contexto de toda sessão de quem instalou o plugin; um teste limita cada uma a 300 caracteres. O corpo das skills não mudou. As 8 migradas de `P:` mudaram só no frontmatter (`ORIGEM.sha256` regenerado).

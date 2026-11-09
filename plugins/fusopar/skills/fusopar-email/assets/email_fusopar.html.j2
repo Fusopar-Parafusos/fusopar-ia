@@ -1,0 +1,147 @@
+{#- Modelo de e-mail de aviso interno da Fusopar (skill fusopar-email).
+    Uso: {% from "email_fusopar.html.j2" import assunto, email %} num Environment com autoescape ligado.
+    assunto(d) sai como texto puro; email(d) sai como HTML. O `d` é o mesmo objeto do email-fusopar.js
+    (ver o @typedef DadosEmail lá). A versão JS gera o mesmo HTML; mudou aqui, mude lá. -#}
+
+{%- set FONTE = "'Segoe UI', Arial, Helvetica, sans-serif" -%}
+{%- set TABELA = 'role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"' -%}
+{%- set MSO_ABRE = '<!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->' -%}
+{%- set MSO_FECHA = "<!--[if mso]></td></tr></table><![endif]-->" -%}
+{%- set TOM ={"critico": "#B3261E", "atencao": "#7F5200", "ok": "#1B6E3A"} -%}
+{%- set SELOS = [
+  ("gptw-industria-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar, Indústria, Brasil 2025"),
+  ("gptw-rio-grande-do-sul-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar no Rio Grande do Sul, Brasil 2025"),
+  ("gptw-serra-gaucha-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar na Serra Gaúcha, Brasil 2025"),
+  ("gptw-varejo-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar, Varejo, Brasil 2025"),
+] -%}
+
+{%- macro assunto(d) -%}
+{#- Cabeçalho de e-mail não aceita quebra de linha: cada uma vira espaço. -#}
+{%- filter replace("\r\n", " ")|replace("\n", " ")|replace("\r", " ") -%}
+{%- if d.variacao == "erro" -%}
+[Erro] {{ d.sistema|safe }} — {{ d.resumo|safe }}{% if d.destaque %} ({{ d.destaque|safe }}){% endif %}
+{%- else -%}
+[{{ d.sistema|safe }}] {% if d.variacao == "acao" %}Ação necessária: {% endif %}{{ d.resumo|safe }}{% if d.destaque %} — {{ d.destaque|safe }}{% endif %}
+{%- endif -%}
+{%- endfilter -%}
+{%- endmacro -%}
+
+{#- autoescape dentro das macros: o Flask e o select_autoescape() não ligam o escape para ".html.j2".
+    Envolver o arquivo inteiro não serve (as macros deixam de ser exportadas). -#}
+{%- macro celula(c) -%}
+{%- autoescape true -%}
+{%- if c is none -%}
+{%- elif c is not mapping -%}{{ c }}
+{%- else -%}
+{%- if c.forte %}<strong style="color:#202951;">{{ c.texto }}</strong>{% else %}{{ c.texto }}{% endif -%}
+{%- if c.sub %}<div style="font-size:12px;{% if c.tom %}font-weight:700;color:{{ TOM[c.tom] }};{% else %}color:#617283;{% endif %}">{{ c.sub }}</div>{% endif -%}
+{%- endif -%}
+{%- endautoescape -%}
+{%- endmacro -%}
+
+{%- macro email(d) -%}
+{%- autoescape true -%}
+{%- set erro = d.variacao == "erro" -%}
+{%- set faixa = {"relatorio": "#1DACC9", "aviso": "#1DACC9", "acao": "#E8A317", "erro": "#E5534B"}[d.variacao] -%}
+{%- set fundo_topo = "#5C1512" if erro else "#202951" -%}
+{%- set degrade = "linear-gradient(90deg,#5C1512 0%,#B3261E 100%)" if erro else "linear-gradient(90deg,#202951 0%,#205EA0 70%,#1DACC9 100%)" -%}
+{%- set cor_rotulo = "#F4C7C3" if erro else "#BFD3EC" -%}
+{%- set cor_botao = "#B3261E" if erro else "#205EA0" -%}
+<table {{ TABELA|safe }} bgcolor="#F1F3F7" style="background-color:#F1F3F7;font-family:{{ FONTE|safe }};color:#1E1E1C;">
+<tr><td align="center" style="padding:28px 12px;">
+{#- O Outlook clássico ignora max-width: esta tabela de 640px só ele enxerga. #}
+{{ MSO_ABRE|safe }}
+<table {{ TABELA|safe }} bgcolor="#FFFFFF" style="max-width:640px;background-color:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:{{ FONTE|safe }};color:#1E1E1C;">
+<tr><td bgcolor="{{ fundo_topo }}" style="background-color:{{ fundo_topo }};background-image:{{ degrade }};padding:22px 26px;">
+<table role="presentation" align="left" width="380" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:380px;"><tr>
+<td valign="middle">
+<div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:{{ cor_rotulo }};font-weight:700;margin-bottom:6px;">Fusopar · {{ d.sistema }}</div>
+<div style="font-size:24px;line-height:1.25;font-weight:700;color:#FFFFFF;">{{ d.titulo }}</div>
+</td>
+</tr></table>
+{%- if d.selosUrl %}
+{%- set base = d.selosUrl if d.selosUrl.endswith("/") else d.selosUrl ~ "/" %}
+<table role="presentation" align="right" cellspacing="0" cellpadding="0" border="0"><tr>
+<td style="padding-top:10px;white-space:nowrap;">
+{%- for arquivo, alt in SELOS %}
+<img src="{{ base }}{{ arquivo }}" width="40" height="40" alt="{{ alt }}" style="display:inline-block;margin-left:4px;border:0;border-radius:3px;">
+{%- endfor %}
+</td>
+</tr></table>
+{%- endif %}
+</td></tr>
+<tr><td bgcolor="{{ faixa }}" style="background-color:{{ faixa }};height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>
+<tr><td style="padding:24px 28px 8px 28px;font-size:15px;line-height:1.6;color:#1E1E1C;">
+{%- set trechos = d.abertura if (d.abertura is iterable and d.abertura is not string and d.abertura is not mapping) else [d.abertura] %}{% for t in trechos %}{% if t is none %}{% elif t is not mapping %}{{ t }}{% else %}<strong>{{ t.texto }}</strong>{% endif %}{% endfor -%}
+</td></tr>
+{%- if d.variacao == "acao" and d.tarefa %}
+<tr><td style="padding:8px 28px 14px 28px;">
+<table {{ TABELA|safe }} bgcolor="#FFF6E0" style="background-color:#FFF6E0;border:1px solid #F0D08A;border-radius:8px;"><tr>
+<td style="padding:12px 14px;font-size:14px;line-height:1.55;color:#1E1E1C;">
+<div style="font-size:12px;font-weight:700;color:#7F5200;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;">O que você precisa fazer</div>
+{{ d.tarefa.oque }}{% if d.tarefa.prazo %}<br><strong>{{ d.tarefa.prazo }}</strong>{% endif %}
+</td></tr></table>
+</td></tr>
+{%- endif %}
+{%- for secao in d.secoes or [] if secao.linhas %}
+{%- set colunas = secao.colunas or [] %}
+<tr><td style="padding:10px 28px 18px 28px;">
+{%- if secao.titulo %}
+<div style="font-size:14px;font-weight:700;color:#202951;margin:0 0 8px 0;">{{ secao.titulo }}</div>
+{%- endif %}
+<table {{ TABELA|safe }} style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;overflow:hidden;">
+<tr bgcolor="#EEF3FA">
+{%- for col in colunas %}
+<td{% if col.direita %} align="right"{% endif %} style="padding:10px 14px;font-size:12px;font-weight:700;color:#617283;text-transform:uppercase;">{{ col.rotulo }}</td>
+{%- endfor %}
+</tr>
+{%- for linha in secao.linhas %}
+<tr>
+{%- for c in linha %}
+<td{% if colunas[loop.index0] is defined and colunas[loop.index0].direita %} align="right"{% endif %} style="padding:10px 14px;border-top:1px solid #E8EBF0;font-size:14px;overflow-wrap:break-word;">{{ celula(c) }}</td>
+{%- endfor %}
+</tr>
+{%- endfor %}
+</table>
+</td></tr>
+{%- endfor %}
+{%- if d.ficha %}
+<tr><td style="padding:10px 28px 18px 28px;">
+<table {{ TABELA|safe }} style="border:1px solid #E8EBF0;border-radius:10px;border-collapse:separate;">
+{%- for par in d.ficha %}
+{%- set borda = "border-top:1px solid #E8EBF0;" if not loop.first else "" %}
+<tr>
+<td width="38%" style="padding:10px 14px;{{ borda }}font-size:14px;color:#617283;word-break:break-word;">{{ par.rotulo }}</td>
+<td style="padding:10px 14px;{{ borda }}font-size:14px;word-break:break-word;">{{ celula(par.valor) }}</td>
+</tr>
+{%- endfor %}
+</table>
+</td></tr>
+{%- endif %}
+{%- if d.detalhe %}
+<tr><td style="padding:0 28px 18px 28px;">
+<div style="font-family:Consolas,'Courier New',monospace;font-size:12px;line-height:1.5;background-color:#F6F7F9;border:1px solid #E8EBF0;border-radius:8px;padding:10px 12px;color:#3A3A38;word-break:break-word;">
+{%- for l in (d.detalhe|string).split("\n") %}{% if not loop.first %}<br>{% endif %}{{ l }}{% endfor -%}
+</div>
+</td></tr>
+{%- endif %}
+{%- if d.htmlSeguro %}
+<tr><td style="padding:0 28px 18px 28px;font-size:14px;line-height:1.6;">{{ d.htmlSeguro|safe }}</td></tr>
+{%- endif %}
+{%- if d.botao %}
+<tr><td style="padding:4px 28px 26px 28px;">
+<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
+<td bgcolor="{{ cor_botao }}" style="background-color:{{ cor_botao }};border-radius:8px;padding:12px 20px;">
+<a href="{{ d.botao.link }}" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;">{{ d.botao.texto }}</a>
+</td></tr></table>
+</td></tr>
+{%- endif %}
+{%- if d.rodape %}
+<tr><td style="padding:16px 28px 24px 28px;border-top:1px solid #E8EBF0;font-size:12px;line-height:1.5;color:#617283;">{{ d.rodape }}</td></tr>
+{%- endif %}
+</table>
+{{ MSO_FECHA|safe }}
+</td></tr>
+</table>
+{%- endautoescape -%}
+{%- endmacro -%}

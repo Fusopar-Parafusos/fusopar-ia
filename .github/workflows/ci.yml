@@ -14,6 +14,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-ci.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Testes do repositório
         run: pytest -q tests
       - name: Testes da skill fusopar-deploy-setup
@@ -22,9 +25,6 @@ jobs:
         run: python -m unittest discover -s plugins/fusopar/skills/preparing-git-repositories/tests
       - name: Varredura de segredo
         run: python scripts/varrer_segredos.py .
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
       - name: Validação do plugin
         run: |
           npm install -g @anthropic-ai/claude-code@2.1.317
