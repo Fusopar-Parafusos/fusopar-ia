@@ -1,5 +1,6 @@
 """Skill fusopar-email: selos, modelo JS e modelo Jinja."""
 
+import importlib.util
 import json
 import re
 import shutil
@@ -169,3 +170,24 @@ def test_regras_outlook(nome):
     assert "max-width:640px" in html
     assert "'Segoe UI', Arial, Helvetica, sans-serif" in html
     assert min(int(t) for t in re.findall(r"font-size:(\d+)px", html)) >= 12
+
+
+# --- Modelo Jinja: mesma saída do JS ------------------------------------------
+
+
+def normalizar(html: str) -> str:
+    return re.sub(r">\s+", ">", re.sub(r"\s+<", "<", re.sub(r"\s+", " ", html))).strip()
+
+
+_spec = importlib.util.spec_from_file_location("gerar_exemplos_email", RAIZ / "scripts" / "gerar_exemplos_email.py")
+gerador = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(gerador)
+renderizar_jinja = gerador.renderizar_jinja
+
+
+@sem_node
+@pytest.mark.parametrize("nome", sorted(CASOS))
+def test_jinja_igual_ao_js(nome):
+    jj = renderizar_jinja(CASOS[nome])
+    assert jj["assunto"] == js(nome)["assunto"]
+    assert normalizar(jj["html"]) == normalizar(js(nome)["html"])
