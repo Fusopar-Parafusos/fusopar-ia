@@ -45,6 +45,8 @@ function montarEmail(d) {
     ["gptw-varejo-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar, Varejo, Brasil 2025"],
   ];
   const TABELA = 'role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"';
+  const MSO_ABRE = '<!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->';
+  const MSO_FECHA = "<!--[if mso]></td></tr></table><![endif]-->";
 
   const esc = (v) =>
     String(v)
@@ -78,6 +80,8 @@ function montarEmail(d) {
   const h = [];
   h.push('<table ' + TABELA + ' bgcolor="#F1F3F7" style="background-color:#F1F3F7;font-family:' + FONTE + ';color:#1E1E1C;">');
   h.push('<tr><td align="center" style="padding:28px 12px;">');
+  // O Outlook clássico ignora max-width: esta tabela de 640px só ele enxerga.
+  h.push(MSO_ABRE);
   h.push('<table ' + TABELA + ' bgcolor="#FFFFFF" style="max-width:640px;background-color:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:' + FONTE + ';color:#1E1E1C;">');
 
   // Cabeçalho: rótulo + título à esquerda, selos GPTW à direita. Duas tabelas "flutuantes"
@@ -176,8 +180,8 @@ function montarEmail(d) {
     // Fundo no <td>: o Outlook às vezes tira o estilo do <a>, e o clássico ignora padding nele.
     h.push('<tr><td style="padding:4px 28px 26px 28px;">');
     h.push('<table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>');
-    h.push('<td bgcolor="' + corBotao + '" style="background-color:' + corBotao + ';border-radius:8px;">');
-    h.push('<a href="' + esc(d.botao.link) + '" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;">' + esc(d.botao.texto) + "</a>");
+    h.push('<td bgcolor="' + corBotao + '" style="background-color:' + corBotao + ';border-radius:8px;padding:12px 20px;">');
+    h.push('<a href="' + esc(d.botao.link) + '" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;">' + esc(d.botao.texto) + "</a>");
     h.push("</td></tr></table>");
     h.push("</td></tr>");
   }
@@ -187,6 +191,7 @@ function montarEmail(d) {
   }
 
   h.push("</table>");
+  h.push(MSO_FECHA);
   h.push("</td></tr>");
   h.push("</table>");
 

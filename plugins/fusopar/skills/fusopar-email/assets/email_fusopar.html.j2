@@ -5,7 +5,9 @@
 
 {%- set FONTE = "'Segoe UI', Arial, Helvetica, sans-serif" -%}
 {%- set TABELA = 'role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"' -%}
-{%- set TOM = {"critico": "#B3261E", "atencao": "#7F5200", "ok": "#1B6E3A"} -%}
+{%- set MSO_ABRE = '<!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->' -%}
+{%- set MSO_FECHA = "<!--[if mso]></td></tr></table><![endif]-->" -%}
+{%- set TOM ={"critico": "#B3261E", "atencao": "#7F5200", "ok": "#1B6E3A"} -%}
 {%- set SELOS = [
   ("gptw-industria-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar, Indústria, Brasil 2025"),
   ("gptw-rio-grande-do-sul-2025.png", "Great Place To Work: Melhores Empresas Para Trabalhar no Rio Grande do Sul, Brasil 2025"),
@@ -47,6 +49,8 @@
 {%- set cor_botao = "#B3261E" if erro else "#205EA0" -%}
 <table {{ TABELA|safe }} bgcolor="#F1F3F7" style="background-color:#F1F3F7;font-family:{{ FONTE|safe }};color:#1E1E1C;">
 <tr><td align="center" style="padding:28px 12px;">
+{#- O Outlook clássico ignora max-width: esta tabela de 640px só ele enxerga. #}
+{{ MSO_ABRE|safe }}
 <table {{ TABELA|safe }} bgcolor="#FFFFFF" style="max-width:640px;background-color:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:{{ FONTE|safe }};color:#1E1E1C;">
 <tr><td bgcolor="{{ fundo_topo }}" style="background-color:{{ fundo_topo }};background-image:{{ degrade }};padding:22px 26px;">
 <table role="presentation" align="left" width="380" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:380px;"><tr>
@@ -127,8 +131,8 @@
 {%- if d.botao %}
 <tr><td style="padding:4px 28px 26px 28px;">
 <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
-<td bgcolor="{{ cor_botao }}" style="background-color:{{ cor_botao }};border-radius:8px;">
-<a href="{{ d.botao.link }}" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;padding:12px 20px;">{{ d.botao.texto }}</a>
+<td bgcolor="{{ cor_botao }}" style="background-color:{{ cor_botao }};border-radius:8px;padding:12px 20px;">
+<a href="{{ d.botao.link }}" style="display:inline-block;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:700;">{{ d.botao.texto }}</a>
 </td></tr></table>
 </td></tr>
 {%- endif %}
@@ -136,6 +140,7 @@
 <tr><td style="padding:16px 28px 24px 28px;border-top:1px solid #E8EBF0;font-size:12px;line-height:1.5;color:#617283;">{{ d.rodape }}</td></tr>
 {%- endif %}
 </table>
+{{ MSO_FECHA|safe }}
 </td></tr>
 </table>
 {%- endautoescape -%}

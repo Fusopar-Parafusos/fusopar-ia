@@ -175,6 +175,21 @@ def test_botao_tem_fundo_na_celula(nome, cor):
     botao = re.search(r'<td bgcolor="([^"]+)"[^>]*>\s*<a href="[^"]*" style="([^"]*)">', html)
     assert botao and botao.group(1) == cor
     assert "background-color" not in botao.group(2) and "color:#FFFFFF" in botao.group(2)
+    # O Outlook clássico ignora padding no <a>: o respiro do botão fica no <td>.
+    assert "padding:12px 20px" in botao.group(0).split("<a ")[0]
+    assert "padding" not in botao.group(2)
+
+
+@sem_node
+@pytest.mark.parametrize("nome", ["relatorio", "minimo"])
+def test_largura_640_no_outlook_classico(nome):
+    # O Outlook clássico (motor do Word) ignora max-width: uma tabela de 640px só para ele,
+    # em comentário condicional, segura o cartão. Os outros clientes não enxergam.
+    html = js(nome)["html"]
+    abre = '<!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->'
+    fecha = "<!--[if mso]></td></tr></table><![endif]-->"
+    assert html.count(abre) == 1 and html.count(fecha) == 1
+    assert html.index(abre) < html.index("max-width:640px") < html.index(fecha)
 
 
 @sem_node
