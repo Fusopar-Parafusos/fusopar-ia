@@ -277,3 +277,42 @@ def test_assunto_sem_quebra_de_linha():
 @sem_node
 def test_selos_url_sem_barra_final():
     assert 'src="https://exemplo.invalid/email/selos/gptw-varejo-2025.png"' in js("selos_sem_barra")["html"]
+
+
+# --- Fundo do cabeçalho em imagem ---------------------------------------------
+# O Outlook novo mostrou o linear-gradient em umas rodadas e não em outras com o mesmo HTML
+# (testes de 09/11/2026); imagem de fundo ele não recolore nem descarta. Fica na pasta dos selos.
+
+
+@pytest.mark.parametrize("nome", ["fundo-cabecalho.png", "fundo-cabecalho-erro.png"])
+def test_fundo_png_640(nome):
+    dados = (ASSETS / "selos" / nome).read_bytes()
+    assert dados[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack(">I", dados[16:20])[0] == 640
+    assert len(dados) < 5_000
+
+
+def cabecalho(html: str) -> str:
+    return re.search(r"<td bgcolor=\"#(?:202951|5C1512)\"[^>]*>", html).group(0)
+
+
+@sem_node
+@pytest.mark.parametrize(
+    "nome,arquivo",
+    [
+        ("selos_sem_barra", "https://exemplo.invalid/email/selos/fundo-cabecalho.png"),
+        ("erro", "{{SELOS_URL}}/fundo-cabecalho-erro.png"),
+    ],
+)
+def test_cabecalho_com_fundo_em_imagem(nome, arquivo):
+    td = cabecalho(js(nome)["html"])
+    assert f'background="{arquivo}"' in td
+    assert f"background-image:url({arquivo});" in td
+    assert "background-size:100% 100%;" in td
+    assert "linear-gradient" not in td
+
+
+@sem_node
+def test_cabecalho_sem_selos_url_fica_com_degrade_css():
+    td = cabecalho(js("minimo")["html"])
+    assert "linear-gradient" in td and "fundo-cabecalho" not in td

@@ -84,7 +84,7 @@ O mesmo objeto nas duas versões. A definição completa está no `@typedef Dado
 
 ## Selos GPTW
 
-- Os PNG ficam em [assets/selos/](assets/selos/), com 80×80 e exibidos com 40.
+- Os PNG ficam em [assets/selos/](assets/selos/), com 80×80 e exibidos com 40. Na mesma pasta ficam os fundos do cabeçalho (`fundo-cabecalho.png` e `fundo-cabecalho-erro.png`, o degradê em imagem). Publique a pasta inteira.
 - No e-mail, eles vêm de um endereço público fixo. **A URL não fica escrita no código**: ela vem da configuração do projeto (`FUSO_EMAIL_SELOS_URL`), documentada no README do projeto, e é passada em `selosUrl`. Sem ela, o cabeçalho sai sem selos.
 - Para trocar os selos (prêmio novo): troque os PNG, a lista `SELOS` nas duas versões (mais recente primeiro, com `alt` igual ao texto do selo) e suba a versão do plugin.
 

@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.3.1
+
+- `fusopar-email`: o degradê do cabeçalho passa a ser uma imagem de fundo (`fundo-cabecalho.png`, `fundo-cabecalho-erro.png`), publicada na mesma pasta dos selos. Nos testes de 09/11/2026, o Outlook novo mostrou o `linear-gradient` numa rodada e o descartou em outra com o mesmo HTML. Sem `selosUrl`, continua o `linear-gradient`.
+
 ## 0.3.0
 
 - Skill `fusopar-email`: modelo único de e-mail de aviso interno (relatório, aviso de evento, pedido de ação, erro técnico) a partir do "Vencimentos do varejo" do Painel de Cotações, com os selos GPTW 2025 no cabeçalho. Duas fontes com a mesma saída (Jinja para Python; JS para N8N, Node e Next.js), exemplos e roteiro para passar um e-mail antigo para o padrão com comparação antes × depois. Só e-mail para a equipe.

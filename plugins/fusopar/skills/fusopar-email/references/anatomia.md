@@ -9,7 +9,7 @@ Valores usados por [../assets/email-fusopar.js](../assets/email-fusopar.js) e [.
 | Layout só com `<table>` | O Outlook desktop renderiza com o motor do Word, que ignora flexbox, grid, `float` e boa parte do `display` |
 | Estilo inline, sem `<style>` | Outlook e Gmail descartam ou reescrevem `<style>` e classes |
 | Sem variável CSS (`var(--x)`) | Nenhum cliente de e-mail corporativo garante suporte |
-| Degradê só como enfeite | O Outlook desktop não desenha `linear-gradient`; o `bgcolor` sólido por baixo é o que ele mostra |
+| Degradê como imagem de fundo, com `bgcolor` por baixo | O Outlook novo mostrou o `linear-gradient` numa rodada e o descartou em outra, com o mesmo HTML (testes de 09/11/2026). Por isso o degradê é um PNG de 640×8 na pasta dos selos (`background` + `background-image:url()`). O Outlook clássico não desenha nenhum dos dois e mostra o `bgcolor`. Sem `selosUrl`, fica o `linear-gradient` |
 | Sem SVG | O Outlook desktop e o Gmail não exibem SVG; por isso os selos são PNG |
 | Imagem por URL pública absoluta | O Outlook na web e no celular buscam a imagem pela internet; caminho interno não abre fora da rede |
 | `alt` em toda imagem | O Outlook pode bloquear imagens até a pessoa liberar; o `alt` mantém o cabeçalho legível |
@@ -21,7 +21,7 @@ Valores usados por [../assets/email-fusopar.js](../assets/email-fusopar.js) e [.
 ## Estrutura (de cima para baixo)
 
 1. **Fundo e cartão:** fundo `#F1F3F7`; cartão branco, `max-width:640px`, borda `#E8EBF0` e raio de 14px. Fonte `'Segoe UI', Arial, Helvetica, sans-serif`, texto `#1E1E1C`.
-2. **Cabeçalho:** degradê com `bgcolor` de reserva. Duas tabelas "flutuantes":
+2. **Cabeçalho:** degradê em imagem de fundo, com `bgcolor` de reserva. Duas tabelas "flutuantes":
    - à esquerda (`align="left"`, até 380px): rótulo `Fusopar · <sistema>` (12px, caixa alta) e título (24px, branco);
    - à direita (`align="right"`): os 4 selos, 40×40.
    

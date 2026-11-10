@@ -52,15 +52,18 @@
 {#- O Outlook clássico ignora max-width: esta tabela de 640px só ele enxerga. #}
 {{ MSO_ABRE|safe }}
 <table {{ TABELA|safe }} bgcolor="#FFFFFF" style="max-width:640px;background-color:#FFFFFF;border:1px solid #E8EBF0;border-radius:14px;overflow:hidden;font-family:{{ FONTE|safe }};color:#1E1E1C;">
-<tr><td bgcolor="{{ fundo_topo }}" style="background-color:{{ fundo_topo }};background-image:{{ degrade }};padding:22px 26px;">
+{#- Fundo: com selosUrl, PNG do degradê da mesma pasta (o Outlook não recolore nem descarta imagem);
+    sem ela, linear-gradient. O clássico mostra só o bgcolor. #}
+{%- set base = (d.selosUrl if d.selosUrl.endswith("/") else d.selosUrl ~ "/") if d.selosUrl else "" %}
+{%- set fundo = (base ~ ("fundo-cabecalho-erro.png" if erro else "fundo-cabecalho.png")) if base else "" %}
+<tr><td bgcolor="{{ fundo_topo }}"{% if fundo %} background="{{ fundo }}"{% endif %} style="background-color:{{ fundo_topo }};{% if fundo %}background-image:url({{ fundo }});background-repeat:repeat-y;background-size:100% 100%;{% else %}background-image:{{ degrade }};{% endif %}padding:22px 26px;">
 <table role="presentation" align="left" width="380" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:380px;"><tr>
 <td valign="middle">
 <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:{{ cor_rotulo }};font-weight:700;margin-bottom:6px;">Fusopar · {{ d.sistema }}</div>
 <div style="font-size:24px;line-height:1.25;font-weight:700;color:#FFFFFF;">{{ d.titulo }}</div>
 </td>
 </tr></table>
-{%- if d.selosUrl %}
-{%- set base = d.selosUrl if d.selosUrl.endswith("/") else d.selosUrl ~ "/" %}
+{%- if base %}
 <table role="presentation" align="right" cellspacing="0" cellpadding="0" border="0"><tr>
 <td style="padding-top:10px;white-space:nowrap;">
 {%- for arquivo, alt in SELOS %}

@@ -86,15 +86,21 @@ function montarEmail(d) {
 
   // Cabeçalho: rótulo + título à esquerda, selos GPTW à direita. Duas tabelas "flutuantes"
   // (align left/right): lado a lado no desktop; em tela estreita os selos descem para baixo do título.
-  h.push('<tr><td bgcolor="' + fundoTopo + '" style="background-color:' + fundoTopo + ";background-image:" + degrade + ';padding:22px 26px;">');
+  // Fundo: com selosUrl, PNG do degradê da mesma pasta (o Outlook não recolore nem descarta imagem);
+  // sem ela, linear-gradient. O clássico mostra só o bgcolor.
+  const base = d.selosUrl ? (d.selosUrl.endsWith("/") ? d.selosUrl : d.selosUrl + "/") : "";
+  const fundo = base ? esc(base) + (erro ? "fundo-cabecalho-erro.png" : "fundo-cabecalho.png") : "";
+  const estiloFundo = fundo
+    ? "background-image:url(" + fundo + ");background-repeat:repeat-y;background-size:100% 100%;"
+    : "background-image:" + degrade + ";";
+  h.push('<tr><td bgcolor="' + fundoTopo + '"' + (fundo ? ' background="' + fundo + '"' : "") + ' style="background-color:' + fundoTopo + ";" + estiloFundo + 'padding:22px 26px;">');
   h.push('<table role="presentation" align="left" width="380" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:380px;"><tr>');
   h.push('<td valign="middle">');
   h.push('<div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:' + corRotulo + ';font-weight:700;margin-bottom:6px;">Fusopar · ' + esc(d.sistema) + "</div>");
   h.push('<div style="font-size:24px;line-height:1.25;font-weight:700;color:#FFFFFF;">' + esc(d.titulo) + "</div>");
   h.push("</td>");
   h.push("</tr></table>");
-  if (d.selosUrl) {
-    const base = d.selosUrl.endsWith("/") ? d.selosUrl : d.selosUrl + "/";
+  if (base) {
     h.push('<table role="presentation" align="right" cellspacing="0" cellpadding="0" border="0"><tr>');
     h.push('<td style="padding-top:10px;white-space:nowrap;">');
     for (const [arquivo, alt] of SELOS) {
