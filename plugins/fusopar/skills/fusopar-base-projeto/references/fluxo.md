@@ -14,6 +14,8 @@ Use quando **qualquer** um vale:
 
 Exemplo da casa: Painel-Qualidade.
 
+O DEV que se publica sozinho ainda é montado à mão: nenhuma skill entrega isso hoje (o executor da `fusopar-deploy-setup` publica a `main`). No Painel-Qualidade é um cron na VM que avança o clone de DEV; se copiar, acrescente o que falta nele: rodar os testes antes de reiniciar e conferir o SHA no health (pilar 9).
+
 ## Direto
 
 `feat/` ou `fix/` → PR para `main` → produção. O DEV roda no PC de quem desenvolve, com o modo local (pilar 5).

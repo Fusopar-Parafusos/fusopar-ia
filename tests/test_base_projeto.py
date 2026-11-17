@@ -54,3 +54,24 @@ def test_skill_md_cabe_no_limite():
 def test_skill_md_cita_as_tres_referencias():
     texto = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert all(r in texto for r in ("references/pilares.md", "references/fluxo.md", "references/claude-md.md"))
+
+
+def test_pilar_2_nao_nega_o_env_example():
+    # deny vence allow no Claude Code: um padrão .env.* também bloquearia o .env.example.
+    assert "**/.env.*" not in _blocos()[2]
+
+
+def test_pilar_2_nao_afirma_que_nenhum_repositorio_versiona_o_settings():
+    assert "Nenhum dos 31 repositórios" not in _blocos()[2]
+
+
+def test_pilar_11_aceita_o_executor_da_deploy_setup():
+    # O executor da fusopar-deploy-setup fica fora do repositório; o conferir não pode dar FALTA por isso.
+    bloco = _blocos()[11]
+    assert "fora do repositório" in bloco
+    assert "fusopar-deploy-setup" in bloco
+
+
+def test_fluxo_diz_que_o_dev_automatico_ainda_nao_tem_skill():
+    texto = (SKILL / "references" / "fluxo.md").read_text(encoding="utf-8")
+    assert "nenhuma skill entrega" in texto

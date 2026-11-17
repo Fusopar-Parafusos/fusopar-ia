@@ -93,7 +93,7 @@ A skill vale para qualquer stack; os exemplos são FastAPI e Next.js porque são
 
 ### Bloco-padrão do pilar 2
 
-- `deny` fixo: `Read`/`Edit` de `**/.env` e `**/.env.*` (exceto `.env.example`), e dos arquivos de credencial que o projeto tiver.
+- `deny` fixo: `Read`/`Edit` de `**/.env` e de cada variante usada, nomeada uma a uma (um curinga `.env.*` bloquearia também o `.env.example`, porque `deny` vence `allow`), e dos arquivos de credencial que o projeto tiver.
 - `ask`: os comandos que publicam ou reiniciam produção **daquele projeto** (nome do script de deploy, `ssh` para a VM com esse script), montados a partir do fluxo escolhido; exemplo: Painel-Qualidade.
 - O bloco de escrita no D365 continua sendo decisão do passo da `fusopar-d365`; os dois se somam, não competem.
 
@@ -108,7 +108,7 @@ Todo caminho de arquivo citado como exemplo é conferido (local ou `gh api`) na 
 | # | Pilar | Por quê | Como provar | Exemplo da casa |
 |---|---|---|---|---|
 | 1 | **CLAUDE.md curto** (meta < 200 linhas): comandos exatos, regras "sempre / perguntar / nunca", tabela DEV × PROD, fluxo escolhido, o que já quebrou. Sem visão geral do código | estudo ETH; docs do Claude Code; regra global do time | arquivo existe e cabe no limite; comandos dele rodam | fusopar-mcp (curto), bi_fusopar ("o que já derrubou o site") |
-| 2 | **Travas versionadas em `.claude/settings.json`**: `deny` de `.env` e credenciais; `ask` em comando que publica em produção; escrita no D365 decidida via `fusopar-d365` | nenhum repositório do GitHub versiona esse arquivo; painel-relatórios deixa `.env` livre | o arquivo está no git e tem as regras | Painel-Qualidade, queries-michael |
+| 2 | **Travas versionadas em `.claude/settings.json`**: `deny` de `.env` e credenciais; `ask` em comando que publica em produção; escrita no D365 decidida via `fusopar-d365` | quase nenhum repositório do GitHub versiona esse arquivo; painel-relatórios versiona, mas deixa `.env` livre | o arquivo está no git e tem as regras | Painel-Qualidade, queries-michael |
 | 3 | **Testes isolados de verdade**: o setup de teste **força** as variáveis (não depende do `.env` da pasta) e uma fixture automática **falha** em qualquer conexão real com banco, D365 ou pedido de token | teste gravou linha real em produção (painel_cotacoes, 31/08/2026); 5 testes mudavam de resultado dentro do clone de DEV (Painel-Qualidade) | suíte roda sem rede e sem `.env`; teste de propósito tentando conectar falha | painel_cotacoes (trava de banco), hub-automacoes (trava de token), Painel-Qualidade (variáveis forçadas) |
 | 4 | **Dublês dos serviços externos** (Entra, D365, Graph) com dados de exemplo | é o que deixa a IA testar fluxo de tela e gravação sem o ERP | testes de rota com login e D365 simulados passam | Painel-Qualidade (`tests/entra_falso.py`), fusopar-mcp (JWK falso) |
 | 5 | **Modo local sem `.env`**: um comando sobe o app com banco em memória, usuário simulado e dublês; recusa rodar em produção; `.claude/launch.json` só com caminho relativo | a IA abre a tela e confere sozinha | o comando sobe e a tela abre no navegador do app | Painel-Qualidade (`scripts/painel_local.py`), painel-relatórios (PGlite + login de dev) |
@@ -122,7 +122,7 @@ Todo caminho de arquivo citado como exemplo é conferido (local ou `gh api`) na 
 
 | # | Pilar | Por quê | Exemplo da casa |
 |---|---|---|---|
-| 11 | **Deploy versionado no repositório** (`deploy/`), sem valor de ambiente fixo, com backup em pasta exclusiva do projeto, rollback e conferência da versão no ar | rollback pegou backup de outro painel (Painel-Qualidade); script com valor do DEV reescreveria a produção (painel_cotacoes); 4 projetos sem script nenhum | Fusopar-Learn e Demandas-Compras (executor na VM), site-rh (build lado a lado), painel-relatórios (`deploy/`) |
+| 11 | **Deploy versionado e repetível** (executor da `fusopar-deploy-setup`, fora do repositório, ou script em `deploy/`), sem valor de ambiente fixo, com backup em pasta exclusiva do projeto, rollback e conferência da versão no ar | rollback pegou backup de outro painel (Painel-Qualidade); script com valor do DEV reescreveria a produção (painel_cotacoes); 4 projetos sem script nenhum | Fusopar-Learn e Demandas-Compras (executor na VM), site-rh (build lado a lado), painel-relatórios (`deploy/`) |
 | 12 | **Serviço systemd** escutando só em `127.0.0.1`, atrás do nginx, logs no journald; nunca `@reboot` + `nohup` + `pkill` por padrão amplo | serviços abertos em `0.0.0.0`; `pkill` que matava o processo errado (painel do varejo, bi_fusopar) | Painel-Qualidade, site_hubfinanceiro |
 | 13 | **Alerta de rotina parada** quando o projeto tem job ou sincronização | captura parada 11 dias sem ninguém notar (Captura-XML) | — (lacuna da casa; a skill pede, não dá exemplo) |
 

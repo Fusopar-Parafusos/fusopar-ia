@@ -54,7 +54,7 @@ Maiores lacunas: 3, 6, 2. Qual corrijo primeiro?
 10. CI no PR, com Actions fixadas por SHA.
 
 **Antes de produção**
-11. Deploy versionado no repositório, com backup exclusivo e rollback.
+11. Deploy versionado e repetível (executor da `fusopar-deploy-setup` ou `deploy/`), com backup exclusivo e rollback.
 12. Serviço systemd só em loopback, atrás do nginx, logs no journald.
 13. Alerta de rotina parada.
 

@@ -40,13 +40,13 @@ Primeiro o que já tocou produção ou dado real (teste em banco real, ambiente 
 
 **Aplica quando:** sempre.
 
-**Por quê:** regra que não pode ter exceção precisa ser trava, não texto (docs do Claude Code). Nenhum dos 31 repositórios ativos da org versiona esse arquivo; o painel-relatórios bloqueia o D365 mas deixa o `.env` livre para leitura.
+**Por quê:** regra que não pode ter exceção precisa ser trava, não texto (docs do Claude Code). Em 17/11/2026, quase nenhum repositório ativo da org versionava esse arquivo; o painel-relatórios versiona, bloqueia o D365, mas deixa o `.env` livre para leitura.
 
 **Como provar:** o arquivo está no git e contém o bloco abaixo.
 
 Bloco-padrão:
 
-- `deny` fixo: `Read` e `Edit` de `**/.env` e `**/.env.*` (o `.env.example` fica liberado), e dos arquivos de credencial que o projeto tiver.
+- `deny` fixo: `Read` e `Edit` de `**/.env` e de cada variante que o projeto usa, nomeada uma a uma (ex.: `**/.env.local`, `**/.env.dev`, `**/.env.producao`), e dos arquivos de credencial que o projeto tiver. Não use um curinga depois de `.env.`: `deny` vence `allow`, e ele bloquearia também o `.env.example`, que a IA precisa ler.
 - `ask`: os comandos que publicam ou reiniciam produção **deste projeto** (o script de deploy, o `ssh` que o chama), montados a partir do fluxo escolhido.
 - Escrita no D365: decisão do projeto pela `fusopar-d365`; o bloco dela se soma a este.
 
@@ -154,9 +154,14 @@ Bloco-padrão:
 
 **Aplica quando:** tem DEV e PROD.
 
-**Por quê:** o rollback pegou o backup de outro painel (Painel-Qualidade, até 30/09/2026); script com valor do DEV reescreveria a produção (painel_cotacoes); vários projetos não têm script nenhum. O deploy mora em `deploy/` no repositório, sem valor de ambiente fixo, com backup em pasta exclusiva do projeto, conferência da versão no ar (pilar 9) e rollback.
+**Por quê:** o rollback pegou o backup de outro painel (Painel-Qualidade, até 30/09/2026); script com valor do DEV reescreveria a produção (painel_cotacoes); vários projetos não têm script nenhum. O deploy é versionado e repetível, sem valor de ambiente fixo, com backup em pasta exclusiva do projeto, conferência da versão no ar (pilar 9) e rollback.
 
-**Como provar:** `deploy/` existe no git; um ensaio (`--seco` ou simulação) mostra os passos; o último deploy registra o SHA conferido.
+Duas formas valem:
+
+- **Executor da `fusopar-deploy-setup`** (o caminho da casa para projeto novo): o executor e a configuração por app ficam **fora do repositório**, na VM; no repositório ficam o workflow que pede o deploy e a documentação da configuração.
+- **Script no repositório** (`deploy/`), em projeto que ainda não migrou para o executor.
+
+**Como provar:** com o executor, o histórico de estados mostra `DEPLOYED` com o SHA conferido; com script, `deploy/` existe no git, um ensaio mostra os passos e o último deploy registra o SHA.
 
 **Exemplo da casa:** Demandas-Compras (`deploy/fusopar-deploy.sh`, executor na VM); site-rh (`deploy/deploy.sh`, build lado a lado); painel-relatórios (`deploy/`). Entregue pela `fusopar-deploy-setup`.
 
