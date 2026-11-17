@@ -1,5 +1,5 @@
 {
-  "description": "Lembrete curto das regras e skills Fusopar no início da sessão, só em repositórios suportefusopar/.",
+  "description": "Lembrete curto das regras e skills Fusopar no início da sessão, só em repositórios suportefusopar/ e Fusopar-Parafusos/.",
   "hooks": {
     "SessionStart": [
       {
