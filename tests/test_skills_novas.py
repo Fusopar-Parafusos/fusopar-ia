@@ -16,7 +16,7 @@ SKILLS_MIGRADAS = {
     "fusopar-login",
     "preparing-git-repositories",
 }
-SKILLS_NOVAS = {"fusopar-d365", "fusopar-email", "fusopar-mapa-projetos", "fusopar-novo-projeto"}
+SKILLS_NOVAS = {"fusopar-base-projeto", "fusopar-d365", "fusopar-email", "fusopar-mapa-projetos", "fusopar-novo-projeto"}
 NOVAS_PRESENTES = sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name in SKILLS_NOVAS)
 
 HOSTS_PERMITIDOS = {"github.com", "learn.microsoft.com"}
@@ -84,7 +84,16 @@ def _skills_citadas_inexistentes(skill_md: Path, pastas: set[str]) -> list[str]:
 
 
 # Nomes de repositório/pasta que começam com "fusopar-" e não são skill.
-NOMES_DE_PROJETO = {"fusopar-ia", "fusopar-mcp", "fusopar-api", "fusopar-bi", "fusopar-painel-varejo", "fusopar-react-projeto"}
+NOMES_DE_PROJETO = {
+    "fusopar-ia",
+    "fusopar-mcp",
+    "fusopar-api",
+    "fusopar-bi",
+    "fusopar-painel-varejo",
+    "fusopar-react-projeto",
+    "fusopar-parafusos",  # org do GitHub, citada no hook
+    "fusopar-deploy",  # script de deploy do Demandas-Compras
+}
 HOOK = SKILLS.parent / "hooks" / "contexto_fusopar.sh"
 TEXTOS_QUE_CITAM_SKILLS = sorted(
     [arquivo for nome in SKILLS_NOVAS for arquivo in (SKILLS / nome).rglob("*.md")] + [HOOK]

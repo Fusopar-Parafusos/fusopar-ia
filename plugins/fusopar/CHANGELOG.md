@@ -1,5 +1,11 @@
 # Changelog do plugin fusopar
 
+## 0.4.0
+
+- Skill `fusopar-base-projeto`: os 13 pilares que deixam a IA provar o próprio trabalho num projeto Fusopar (CLAUDE.md curto, travas no `.claude/settings.json`, testes que falham em conexão real, dublês do D365/Entra, modo local, trava de ambiente no boot, migrations, lockfile, versão no health, CI no PR e, antes de produção, deploy com rollback, systemd atrás do nginx e alerta de rotina parada). Modo montar para projeto novo e modo conferir (só leitura) para projeto existente, com ordem de risco fixa. Cada pilar traz o incidente ou a evidência que o justifica e o melhor exemplo da casa. Fluxo de branch por critério: com homologação quando grava no D365, é usado por mais de um setor ou mexe em dado que não se refaz; direto na `main` nos demais. Pilares tirados da comparação de 7 projetos locais, 31 repositórios da org, da VM e de referências externas (docs do Claude Code, estudo da ETH Zurich sobre arquivos de contexto, análise do GitHub de AGENTS.md).
+- `fusopar-novo-projeto`: passo novo "Base que prova que funciona", CLAUDE.md pelo esqueleto da base, perguntas que decidem o fluxo, e oferta do modo conferir em repositório que já existe.
+- Hook de início de sessão: reconhece também a org `Fusopar-Parafusos` (onde estão os repositórios ativos) e, em projeto com CLAUDE.md, oferece o modo conferir.
+
 ## 0.3.1
 
 - `fusopar-email`: o degradê do cabeçalho passa a ser uma imagem de fundo (`fundo-cabecalho.png`, `fundo-cabecalho-erro.png`), publicada na mesma pasta dos selos. Nos testes de 09/11/2026, o Outlook novo mostrou o `linear-gradient` numa rodada e o descartou em outra com o mesmo HTML. Sem `selosUrl`, continua o `linear-gradient`.

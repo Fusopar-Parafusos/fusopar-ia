@@ -97,6 +97,9 @@ def test_hooks_json_registra_o_script_no_session_start():
         "https://github.com/notsuportefusopar/x.git",
         "https://github.com/suportefusopar-outro/x.git",
         "https://github.com/suportefusopar/x/y.git",
+        "https://github.com/notFusopar-Parafusos/x.git",
+        "https://github.com/Fusopar-Parafusos-x/x.git",
+        "https://github.com/Fusopar-Parafusos/x/y.git",
     ],
 )
 def test_dono_parecido_nao_imprime_nada(tmp_path: Path, origin: str):
@@ -109,3 +112,40 @@ def test_claude_md_dentro_de_ponto_claude_conta(tmp_path: Path):
     (pasta / ".claude").mkdir()
     (pasta / ".claude" / "CLAUDE.md").write_text("# projeto\n", encoding="utf-8")
     assert "fusopar-novo-projeto" not in _rodar(pasta).stdout
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "https://github.com/Fusopar-Parafusos/x.git",
+        "git@github.com:Fusopar-Parafusos/x.git",
+        "git@github-fusopar:Fusopar-Parafusos/x.git",
+        "https://github.com/Fusopar-Parafusos/x",
+        "https://github.com/Fusopar-Parafusos/x/",
+        "https://github.com/fusopar-parafusos/x.git",
+    ],
+)
+def test_org_fusopar_parafusos_imprime_lembrete(tmp_path: Path, origin: str):
+    resultado = _rodar(_repo(tmp_path / "r", origin))
+    assert resultado.returncode == 0
+    assert "CLAUDE.md deste projeto vence" in resultado.stdout
+    assert "Projeto Fusopar (" in resultado.stdout
+    assert "/x)" in resultado.stdout
+
+
+def test_dono_real_aparece_no_lembrete(tmp_path: Path):
+    resultado = _rodar(_repo(tmp_path / "r", "https://github.com/Fusopar-Parafusos/x.git"))
+    assert "Projeto Fusopar (Fusopar-Parafusos/x)" in resultado.stdout
+
+
+def test_com_claude_md_oferece_conferir(tmp_path: Path):
+    resultado = _rodar(_repo(tmp_path / "r", "https://github.com/suportefusopar/x.git"))
+    linhas = [linha for linha in resultado.stdout.splitlines() if "fusopar-base-projeto" in linha]
+    assert len(linhas) == 1
+    assert "conferir" in linhas[0]
+    assert "fusopar-novo-projeto" not in resultado.stdout
+
+
+def test_sem_claude_md_nao_oferece_conferir(tmp_path: Path):
+    resultado = _rodar(_repo(tmp_path / "r", "https://github.com/suportefusopar/x.git", claude_md=False))
+    assert "fusopar-base-projeto" not in resultado.stdout
