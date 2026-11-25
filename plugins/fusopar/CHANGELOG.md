@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.5.1
+
+- `fusopar-megafone`: a janela fica igual à do Portal RH, medida e comparada lado a lado nos temas Claro e Escuro (560 px, cabeçalho, cartões, caixa de texto e rodapé com as mesmas medidas e cores). Depois de enviar, a janela fecha e um aviso aparece no canto da tela, como no Portal RH (prop `avisar` para usar o toast do projeto; sem ela, aviso próprio no desenho do sonner). Sai a confirmação de descarte, que o Portal RH não tem. Ícone com o mesmo pulinho e a mesma entrada e saída da janela.
+
 ## 0.5.0
 
 - Skill `fusopar-megafone`: o botão de megafone do Portal RH para os outros sistemas. "Reportar erro" ou "sugerir melhoria" vira chamado de melhoria no Help-Desk da TI em nome de quem está logado, com a tela de origem. Guarda o pedido antes de enviar, reenvia sem duplicar (`id_origem`), recusa 400/422 sai da fila e limite de 5 por hora por pessoa. Código pronto para Next.js + Prisma (regras, cliente do Help-Desk, server action, janela com `<dialog>` nos tokens da `fusopar-design-system`, migration e testes Vitest) e roteiro para portar a outra pilha. Documenta a rota `POST /api/integracao/chamados` do Help-Desk e o ajuste combinado em 13/11/2026 e ainda não feito: uma chave por sistema.
