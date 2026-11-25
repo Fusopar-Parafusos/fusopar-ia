@@ -1,0 +1,25 @@
+/// Botão de megafone (skill fusopar-megafone): pedidos de "reportar erro" e
+/// "sugerir melhoria" guardados antes de irem ao Help-Desk da TI.
+/// Tabela criada por migration.sql (mesma pasta).
+model ChamadoTi {
+  id             Int       @id @default(autoincrement())
+  /// ERRO | MELHORIA (CHECK no banco).
+  tipo           String
+  /// 10 a 3.000 caracteres (CHECK no banco).
+  texto          String
+  /// Caminho da tela de onde a pessoa abriu.
+  pagina         String?
+  /// Id fixo da pessoa no Entra (session.user.oid).
+  usuarioOid     String    @map("usuario_oid")
+  email          String?
+  nome           String
+  createdAt      DateTime  @default(now()) @map("created_at")
+  enviadoEm      DateTime? @map("enviado_em")
+  /// Número devolvido pelo Help-Desk (ex.: MLH-42).
+  numeroHelpdesk String?   @map("numero_helpdesk")
+  tentativas     Int       @default(0)
+  ultimoErro     String?   @map("ultimo_erro")
+
+  @@index([usuarioOid, createdAt])
+  @@map("chamados_ti")
+}
