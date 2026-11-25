@@ -43,13 +43,17 @@ Defina com o usuário o **nome do sistema** (aparece no título do chamado) e o 
 | `lib/chamados-ti/abrir.ts` | `src/lib/chamados-ti/` | o `import { prisma }` (ou troque as consultas pelo acesso ao banco do projeto) |
 | `lib/chamados-ti/regras.test.ts` | `src/lib/chamados-ti/` | nada (Vitest) |
 | `components/chamado-ti-actions.ts` | junto do cabeçalho | `auth()` do projeto; e-mail do cadastro se o login vier sem; auditoria, se houver |
-| `components/botao-chamado-ti.tsx` + `.css` | junto do cabeçalho | `className` dos ícones do cabeçalho; ou troque a casca pelo Modal/toast do projeto |
+| `components/botao-chamado-ti.tsx` + `.css` | junto do cabeçalho | `className` dos ícones do cabeçalho; `avisar` com o toast do projeto |
 | `migration.sql` | migrations do projeto | schema do projeto, se houver |
 | `modelo.prisma` | `schema.prisma` | `@@schema`, se houver |
 
 Depois: `<BotaoChamadoTi />` no cabeçalho, ao lado dos outros ícones; as duas variáveis **vazias** no `.env.example`; se o sistema tem tour ou ajuda, um passo "Falar com a TI" apontando para `data-tour="megafone"`.
 
-O componente usa `lucide-react` e os tokens da `fusopar-design-system` (`.btn`, `.btn-principal`, `.btn-ico-q`, `--card`, `--line`, `--err`…). Projeto sem esses tokens: monte primeiro a base da `fusopar-design-system`.
+A janela é **igual à do Portal RH**: mesmas medidas (conferidas lado a lado em 25/11/2026 nos temas Claro e Escuro), mesmos textos, fecha por Esc, X, Cancelar ou clique no fundo, e depois de enviar fecha e mostra um aviso no canto da tela (4 s, com a barra que esvazia). Não troque a janela pela do projeto: o megafone deve ser o mesmo em todos os sistemas.
+
+O aviso: se o projeto usa sonner (como o Portal RH), passe `avisar={(titulo, descricao) => toast.success(titulo, { description: descricao })}`; sem `avisar`, o componente mostra o aviso próprio, no mesmo desenho.
+
+O componente usa `lucide-react` e os tokens da `fusopar-design-system` (`--card`, `--line`, `--err`, `--fonte-titulo`…). Projeto sem esses tokens: monte primeiro a base da `fusopar-design-system`.
 
 **Outra pilha** (Python, Express, página com backend próprio): porte o comportamento por [references/outras-pilhas.md](references/outras-pilhas.md) e transforme os casos de `regras.test.ts` em testes da linguagem do projeto.
 

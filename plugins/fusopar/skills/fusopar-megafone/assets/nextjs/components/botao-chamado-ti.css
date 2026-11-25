@@ -1,73 +1,171 @@
-/* Megafone (skill fusopar-megafone). Só tokens da fusopar-design-system:
-   funciona nos três temas sem cor fixa. */
+/* Megafone (skill fusopar-megafone). Mesmas medidas da janela do Portal RH,
+   só com tokens da fusopar-design-system: funciona nos três temas sem cor
+   fixa. Números medidos no Portal RH em 25/11/2026. */
 
-.megafone-botao svg { transition: transform 0.2s ease; transform-origin: 30% 60%; }
-.megafone-botao:hover svg { transform: rotate(-12deg) scale(1.08); }
+/* Ícone do cabeçalho: pulinho ao passar o mouse, como no Portal RH. */
+.megafone-botao:hover svg { animation: megafone-pula 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes megafone-pula {
+  40% { translate: 0 -3px; }
+  70% { translate: 0 1px; }
+}
 
+/* ---------- Janela ---------- */
 .megafone-janela {
-  width: min(560px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
+  width: calc(100% - 32px);
+  max-width: 560px;
+  max-height: min(78vh, 620px);
+  margin: auto;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--r-modal);
+  border: 0;
+  border-radius: 16px;
   background: var(--card);
   color: var(--k);
   box-shadow: var(--sombra-2);
-  overflow: auto;
+  overflow: hidden;
+  font-family: var(--fonte-corpo);
+  font-size: 15px;
+  animation: megafone-entra 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+  /* Tons que o Portal RH usa e a design system não nomeia (Claro = base). */
+  --megafone-rotulo: var(--g-on-fill);
+  --megafone-apoio: var(--g);
+  --megafone-perigo-bg: color-mix(in srgb, var(--err) 7%, var(--card));
+  --megafone-ideia: var(--heading);
 }
-.megafone-janela::backdrop { background: rgba(6, 13, 46, 0.55); }
+html:not(.light-mode) .megafone-janela {
+  --megafone-rotulo: var(--g);
+  --megafone-apoio: var(--g-off);
+  --megafone-perigo-bg: color-mix(in srgb, var(--err) 12%, var(--card));
+  --megafone-ideia: var(--link);
+}
+.megafone-janela::backdrop {
+  background: rgb(6 13 46 / 0.28);
+  backdrop-filter: blur(3px);
+  animation: megafone-fundo 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.megafone-janela[data-saindo] { animation: megafone-sai 0.15s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.megafone-janela[data-saindo]::backdrop { animation: megafone-fundo-sai 0.15s cubic-bezier(0.4, 0, 1, 1) forwards; }
 html:has(.megafone-janela[open]) { overflow: hidden; }
 
-.megafone-topo {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-  padding: 20px 20px 0;
-}
-.megafone-topo h2 { margin: 0; color: var(--heading); font-size: 18px; font-weight: 600; }
-.megafone-topo p { margin: 4px 0 0; color: var(--g); font-size: 13px; }
+@keyframes megafone-entra { from { opacity: 0; scale: 0.96; translate: 0 12px; } }
+@keyframes megafone-sai { to { opacity: 0; scale: 0.98; translate: 0 6px; } }
+@keyframes megafone-fundo { from { opacity: 0; } }
+@keyframes megafone-fundo-sai { to { opacity: 0; } }
 
-.megafone-corpo { display: grid; gap: 20px; padding: 20px; }
-.megafone-tipos {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;
-  margin: 0; padding: 0; border: 0;
+.megafone-painel { display: flex; flex-direction: column; max-height: inherit; }
+
+.megafone-topo { box-sizing: border-box; margin: 0; border: 0; display: flex; flex-shrink: 0; align-items: flex-start; gap: 12px; padding: 28px 28px 16px; }
+.megafone-topo > div { flex: 1; min-width: 0; }
+.megafone-topo h2 {
+  margin: 0; color: var(--heading);
+  font-family: var(--fonte-titulo); font-size: 20px; font-weight: 600; line-height: 1.25;
 }
-.megafone-tipos legend { margin-bottom: 6px; padding: 0; color: var(--g-on-fill); font-size: 13px; font-weight: 600; }
+.megafone-topo p { margin: 6px 0 0; color: var(--g); font-size: 15px; line-height: 1.625; }
+
+.megafone-fechar {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 28px; height: 28px; margin: -4px -4px 0 0; padding: 0;
+  border: 0; border-radius: 7px; background: transparent; color: var(--g);
+  cursor: pointer; transition: background-color 0.15s, color 0.15s;
+}
+.megafone-fechar:hover { background: var(--fill); color: var(--k); }
+.megafone-fechar:focus-visible { outline: 2px solid var(--link); outline-offset: 0; background: var(--fill); color: var(--k); }
+
+.megafone-corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 28px 24px; line-height: 1.625; }
+.megafone-form { display: grid; gap: 20px; }
+
+/* ---------- Erro ou melhoria ---------- */
+.megafone-tipos { margin: 0; padding: 0; border: 0; min-width: 0; }
+.megafone-tipos legend,
+.megafone-campo > label {
+  display: block; margin: 0 0 6px; padding: 0;
+  color: var(--megafone-rotulo); font-size: 13px; font-weight: 700; line-height: 1.3;
+}
+.megafone-tipos-grade { display: grid; gap: 8px; }
+@media (min-width: 640px) { .megafone-tipos-grade { grid-template-columns: 1fr 1fr; } }
 
 .megafone-tipo {
   position: relative; display: flex; align-items: center; gap: 12px; padding: 12px;
-  border: 1px solid var(--field); border-radius: var(--r); background: var(--controle-bg);
-  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
 }
 .megafone-tipo:hover { border-color: var(--link); }
-.megafone-tipo input { position: absolute; opacity: 0; pointer-events: none; }
+.megafone-tipo input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .megafone-tipo:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
-.megafone-tipo strong { display: block; font-size: 14px; }
-.megafone-tipo small { display: block; color: var(--g); font-size: 12px; line-height: 1.35; }
-.megafone-selo {
-  display: grid; place-items: center; flex-shrink: 0;
-  width: 32px; height: 32px; border-radius: 999px; background: var(--tint); color: var(--link);
+.megafone-tipo[data-tipo="ERRO"]:has(input:checked) {
+  border-color: var(--err); background: var(--megafone-perigo-bg);
 }
-.megafone-tipo[data-tipo="ERRO"] .megafone-selo { color: var(--err); }
-.megafone-tipo[data-tipo="ERRO"]:has(input:checked) { border-color: var(--err); background: var(--fill); }
-.megafone-tipo[data-tipo="MELHORIA"]:has(input:checked) { border-color: var(--link); background: var(--tint); }
+.megafone-tipo[data-tipo="MELHORIA"]:has(input:checked) {
+  border-color: var(--link); background: var(--tint);
+}
 
+.megafone-selo { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; }
+.megafone-tipo[data-tipo="ERRO"] .megafone-selo { background: var(--megafone-perigo-bg); color: var(--err); }
+.megafone-tipo[data-tipo="MELHORIA"] .megafone-selo { background: var(--tint); color: var(--megafone-ideia); }
+
+.megafone-tipo-texto { display: grid; gap: 2px; }
+.megafone-tipo-nome { color: var(--heading); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.megafone-tipo-resumo { color: var(--g); font-size: 12px; line-height: 1.375; }
+
+/* ---------- Texto ---------- */
 .megafone-campo { display: grid; gap: 6px; }
-.megafone-campo > span:first-child { color: var(--g-on-fill); font-size: 13px; font-weight: 600; }
+.megafone-campo > label { margin: 0 0 6px; }
 .megafone-campo textarea {
   min-height: 128px; padding: 10px 12px; resize: vertical;
-  border: 1px solid var(--field); border-radius: var(--r); background: var(--controle-bg); color: var(--k);
-  font: inherit; line-height: 1.5;
+  border: 1px solid var(--field); border-radius: 8px; background: var(--controle-bg); color: var(--k);
+  font: inherit; font-size: 15px; line-height: 1.625;
 }
-.megafone-campo textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.megafone-campo textarea::placeholder { color: var(--g); opacity: 1; }
+.megafone-campo textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 0; border-color: var(--link); }
 
-.megafone-ajuda { color: var(--g); font-size: 12px; }
-.megafone-contagem { display: flex; justify-content: space-between; gap: 8px; }
-.megafone-contagem span:last-child { font-variant-numeric: tabular-nums; }
+.megafone-ajuda { display: flex; justify-content: space-between; gap: 8px; color: var(--megafone-apoio); font-size: 12px; line-height: 1.4; }
+.megafone-contagem { font-variant-numeric: tabular-nums; }
 .megafone-erro { margin: 0; color: var(--err); font-size: 13px; font-weight: 600; }
-.megafone-feito { margin: 0; color: var(--ok); font-size: 16px; font-weight: 600; }
 
-.megafone-acoes { display: flex; justify-content: flex-end; gap: 8px; padding: 0 20px 20px; }
-.megafone-descartar { color: var(--err); }
+/* ---------- Rodapé ---------- */
+.megafone-acoes {
+  display: flex; flex-shrink: 0; align-items: center; justify-content: flex-end; gap: 12px;
+  box-sizing: border-box; height: 72px; margin: 0; padding: 0 28px; border: 0; background: var(--bg);
+}
+.megafone-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px;
+  font-family: var(--fonte-titulo); font-size: 14px; font-weight: 600; line-height: 1.45;
+  white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s;
+}
+.megafone-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.megafone-btn:disabled { cursor: not-allowed; }
+.megafone-btn--ghost { background: transparent; color: var(--link); }
+.megafone-btn--ghost:hover:not(:disabled) { background: var(--fill); }
+.megafone-btn--primary { background: var(--destaque); color: var(--on-destaque); }
+.megafone-btn--primary:hover:not(:disabled) { background: var(--destaque-hover); }
+.megafone-btn--primary:disabled { background: var(--fill); color: var(--g-off); }
+
+/* ---------- Aviso no canto (desenho do toast do Portal RH) ---------- */
+.megafone-aviso-area { position: fixed; right: 24px; bottom: 24px; z-index: 1000; width: min(380px, calc(100vw - 32px)); }
+@media (max-width: 600px) { .megafone-aviso-area { right: 16px; bottom: 16px; } }
+.megafone-aviso {
+  position: relative; display: flex; align-items: flex-start; gap: 6px; padding: 16px;
+  border-radius: 12px; background: var(--card); color: var(--k);
+  box-shadow: var(--sombra-1); font-size: 13px;
+  animation: megafone-aviso-entra 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+html:not(.light-mode) .megafone-aviso { border: 1px solid var(--line); }
+.megafone-aviso-icone { flex-shrink: 0; margin: 2px 4px 0 -3px; }
+.megafone-aviso p { margin: 0; }
+.megafone-aviso-titulo { font-weight: 500; line-height: 1.5; }
+.megafone-aviso-descricao { color: var(--g); line-height: 1.4; }
+.megafone-aviso::after {
+  content: ""; position: absolute; inset: auto 12px 4px; height: 2px; border-radius: 2px;
+  background: currentColor; opacity: 0.3; transform-origin: left;
+  animation: megafone-aviso-tempo 4s linear forwards;
+}
+.megafone-aviso[data-pausado]::after { animation-play-state: paused; }
+@keyframes megafone-aviso-entra { from { opacity: 0; translate: 0 100%; } }
+@keyframes megafone-aviso-tempo { to { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .megafone-botao svg, .megafone-tipo { transition: none; }
+  .megafone-botao:hover svg,
+  .megafone-janela, .megafone-janela::backdrop,
+  .megafone-aviso { animation: none; }
+  .megafone-aviso::after { display: none; }
 }
