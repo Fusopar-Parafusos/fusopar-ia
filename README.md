@@ -41,6 +41,7 @@ A atualização automática em segundo plano de repositório privado depende de 
 | `preparing-git-repositories` | Auditoria e preparação de um projeto antes do primeiro commit ou push |
 | `fusopar-d365` | O que já se sabe do D365 F&O deste ambiente e qual projeto já resolveu cada coisa |
 | `fusopar-mapa-projetos` | Mapa dos projetos da VM: o que existe, portas, prefixos, bancos, fontes, quem cuida |
+| `fusopar-megafone` | Botão de megafone: reportar erro ou sugerir melhoria vira chamado no Help-Desk da TI |
 | `fusopar-novo-projeto` | Roteiro de projeto novo, chamando as outras skills na ordem |
 
 ## Lembrete no início da sessão

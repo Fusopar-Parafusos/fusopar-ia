@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.5.0
+
+- Skill `fusopar-megafone`: o botão de megafone do Portal RH para os outros sistemas. "Reportar erro" ou "sugerir melhoria" vira chamado de melhoria no Help-Desk da TI em nome de quem está logado, com a tela de origem. Guarda o pedido antes de enviar, reenvia sem duplicar (`id_origem`), recusa 400/422 sai da fila e limite de 5 por hora por pessoa. Código pronto para Next.js + Prisma (regras, cliente do Help-Desk, server action, janela com `<dialog>` nos tokens da `fusopar-design-system`, migration e testes Vitest) e roteiro para portar a outra pilha. Documenta a rota `POST /api/integracao/chamados` do Help-Desk e o ajuste combinado em 13/11/2026 e ainda não feito: uma chave por sistema.
+
 ## 0.4.0
 
 - Skill `fusopar-base-projeto`: os 13 pilares que deixam a IA provar o próprio trabalho num projeto Fusopar (CLAUDE.md curto, travas no `.claude/settings.json`, testes que falham em conexão real, dublês do D365/Entra, modo local, trava de ambiente no boot, migrations, lockfile, versão no health, CI no PR e, antes de produção, deploy com rollback, systemd atrás do nginx e alerta de rotina parada). Modo montar para projeto novo e modo conferir (só leitura) para projeto existente, com ordem de risco fixa. Cada pilar traz o incidente ou a evidência que o justifica e o melhor exemplo da casa. Fluxo de branch por critério: com homologação quando grava no D365, é usado por mais de um setor ou mexe em dado que não se refaz; direto na `main` nos demais. Pilares tirados da comparação de 7 projetos locais, 31 repositórios da org, da VM e de referências externas (docs do Claude Code, estudo da ETH Zurich sobre arquivos de contexto, análise do GitHub de AGENTS.md).

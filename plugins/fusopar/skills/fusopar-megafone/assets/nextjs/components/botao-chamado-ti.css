@@ -1,0 +1,73 @@
+/* Megafone (skill fusopar-megafone). Só tokens da fusopar-design-system:
+   funciona nos três temas sem cor fixa. */
+
+.megafone-botao svg { transition: transform 0.2s ease; transform-origin: 30% 60%; }
+.megafone-botao:hover svg { transform: rotate(-12deg) scale(1.08); }
+
+.megafone-janela {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-modal);
+  background: var(--card);
+  color: var(--k);
+  box-shadow: var(--sombra-2);
+  overflow: auto;
+}
+.megafone-janela::backdrop { background: rgba(6, 13, 46, 0.55); }
+html:has(.megafone-janela[open]) { overflow: hidden; }
+
+.megafone-topo {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 20px 20px 0;
+}
+.megafone-topo h2 { margin: 0; color: var(--heading); font-size: 18px; font-weight: 600; }
+.megafone-topo p { margin: 4px 0 0; color: var(--g); font-size: 13px; }
+
+.megafone-corpo { display: grid; gap: 20px; padding: 20px; }
+.megafone-tipos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;
+  margin: 0; padding: 0; border: 0;
+}
+.megafone-tipos legend { margin-bottom: 6px; padding: 0; color: var(--g-on-fill); font-size: 13px; font-weight: 600; }
+
+.megafone-tipo {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 12px;
+  border: 1px solid var(--field); border-radius: var(--r); background: var(--controle-bg);
+  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+}
+.megafone-tipo:hover { border-color: var(--link); }
+.megafone-tipo input { position: absolute; opacity: 0; pointer-events: none; }
+.megafone-tipo:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
+.megafone-tipo strong { display: block; font-size: 14px; }
+.megafone-tipo small { display: block; color: var(--g); font-size: 12px; line-height: 1.35; }
+.megafone-selo {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 32px; height: 32px; border-radius: 999px; background: var(--tint); color: var(--link);
+}
+.megafone-tipo[data-tipo="ERRO"] .megafone-selo { color: var(--err); }
+.megafone-tipo[data-tipo="ERRO"]:has(input:checked) { border-color: var(--err); background: var(--fill); }
+.megafone-tipo[data-tipo="MELHORIA"]:has(input:checked) { border-color: var(--link); background: var(--tint); }
+
+.megafone-campo { display: grid; gap: 6px; }
+.megafone-campo > span:first-child { color: var(--g-on-fill); font-size: 13px; font-weight: 600; }
+.megafone-campo textarea {
+  min-height: 128px; padding: 10px 12px; resize: vertical;
+  border: 1px solid var(--field); border-radius: var(--r); background: var(--controle-bg); color: var(--k);
+  font: inherit; line-height: 1.5;
+}
+.megafone-campo textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+
+.megafone-ajuda { color: var(--g); font-size: 12px; }
+.megafone-contagem { display: flex; justify-content: space-between; gap: 8px; }
+.megafone-contagem span:last-child { font-variant-numeric: tabular-nums; }
+.megafone-erro { margin: 0; color: var(--err); font-size: 13px; font-weight: 600; }
+.megafone-feito { margin: 0; color: var(--ok); font-size: 16px; font-weight: 600; }
+
+.megafone-acoes { display: flex; justify-content: flex-end; gap: 8px; padding: 0 20px 20px; }
+.megafone-descartar { color: var(--err); }
+
+@media (prefers-reduced-motion: reduce) {
+  .megafone-botao svg, .megafone-tipo { transition: none; }
+}
