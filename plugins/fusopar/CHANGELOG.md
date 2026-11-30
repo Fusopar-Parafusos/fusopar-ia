@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.5.2
+
+- `fusopar-megafone`: o Help-Desk ganhou a natureza **Bug** (25/11/2026; etapas Novo, Em correção, Em validação, Resolvido). "Reportar erro" passa a virar chamado de Bug (`BUG-…`) e "Sugerir melhoria" continua Melhoria (`MLH-…`). Quem decide é a rota do Help-Desk, pelo `tipo`; o cliente Next.js manda `natureza` coerente, os testes cobrem os dois casos, e `references/helpdesk.md` diz como conferir se a rota da `main` do Help-Desk já faz isso.
+
 ## 0.5.1
 
 - `fusopar-megafone`: a janela fica igual à do Portal RH, medida e comparada lado a lado nos temas Claro e Escuro (560 px, cabeçalho, cartões, caixa de texto e rodapé com as mesmas medidas e cores). Depois de enviar, a janela fecha e um aviso aparece no canto da tela, como no Portal RH (prop `avisar` para usar o toast do projeto; sem ela, aviso próprio no desenho do sonner). Sai a confirmação de descarte, que o Portal RH não tem. Ícone com o mesmo pulinho e a mesma entrada e saída da janela.

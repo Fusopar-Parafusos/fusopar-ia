@@ -71,7 +71,7 @@ describe("envio ao Help-Desk", () => {
     expect(buscar).not.toHaveBeenCalled();
   });
 
-  it("sempre natureza melhoria, com o tipo, a origem e o id do sistema", () => {
+  it("sugestão vai como melhoria e erro como bug, com o tipo, a origem e o id do sistema", () => {
     expect(corpoDoEnvio(pedido)).toMatchObject({
       natureza: "melhoria",
       tipo: "sugestao",
@@ -80,7 +80,7 @@ describe("envio ao Help-Desk", () => {
       id_origem: `${SISTEMA.idOrigem}-3`,
       email: "ana@exemplo.test",
     });
-    expect(corpoDoEnvio({ ...pedido, tipo: "ERRO" }).tipo).toBe("erro");
+    expect(corpoDoEnvio({ ...pedido, tipo: "ERRO" })).toMatchObject({ natureza: "bug", tipo: "erro" });
   });
 
   it("manda a chave no cabeçalho e devolve o número", async () => {

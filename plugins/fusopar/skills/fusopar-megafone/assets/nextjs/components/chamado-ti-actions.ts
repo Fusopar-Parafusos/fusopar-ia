@@ -12,7 +12,7 @@ export type RespostaChamadoTi =
 
 /**
  * Botão de megafone: qualquer pessoa logada manda um erro ou uma sugestão
- * para a TI. Vira chamado de melhoria no Help-Desk, em nome dela (ver
+ * para a TI. Vira chamado (bug ou melhoria) no Help-Desk, em nome dela (ver
  * lib/chamados-ti/helpdesk.ts).
  */
 export async function enviarChamadoTi(entrada: EntradaChamadoTi): Promise<RespostaChamadoTi> {

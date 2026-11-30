@@ -6,9 +6,12 @@ import { SISTEMA, descricaoDoChamado, tituloDoChamado, type TipoChamadoTi } from
  * Contrato (rota do Help-Desk, ver references/helpdesk.md da skill):
  *   POST {HELPDESK_INTEGRACAO_URL}/api/integracao/chamados
  *   cabeçalho  x-integracao-chave: {HELPDESK_INTEGRACAO_CHAVE}
- *   corpo JSON { email, nome, natureza: "melhoria", tipo: "erro"|"sugestao",
+ *   corpo JSON { email, nome, natureza: "bug"|"melhoria", tipo: "erro"|"sugestao",
  *                titulo, descricao, origem, url_origem, id_origem }
- *   resposta   201 { numero: "MLH-42", id: 123 }  (200 + repetido: true no reenvio)
+ *   resposta   201 { numero: "BUG-42" | "MLH-42", id: 123 }  (200 + repetido: true no reenvio)
+ *
+ * Erro vira chamado de natureza "bug" (BUG-…), sugestão vira "melhoria"
+ * (MLH-…). Quem decide é o `tipo`; `natureza` vai só por clareza.
  *
  * O Help-Desk acha (ou cria) a pessoa pelo e-mail e abre o chamado em nome
  * dela. `id_origem` deixa o reenvio seguro: o Help-Desk devolve o chamado já
@@ -52,7 +55,7 @@ export function corpoDoEnvio(p: PedidoParaEnviar) {
   return {
     email: p.email,
     nome: p.nome,
-    natureza: "melhoria",
+    natureza: p.tipo === "ERRO" ? "bug" : "melhoria",
     tipo: p.tipo === "ERRO" ? "erro" : "sugestao",
     titulo: tituloDoChamado(p.tipo, p.texto),
     descricao: descricaoDoChamado(p),

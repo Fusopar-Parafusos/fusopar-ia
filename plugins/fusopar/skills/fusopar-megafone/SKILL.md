@@ -1,22 +1,22 @@
 ---
 name: fusopar-megafone
-description: "Botão de megafone do Portal RH em outro sistema Fusopar: \"reportar erro\" ou \"sugerir melhoria\" vira chamado de melhoria no Help-Desk da TI em nome de quem está logado, com a tela de origem. Guarda antes de enviar e reenvia. Next.js pronto; outras pilhas portam."
+description: "Botão de megafone do Portal RH em outro sistema Fusopar: \"reportar erro\" ou \"sugerir melhoria\" vira chamado (bug ou melhoria) no Help-Desk da TI em nome de quem está logado, com a tela de origem. Guarda antes de enviar e reenvia. Next.js pronto; outras pilhas portam."
 ---
 
 # Fusopar Megafone
 
-O megafone é o canal único para erros e sugestões de um sistema chegarem à TI sem a pessoa sair dele. Um ícone no cabeçalho abre a janela "Falar com a TI"; a pessoa escolhe **Reportar erro** ou **Sugerir melhoria**, escreve, e o pedido vira um chamado de natureza **melhoria** no Help-Desk, **em nome dela** (pelo e-mail do login), com a tela de onde veio. Nasceu no Portal RH em 13/11/2026 (site-rh PR #187 e Help-Desk PR #7), testado de ponta a ponta com o Help-Desk DEV.
+O megafone é o canal único para erros e sugestões de um sistema chegarem à TI sem a pessoa sair dele. Um ícone no cabeçalho abre a janela "Falar com a TI"; a pessoa escolhe **Reportar erro** ou **Sugerir melhoria**, escreve, e o pedido vira um chamado no Help-Desk — **erro vira Bug** (`BUG-…`) e **sugestão vira Melhoria** (`MLH-…`) — **em nome dela** (pelo e-mail do login), com a tela de onde veio. Nasceu no Portal RH em 13/11/2026 (site-rh PR #187 e Help-Desk PR #7), testado de ponta a ponta com o Help-Desk DEV.
 
 ## Quando usar
 
 - Pedirem "coloca o megafone", "botão de chamado", "botão para reportar erro / sugerir melhoria" ou "abrir chamado na TI de dentro do sistema" num sistema Fusopar.
 - Sistema novo que vai ter usuário de fora da TI: ofereça o megafone (só ofereça).
 
-Fica de fora: chamado de outra natureza (compra, desenvolvimento) e atendimento ao cliente. Isso é no próprio Help-Desk.
+Fica de fora: chamado de outra natureza (chamado comum, compra, desenvolvimento) e atendimento ao cliente. Isso é no próprio Help-Desk.
 
 ## Regras que não se negociam
 
-- **Sempre natureza melhoria.** O tipo escolhido (erro ou sugestão) vai no título e na descrição; a TI separa por lá.
+- **Erro é Bug, sugestão é Melhoria.** Quem decide a natureza é a rota do Help-Desk, pelo `tipo` (`erro` → `bug`, `sugestao` → `melhoria`); o sistema manda `natureza` só por clareza. O tipo também vai no título e na descrição. No Help-Desk o Bug tem as etapas Novo → Em correção → Em validação → Resolvido; a Melhoria, Novo → Fila → Desenvolvimento → Testes → Liberado produção → Resolvido.
 - **Em nome da pessoa logada**, pelo e-mail. Sem e-mail no login, use o do cadastro do sistema; sem nenhum, recuse com mensagem clara. Nunca abra em nome de uma conta genérica.
 - **Guarda antes de enviar.** O pedido vai para a tabela `chamados_ti` primeiro; Help-Desk fora do ar não perde pedido. O reenvio usa `id_origem` e nunca duplica chamado.
 - **Texto puro** para o Help-Desk, sem HTML. A tela de origem só como caminho interno (`/...`), nunca um link de fora.
@@ -61,7 +61,7 @@ O componente usa `lucide-react` e os tokens da `fusopar-design-system` (`--card`
 
 1. Testes: `regras.test.ts` (ou o porte) passando.
 2. Sistema rodando **sem** as variáveis: abrir o megafone, mandar um erro e uma sugestão; a janela diz "Pedido registrado para a TI." e a linha aparece em `chamados_ti` com `enviado_em` nulo. Conferir nos três temas e em 390 px de largura.
-3. Com a chave do sistema configurada **no DEV** (por quem cuida da VM; avisar a TI que vai chegar um chamado de teste, porque o banco do Help-Desk é o do PROD): mandar um pedido; a janela mostra "Chamado MLH-… aberto na TI.", a linha ganha `enviado_em` e `numero_helpdesk`, e as pendentes do passo 2 saem junto. Combinar com a TI o fechamento do chamado de teste.
+3. Com a chave do sistema configurada **no DEV** (por quem cuida da VM; avisar a TI que vai chegar um chamado de teste, porque o banco do Help-Desk é o do PROD): mandar um pedido; mande um erro e uma sugestão; a janela mostra "Chamado BUG-… aberto na TI." e "Chamado MLH-… aberto na TI.", a linha ganha `enviado_em` e `numero_helpdesk`, e as pendentes do passo 2 saem junto. Combinar com a TI o fechamento do chamado de teste.
 4. Recusa: um 400 do Help-Desk tira o pedido da fila (`tentativas` = 20, `ultimo_erro` preenchido) e não trava os seguintes.
 
 ### 4. Publicar

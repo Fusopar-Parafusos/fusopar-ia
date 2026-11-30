@@ -1,5 +1,5 @@
 -- Botão de megafone (skill fusopar-megafone): a pessoa reporta um erro do
--- sistema ou sugere uma melhoria, e o pedido vira um chamado de MELHORIA no
+-- sistema ou sugere uma melhoria, e o pedido vira um chamado (BUG ou MELHORIA) no
 -- Help-Desk da TI, em nome dela.
 --
 -- O sistema guarda cada pedido aqui ANTES de mandar ao Help-Desk: se o
@@ -9,7 +9,7 @@
 -- tipo: ERRO (algo errado no sistema) ou MELHORIA (sugestão).
 -- pagina: caminho da tela de onde a pessoa abriu (ex.: /painel/estoque).
 -- usuario_oid: id fixo da pessoa no Entra (session.user.oid).
--- numero_helpdesk: número que o Help-Desk devolveu (ex.: MLH-42).
+-- numero_helpdesk: número que o Help-Desk devolveu (ex.: BUG-42, MLH-42).
 --
 -- ADAPTAR: se o projeto usa schema próprio, troque chamados_ti por
 -- <schema>.chamados_ti (e @@schema no modelo do Prisma).

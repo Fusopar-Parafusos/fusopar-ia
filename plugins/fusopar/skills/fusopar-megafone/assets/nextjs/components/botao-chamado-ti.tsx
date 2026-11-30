@@ -2,7 +2,7 @@
 
 /**
  * Megafone do cabeçalho (skill fusopar-megafone): reportar um erro ou sugerir
- * uma melhoria. Vira chamado de melhoria no Help-Desk da TI, em nome de quem
+ * uma melhoria. Vira chamado (bug ou melhoria) no Help-Desk da TI, em nome de quem
  * está logado, com a tela de onde veio.
  *
  * Igual ao do Portal RH: mesma janela, mesmos textos, mesmo jeito de fechar
