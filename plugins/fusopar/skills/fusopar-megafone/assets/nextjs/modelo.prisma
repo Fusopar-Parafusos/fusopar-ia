@@ -15,7 +15,7 @@ model ChamadoTi {
   nome           String
   createdAt      DateTime  @default(now()) @map("created_at")
   enviadoEm      DateTime? @map("enviado_em")
-  /// Número devolvido pelo Help-Desk (ex.: MLH-42).
+  /// Número devolvido pelo Help-Desk (ex.: BUG-42, MLH-42).
   numeroHelpdesk String?   @map("numero_helpdesk")
   tentativas     Int       @default(0)
   ultimoErro     String?   @map("ultimo_erro")

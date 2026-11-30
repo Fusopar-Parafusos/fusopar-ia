@@ -1,8 +1,8 @@
 /**
  * Botão de megafone (skill fusopar-megafone): a pessoa escolhe se está
  * reportando um erro do sistema ou sugerindo uma melhoria e escreve o que é.
- * No Help-Desk da TI tudo vira chamado de natureza "melhoria"; o tipo
- * escolhido vai no título e na descrição para a TI separar.
+ * No Help-Desk da TI o erro vira chamado de natureza "bug" (BUG-…) e a
+ * sugestão vira "melhoria" (MLH-…); o tipo também vai no título e na descrição.
  *
  * Funções puras: validação do que a pessoa mandou e o texto do chamado.
  */

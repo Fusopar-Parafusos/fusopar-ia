@@ -7,7 +7,7 @@ O código pronto em `assets/nextjs/` é TypeScript (Next.js App Router + Prisma)
 - Megafone no cabeçalho, junto dos outros ícones, com `aria-label` e `title` ("Reportar erro ou sugerir melhoria").
 - Janela "Falar com a TI" com dois cartões de escolha — **Reportar erro** e **Sugerir melhoria** — e uma caixa de texto (10 a 3.000 caracteres, contador visível). O botão "Enviar para a TI" só acende com tipo escolhido e 10 caracteres.
 - Modal no padrão da `fusopar-design-system`: foco preso, Esc fecha, fundo não rola, fecha pelo fundo só se o clique começou nele, e pergunta antes de descartar o que foi escrito. Erro de validação dentro da janela.
-- Depois de enviar: "Chamado MLH-42 aberto na TI." quando o Help-Desk respondeu; "Pedido registrado para a TI." quando ficou guardado. Nas duas, dizer que a resposta vem pelo Help-Desk.
+- Depois de enviar: "Chamado BUG-42 aberto na TI." (erro) ou "Chamado MLH-42 aberto na TI." (sugestão) quando o Help-Desk respondeu; "Pedido registrado para a TI." quando ficou guardado. Nas duas, dizer que a resposta vem pelo Help-Desk.
 - A tela manda junto o caminho em que a pessoa está (`location.pathname + location.search`).
 
 ## Servidor

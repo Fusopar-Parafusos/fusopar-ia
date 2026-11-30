@@ -14,8 +14,8 @@ content-type: application/json
 {
   "email": "e-mail de quem abriu",           // obrigatório; acha ou cria a pessoa
   "nome": "nome de quem abriu",
-  "natureza": "melhoria",                   // a rota grava sempre melhoria (prefixo MLH)
-  "tipo": "erro" | "sugestao",
+  "natureza": "bug" | "melhoria",           // informativo; quem decide é o tipo
+  "tipo": "erro" | "sugestao",              // erro → natureza bug (BUG-…); sugestao → melhoria (MLH-…)
   "titulo": "[Sistema] Erro: ...",          // obrigatório, até 200
   "descricao": "texto puro",                // obrigatório, até 5000; a rota escapa o HTML
   "origem": "Nome do Sistema",              // até 50
@@ -26,14 +26,16 @@ content-type: application/json
 
 | Resposta | Quando | O que o sistema faz |
 |---|---|---|
-| `201 { id, numero }` | chamado criado (`numero` = `MLH-42`) | marca `enviado_em` e guarda o número |
+| `201 { id, numero }` | chamado criado (`numero` = `BUG-42` ou `MLH-42`) | marca `enviado_em` e guarda o número |
 | `200 { id, numero, repetido: true }` | o mesmo `id_origem` já tinha chamado (reenvio) | igual ao 201 |
 | `400` | e-mail, tipo, título ou descrição inválidos | **definitivo**: sai da fila, fica com `ultimo_erro` |
 | `401` | chave errada | tenta de novo depois (é configuração, não o pedido) |
 | `404` | rota desligada (variável da chave vazia ou com menos de 32 caracteres) | tenta de novo depois |
 | `500` / sem resposta / 8 s | Help-Desk fora | tenta de novo depois; a fila para no primeiro que falhar |
 
-O que a rota faz por dentro: confere a chave em tempo constante; se o `id_origem` já existe, devolve o chamado que já existe; senão trava a numeração (`pg_advisory_xact_lock`), acha ou cria a pessoa pelo e-mail como `solicitante` (no primeiro login pela Microsoft o cadastro se completa), grava o chamado com SLA de 24 h e prioridade média nas colunas `origem`, `url_origem` e `origem_id`, registra o evento de abertura e manda o aviso de chamado novo aos atendentes (desligado no DEV).
+Natureza Bug: criada no Help-Desk em 25/11/2026 (etapas Novo, Em correção, Em validação, Resolvido); a rota passou a abrir o erro como Bug em 30/11/2026 (Help-Desk, branch `feat/integracao-bug`). Até esse PR chegar à `main` do Help-Desk, o erro ainda nasce como `MLH-…`; o sistema não precisa mudar nada, porque a rota decide pelo `tipo`. Confira: `git grep -n "prefixo: 'BUG'" origin/main -- backend/src/routes/integracao.js`.
+
+O que a rota faz por dentro: confere a chave em tempo constante; se o `id_origem` já existe, devolve o chamado que já existe; senão trava a numeração (`pg_advisory_xact_lock`), acha ou cria a pessoa pelo e-mail como `solicitante` (no primeiro login pela Microsoft o cadastro se completa), grava o chamado com a natureza do tipo (`bug` ou `melhoria`, numeração na mesma sequência global dos outros chamados), SLA de 24 h e prioridade média nas colunas `origem`, `url_origem` e `origem_id`, registra o evento de abertura e manda o aviso de chamado novo aos atendentes (desligado no DEV).
 
 ## Antes de ligar um sistema novo: uma chave por sistema
 
