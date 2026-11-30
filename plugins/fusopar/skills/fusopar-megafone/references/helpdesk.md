@@ -66,4 +66,4 @@ Ligar um sistema depois disso é só: entrada nova na lista + variável nova no 
 | `HELPDESK_INTEGRACAO_URL` | endereço base do Help-Desk (sem `/api`); `http://` ou `https://` |
 | `HELPDESK_INTEGRACAO_CHAVE` | a chave deste sistema |
 
-Sem as duas, a integração fica **desligada**: o megafone funciona, o pedido fica guardado na tabela `chamados_ti` e sai no primeiro envio depois que elas forem configuradas. É assim que se desenvolve sem tocar no Help-Desk. O `.env.example` do projeto ganha as duas linhas **vazias**; o valor real só no `.env` da VM, por quem cuida do servidor.
+Sem as duas, a integração fica **desligada**: o megafone funciona, o pedido fica guardado na tabela `chamados_ti` e sai no primeiro envio depois que elas forem configuradas. É assim que se desenvolve sem tocar no Help-Desk. O `.env.example` do projeto ganha as duas linhas **vazias** (e as duas do GitHub, ver [github.md](github.md)); o valor real só no `.env` da VM, por quem cuida do servidor.

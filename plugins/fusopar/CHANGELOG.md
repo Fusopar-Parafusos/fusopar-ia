@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.5.3
+
+- `fusopar-megafone`: o pedido também vira **issue no GitHub do repositório do sistema**, como no Portal RH desde 25/11/2026 (site-rh PR #254). Envio independente do Help-Desk, com fila e colunas próprias (`github_*`, em `ALTER ... IF NOT EXISTS` para quem já tinha a tabela), etiquetas `megafone` + `bug`/`enhancement`, nome e e-mail de quem abriu no corpo, menções `@` desarmadas e reenvio sem issue repetida (marca `megafone:<prefixo>-<id>`). Variáveis `GITHUB_ISSUES_REPO` e `GITHUB_ISSUES_TOKEN` (fine-grained, só Issues read/write); sem elas fica desligado. Novos `github.ts`, `github.test.ts` e `references/github.md`; `abrir.ts`, a server action, a migration, o modelo e o roteiro de outras pilhas atualizados.
+
 ## 0.5.2
 
 - `fusopar-megafone`: o Help-Desk ganhou a natureza **Bug** (25/11/2026; etapas Novo, Em correção, Em validação, Resolvido). "Reportar erro" passa a virar chamado de Bug (`BUG-…`) e "Sugerir melhoria" continua Melhoria (`MLH-…`). Quem decide é a rota do Help-Desk, pelo `tipo`; o cliente Next.js manda `natureza` coerente, os testes cobrem os dois casos, e `references/helpdesk.md` diz como conferir se a rota da `main` do Help-Desk já faz isso.
