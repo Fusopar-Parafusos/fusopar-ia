@@ -19,6 +19,11 @@ model ChamadoTi {
   numeroHelpdesk String?   @map("numero_helpdesk")
   tentativas     Int       @default(0)
   ultimoErro     String?   @map("ultimo_erro")
+  /// Issue no GitHub do sistema, independente do Help-Desk.
+  githubIssue      Int?      @map("github_issue")
+  githubEnviadoEm  DateTime? @map("github_enviado_em")
+  githubTentativas Int       @default(0) @map("github_tentativas")
+  githubUltimoErro String?   @map("github_ultimo_erro")
 
   @@index([usuarioOid, createdAt])
   @@map("chamados_ti")

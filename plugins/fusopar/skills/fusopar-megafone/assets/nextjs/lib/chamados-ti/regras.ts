@@ -71,9 +71,12 @@ export function lerChamadoTi(entrada: EntradaChamadoTi): { ok: ChamadoTiValido }
   return { ok: { tipo: entrada.tipo as TipoChamadoTi, texto, pagina: limparPagina(entrada.pagina) } };
 }
 
-/** "[Painel X] Erro: a tabela não carrega" — primeira linha, cortada numa palavra. */
-export function tituloDoChamado(tipo: TipoChamadoTi, texto: string): string {
-  const prefixo = `[${SISTEMA.nome}] ${PREFIXO_TITULO[tipo]}: `;
+/**
+ * "[Painel X] Erro: a tabela não carrega" — primeira linha, cortada numa
+ * palavra. A issue do GitHub passa `origem = ""` (o repositório já diz o sistema).
+ */
+export function tituloDoChamado(tipo: TipoChamadoTi, texto: string, origem = `[${SISTEMA.nome}] `): string {
+  const prefixo = `${origem}${PREFIXO_TITULO[tipo]}: `;
   const linha = texto.split("\n")[0].replace(/\s+/g, " ").trim();
   const espaco = TITULO_MAXIMO - prefixo.length;
   if (linha.length <= espaco) return prefixo + linha;
