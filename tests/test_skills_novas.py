@@ -16,7 +16,7 @@ SKILLS_MIGRADAS = {
     "fusopar-login",
     "preparing-git-repositories",
 }
-SKILLS_NOVAS = {"fusopar-base-projeto", "fusopar-d365", "fusopar-email", "fusopar-mapa-projetos", "fusopar-megafone", "fusopar-novo-projeto"}
+SKILLS_NOVAS = {"fusopar-base-projeto", "fusopar-d365", "fusopar-email", "fusopar-mapa-projetos", "fusopar-megafone", "fusopar-novo-projeto", "fusopar-xpp"}
 NOVAS_PRESENTES = sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name in SKILLS_NOVAS)
 
 HOSTS_PERMITIDOS = {"github.com", "learn.microsoft.com"}
