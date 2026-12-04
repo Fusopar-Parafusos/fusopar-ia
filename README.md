@@ -43,6 +43,7 @@ A atualização automática em segundo plano de repositório privado depende de 
 | `fusopar-mapa-projetos` | Mapa dos projetos da VM: o que existe, portas, prefixos, bancos, fontes, quem cuida |
 | `fusopar-megafone` | Botão de megafone: reportar erro ou sugerir melhoria vira chamado no Help-Desk da TI |
 | `fusopar-novo-projeto` | Roteiro de projeto novo, chamando as outras skills na ordem |
+| `fusopar-xpp` | X++ no Visual Studio: serviço customizado, VM, check-in no TFVC e caminho DEV → TST → BNT → FUSXP |
 
 ## Lembrete no início da sessão
 

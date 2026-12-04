@@ -18,7 +18,7 @@ Layout: `.claude-plugin/marketplace.json` (marketplace), `plugins/fusopar/{.clau
 - Qualquer skill mudou → no mesmo PR: versão nova no `plugin.json` e entrada no `CHANGELOG.md`.
 - `description` do SKILL.md: até 300 caracteres (entra no contexto de toda sessão), `name` igual à pasta; o título da versão no `CHANGELOG.md` é `## X.Y.Z`.
 - `fusopar-email`: o modelo existe em duas versões (`assets/email-fusopar.js` e `assets/email_fusopar.html.j2`) que têm de dar a mesma saída; mudou uma, mude a outra e rode `.venv/Scripts/python.exe scripts/gerar_exemplos_email.py` (o teste falha com exemplo desatualizado).
-- Uma das 8 skills migradas de `P:` mudou → também regenere o `ORIGEM.sha256` (`.venv/Scripts/python.exe scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`; regenerado no lugar, ele só cobre as 8 migradas). As skills escritas aqui (`fusopar-base-projeto`, `fusopar-d365`, `fusopar-email`, `fusopar-mapa-projetos`, `fusopar-megafone`, `fusopar-novo-projeto`) não entram no manifesto.
+- Uma das 8 skills migradas de `P:` mudou → também regenere o `ORIGEM.sha256` (`.venv/Scripts/python.exe scripts/gerar_manifesto_origem.py plugins/fusopar/skills plugins/fusopar/skills/ORIGEM.sha256`; regenerado no lugar, ele só cobre as 8 migradas). As skills escritas aqui (`fusopar-base-projeto`, `fusopar-d365`, `fusopar-email`, `fusopar-mapa-projetos`, `fusopar-megafone`, `fusopar-novo-projeto`, `fusopar-xpp`) não entram no manifesto.
 - A varredura acusou algo numa skill? Pare e mostre ao usuário. Nunca crie exceção na varredura para a CI passar.
 - `P:\TI\IA\skills` só se lê; não se escreve nem se apaga.
 - Nada de segredo, chave, senha, connection string ou e-mail pessoal no repositório.

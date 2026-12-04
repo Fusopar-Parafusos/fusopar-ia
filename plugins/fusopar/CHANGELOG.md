@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.6.0
+
+- Skill `fusopar-xpp`: desenvolvimento X++ no Visual Studio, tirada do serviço `FPZoneTransfer` da transferência por zona. Cobre o serviço customizado chamado pela API (contratos, AxService, grupo, privilégio, role), o padrão da consultoria (inglês, `protected`, labels `FP`, modelo FUSOPAR), a VM de desenvolvimento e suas armadilhas, a classe de teste com várias linhas e repetição de referência, o check-in no TFVC (o que vai para Exclude, nunca Undo) e o caminho DEV → TST → BNT → release do FUSXP. Traz o bug do `JournalTransData` criado dentro do laço, que repetia o `LineNum` com 2 ou mais linhas (04/12/2026).
+
 ## 0.5.3
 
 - `fusopar-megafone`: o pedido também vira **issue no GitHub do repositório do sistema**, como no Portal RH desde 25/11/2026 (site-rh PR #254). Envio independente do Help-Desk, com fila e colunas próprias (`github_*`, em `ALTER ... IF NOT EXISTS` para quem já tinha a tabela), etiquetas `megafone` + `bug`/`enhancement`, nome e e-mail de quem abriu no corpo, menções `@` desarmadas e reenvio sem issue repetida (marca `megafone:<prefixo>-<id>`). Variáveis `GITHUB_ISSUES_REPO` e `GITHUB_ISSUES_TOKEN` (fine-grained, só Issues read/write); sem elas fica desligado. Novos `github.ts`, `github.test.ts` e `references/github.md`; `abrir.ts`, a server action, a migration, o modelo e o roteiro de outras pilhas atualizados.
