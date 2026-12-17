@@ -18,6 +18,7 @@ Projeto Fusopar ($dono/$repo). Lembrete do plugin fusopar:
 - O CLAUDE.md deste projeto vence as regras do plugin.
 - Antes de criar login, cadastro de acesso, cliente do D365, tela ou deploy, veja se uma skill fusopar-* já resolve: fusopar-login, fusopar-cadastro-acesso, fusopar-d365, fusopar-design-system, fusopar-deploy-setup.
 - "Isso já existe?", "essa porta está livre?", "quem cuida de X?": fusopar-mapa-projetos.
+- Cabeçalhos de segurança, CSP, nginx do domínio ou parecer de auditoria de segurança: fusopar-seguranca-web.
 - Produção não se edita: trabalhe no clone local, branch e PR.
 - Nunca leia nem copie valores de .env, tokens ou chaves.
 TEXTO
