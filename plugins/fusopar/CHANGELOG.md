@@ -1,5 +1,10 @@
 # Changelog do plugin fusopar
 
+## 0.7.0
+
+- Skill `fusopar-seguranca-web`: o padrão de segurança web aplicado em dez/2026 no Help Desk, no BI, no Consultor, nos subdomínios e no n8n, depois de duas análises externas. Roteiro em quatro passos: diagnóstico só leitura, aplicação no projeto (branch, DEV antes), comandos do nginx da VM para a pessoa rodar (backup, mudança, `grep` que conta, `nginx -t` e reload, como desfazer) e conferência de fora. Checklist com o porquê e a prova de cada item (HTTPS e HSTS, versão escondida, cabeçalhos, CSP sem script inline e sem imagem de fora, CSP só relatório no DEV, 404 real, cookie `HttpOnly`, CSRF por `Sec-Fetch-Site`, token fora da URL, CORS fechado, robots e security.txt, ferramenta de terceiro só na rede interna/VPN com webhooks abertos). Receitas por pilha (Next.js com nonce, Express, IIS estático, FastAPI atrás do IIS, ferramenta de terceiro), as armadilhas que aconteceram (`add_header` que não herda, `sed` que desfaz o link de `sites-enabled`, inclusão em dobro, teste de bloqueio feito de dentro da rede, `ExecuteURL` do IIS respondendo 200) e modelos de nginx. Traz `scripts/verificar-cabecalhos.ps1` (PowerShell 5.1 + curl do Windows), com antes/depois e detecção de rede interna. Sem endereço interno: o da VM vem do `ops/nginx` do projeto ou da `fusopar-mapa-projetos`.
+- Lembrete de início de sessão cita a `fusopar-seguranca-web`.
+
 ## 0.6.0
 
 - Skill `fusopar-xpp`: desenvolvimento X++ no Visual Studio, tirada do serviço `FPZoneTransfer` da transferência por zona. Cobre o serviço customizado chamado pela API (contratos, AxService, grupo, privilégio, role), o padrão da consultoria (inglês, `protected`, labels `FP`, modelo FUSOPAR), a VM de desenvolvimento e suas armadilhas, a classe de teste com várias linhas e repetição de referência, o check-in no TFVC (o que vai para Exclude, nunca Undo) e o caminho DEV → TST → BNT → release do FUSXP. Traz o bug do `JournalTransData` criado dentro do laço, que repetia o `LineNum` com 2 ou mais linhas (04/12/2026).
