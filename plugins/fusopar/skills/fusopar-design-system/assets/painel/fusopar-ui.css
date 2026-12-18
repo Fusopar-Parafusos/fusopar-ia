@@ -18,14 +18,14 @@
 /* Claro = base (:root) · Escuro = html:not(.light-mode) · Fusopar = html.tema-fusopar:not(.light-mode) */
 :root {
   --m: #202951; --a: #205EA0; --c: #1DACC9;
-  --bg: #F6F7F9; --card: #FFFFFF; --card2: #F9FAFC; --fill: #F1F3F7;
-  --line: #E8EBF0; --field: #DDE1E8; --tint: #EEF3FA;
-  --k: #1E1E1C; --heading: #202951; --g: #617283; --g-on-fill: #4E5D6C; --g-off: #9AA5B2; --link: #205EA0;
+  --bg: #ECEFF4; --card: #FFFFFF; --card2: #F9FAFC; --fill: #F1F3F7;
+  --line: #D3D9E1; --field: #8592A3; --tint: #DBE6F4;
+  --k: #1E1E1C; --heading: #202951; --g: #4A5866; --g-on-fill: #46535F; --g-off: #5F6B79; --link: #205EA0;
   --destaque: #205EA0; --destaque-hover: #202951; --on-destaque: #FFFFFF; --controle-bg: #FFFFFF;
   --hdr-bg: #060D2E; --hdr-line: transparent;
   --sb-bg: #E8EBF0; --sb-line: #DDE1E8; --sb-hover: #DFE3EA; --sb-active: #D3DCE8;
   --sb-active-bd: transparent; --sb-marker: #1DACC9; --nav-text: #3A4658; --sb-muted: #4E5D6C;
-  --row-line: #F0F2F5; --row-alt: #F7F8FB; --row-hover: #EEF1F6;
+  --row-line: #E3E7ED; --row-alt: #F7F8FB; --row-hover: #EEF1F6;
   --err: #B3261E; --ok: #1E7145; --warn: #A56A00;
 
   /* Medidas (Guia 2.5): escala de 4 px, raios 6/8/12/16 */

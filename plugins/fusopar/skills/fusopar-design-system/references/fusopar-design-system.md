@@ -54,18 +54,18 @@ do Escuro; todos usam as cores de marca do Claro).
 | `--m` | Marca: azul-marinho (estrutura, títulos) | `#202951` | ↑ | ↑ |
 | `--a` | Marca: azul médio (ação) | `#205EA0` | ↑ | ↑ |
 | `--c` | Marca: ciano (marcador, gráfico, foco de campo) | `#1DACC9` | ↑ | ↑ |
-| `--bg` | Fundo da tela | `#F6F7F9` | `#0A1422` | `#0A1438` |
+| `--bg` | Fundo da tela | `#ECEFF4` | `#0A1422` | `#0A1438` |
 | `--card` | Cards e painéis | `#FFFFFF` | `#0F1D31` | `#0F1D4A` |
 | `--card2` | Card secundário | `#F9FAFC` | `#13263F` | `#16275B` |
 | `--fill` | Preenchimento, somente leitura, hover | `#F1F3F7` | `#13263F` | `#1B2E66` |
-| `--line` | Divisores | `#E8EBF0` | `rgba(142,163,189,.14)` | `rgba(140,170,255,.12)` |
-| `--field` | Borda de botão e campo | `#DDE1E8` | `#1C3350` | `rgba(160,185,255,.26)` |
-| `--tint` | Realce (seleção, contador) | `#EEF3FA` | `rgba(96,165,250,.14)` | `rgba(111,163,219,.16)` |
+| `--line` | Divisores | `#D3D9E1` | `rgba(142,163,189,.14)` | `rgba(140,170,255,.12)` |
+| `--field` | Borda de botão e campo | `#8592A3` | `#1C3350` | `rgba(160,185,255,.26)` |
+| `--tint` | Realce (seleção, contador) | `#DBE6F4` | `rgba(96,165,250,.14)` | `rgba(111,163,219,.16)` |
 | `--k` | Texto principal | `#1E1E1C` | `#E6EDF5` | `#E9ECF3` |
 | `--heading` | Títulos | `#202951` | `#E6EDF5` | `#E6EAF4` |
-| `--g` | Texto secundário | `#617283` | `#B4C3D6` | `#A3AEC2` |
-| `--g-on-fill` | Rótulos | `#4E5D6C` | `#8EA3BD` | `#B5BFD0` |
-| `--g-off` | Apagado | `#9AA5B2` | `#8EA3BD` | `#7C879C` |
+| `--g` | Texto secundário | `#4A5866` | `#B4C3D6` | `#A3AEC2` |
+| `--g-on-fill` | Rótulos | `#46535F` | `#8EA3BD` | `#B5BFD0` |
+| `--g-off` | Apagado | `#5F6B79` | `#8EA3BD` | `#7C879C` |
 | `--link` | Links e ações | `#205EA0` | `#38BDF8` | `#6FA3DB` |
 | `--destaque` | Botão principal, opção ativa | `#205EA0` (azul) | `#F58634` (laranja) | `#205EA0` |
 | `--destaque-hover` | Hover do destaque | `#202951` | `#F79A55` | `#2A6DB5` |
@@ -81,7 +81,7 @@ do Escuro; todos usam as cores de marca do Claro).
 | `--sb-marker` | Marcador do item ativo | `#1DACC9` | `#60A5FA` | `#1DACC9` |
 | `--nav-text` | Texto do menu | `#3A4658` | `rgba(255,255,255,.80)` | `#C9D0DD` |
 | `--sb-muted` | Rótulos de grupo e ícones do menu | `#4E5D6C` | `rgba(255,255,255,.50)` | `#A3AEC2` |
-| `--row-line` | Linha entre linhas da tabela | `#F0F2F5` | `rgba(142,163,189,.10)` | `rgba(140,170,255,.09)` |
+| `--row-line` | Linha entre linhas da tabela | `#E3E7ED` | `rgba(142,163,189,.10)` | `rgba(140,170,255,.09)` |
 | `--row-alt` | Listra da tabela | `#F7F8FB` | `#112138` | `#122253` |
 | `--row-hover` | Linha com mouse em cima | `#EEF1F6` | `#172C48` | `#182B62` |
 | `--row-sel` | Linha selecionada | *(usa `--tint`)* | `#1A304D` | `#13265C` |

@@ -1,5 +1,9 @@
 # Changelog do plugin fusopar
 
+## 0.7.1
+
+- `fusopar-design-system`: tema Claro com mais contraste (aprovado pelo Lucas no devoluções, 18/12/2026). `--g` #4A5866, `--g-off` #5F6B79, `--g-on-fill` #46535F, `--bg` #ECEFF4, `--line` #D3D9E1, `--field` #8592A3, `--tint` #DBE6F4, `--row-line` #E3E7ED. Sobre card branco: texto secundário 7,3:1 (era 4,95), apagado 5,4:1, borda de campo ~3,2:1 (era 1,31). Escuro e Fusopar sem mudança.
+
 ## 0.7.0
 
 - Skill `fusopar-seguranca-web`: o padrão de segurança web aplicado em dez/2026 no Help Desk, no BI, no Consultor, nos subdomínios e no n8n, depois de duas análises externas. Roteiro em quatro passos: diagnóstico só leitura, aplicação no projeto (branch, DEV antes), comandos do nginx da VM para a pessoa rodar (backup, mudança, `grep` que conta, `nginx -t` e reload, como desfazer) e conferência de fora. Checklist com o porquê e a prova de cada item (HTTPS e HSTS, versão escondida, cabeçalhos, CSP sem script inline e sem imagem de fora, CSP só relatório no DEV, 404 real, cookie `HttpOnly`, CSRF por `Sec-Fetch-Site`, token fora da URL, CORS fechado, robots e security.txt, ferramenta de terceiro só na rede interna/VPN com webhooks abertos). Receitas por pilha (Next.js com nonce, Express, IIS estático, FastAPI atrás do IIS, ferramenta de terceiro), as armadilhas que aconteceram (`add_header` que não herda, `sed` que desfaz o link de `sites-enabled`, inclusão em dobro, teste de bloqueio feito de dentro da rede, `ExecuteURL` do IIS respondendo 200) e modelos de nginx. Traz `scripts/verificar-cabecalhos.ps1` (PowerShell 5.1 + curl do Windows), com antes/depois e detecção de rede interna. Sem endereço interno: o da VM vem do `ops/nginx` do projeto ou da `fusopar-mapa-projetos`.
